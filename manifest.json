@@ -2,9 +2,18 @@
   "name": "FarmConnect Zambia",
   "short_name": "FarmConnect",
   "description": "Market information for Zambian farmers",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#2E8B57",
-  "background_color": "#ffffff"
+  "theme_color": "#235c40",
+  "background_color": "#f6f8f3",
+  "id": "./",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
