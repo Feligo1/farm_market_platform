@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="FarmConnect Zambia livestock hub: sourced poultry, cattle, goat, fish and animal-health news, historical prices and free trade tools."><title>Livestock & Poultry Hub | FarmConnect Zambia</title>
+<meta name="description" content="Ubulimi livestock hub: sourced poultry, cattle, goat, fish and animal-health news, historical prices and free trade tools."><title>Livestock & Poultry Hub | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3">
-<script src="farmconnect-nav.js?v=20261123-9" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <style>
 .fc-livestock-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.7fr);gap:24px;align-items:start}
 .fc-livestock-intro .fc-lead{max-width:760px}
@@ -44,10 +44,10 @@
 @media(max-width:550px){.fc-hub-plan-fields{grid-template-columns:1fr}}
 </style></head><body class="fc-redesign">
 <main class="fc-main"><section class="fc-page-head"><div class="fc-wrap fc-livestock-intro">
-<div><p class="fc-eyebrow">FarmConnect Zambia · Livestock &amp; fisheries</p><h1>Animals, markets and trusted updates.</h1>
+<div><p class="fc-eyebrow">Ubulimi · Livestock &amp; fisheries</p><h1>Animals, markets and trusted updates.</h1>
 <p class="fc-lead">One place for chickens, cattle, goats, pigs, fish and dairy. Read original-source news, review historical prices, find buyers and compare your costs.</p>
 <div class="fc-hub-actions"><a href="post-listing.html?type=seller" class="fc-button">Sell livestock or fish →</a><a href="match.html" class="fc-button secondary">Find a buyer</a></div></div>
-<aside class="fc-livestock-aside"><strong>Animal health information</strong><p>News about vaccination and disease-control measures can change quickly. FarmConnect is not a veterinary authority and does not issue movement permits or certify animals. Always follow the latest district veterinary guidance and official Ministry of Fisheries and Livestock notices.</p></aside>
+<aside class="fc-livestock-aside"><strong>Animal health information</strong><p>News about vaccination and disease-control measures can change quickly. Ubulimi is not a veterinary authority and does not issue movement permits or certify animals. Always follow the latest district veterinary guidance and official Ministry of Fisheries and Livestock notices.</p></aside>
 </div></section>
 <section class="fc-section"><div class="fc-wrap">
 <div class="fc-hub-heading"><div><p class="fc-eyebrow">From original publishers</p><h2>Livestock, poultry &amp; fisheries news</h2><p>Read a summary, then visit the original source for current requirements and complete details.</p></div><a href="news.html">Browse all farming news →</a></div>
@@ -100,7 +100,7 @@
 </div>
 <p class="fc-hub-note">For official animal-health guidance: <a href="https://www.mfl.gov.zm/" target="_blank" rel="noopener noreferrer">Ministry of Fisheries and Livestock ↗</a>. For practical reporting on livestock disease: <a href="https://www.fao.org/zambia/" target="_blank" rel="noopener noreferrer">FAO Zambia ↗</a>.</p>
 </div></section>
-</main><footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>FarmConnect Zambia · Free decision support for livestock and fish farmers</span><a href="feedback.html?feature=general">Help improve this hub</a></div></footer>
+</main><footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>Ubulimi · Free decision support for livestock and fish farmers</span><a href="feedback.html?feature=general">Help improve this hub</a></div></footer>
 <script>
 (()=>{
 "use strict";
@@ -120,8 +120,8 @@ function drawNews(){
   const tag=create("span",story.category);tag.className="fc-hub-tag";
   const title=create("h3",story.title);
   const summary=create("p",story.summary||"Read this update from the original publisher.");
-  const meta=create("small","FarmConnect record: "+formatDate(story.published_at||story.created_at));
-  const link=create("a","Read story on FarmConnect →");link.href="news.html?story="+encodeURIComponent(story.id);
+  const meta=create("small","Ubulimi record: "+formatDate(story.published_at||story.created_at));
+  const link=create("a","Read story on Ubulimi →");link.href="news.html?story="+encodeURIComponent(story.id);
   const src=String(story.source_url||"");
   card.append(tag,title,summary,meta,link);
   if(/^https:\/\//.test(src)){const original=create("a","Original publisher ↗");original.href=src;original.target="_blank";original.rel="noopener noreferrer";card.append(original)}
