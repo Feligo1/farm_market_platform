@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Find agricultural commodity prices, connect with buyers and sellers, post produce, and read farming news in Zambia.">
-<title>FarmConnect Zambia | Market prices and buyers for farmers</title>
+<title>Ubulimi | Market prices and buyers for farmers</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><meta name="theme-color" content="#235c40"><link rel="manifest" href="manifest.json">
-<script src="farmconnect-nav.js?v=20261123-9" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <style>
 .fc-home-hero{background:#194932 url("images/maize.jpg") center/cover;color:white;padding:76px 0 74px;position:relative;overflow:hidden}
 .fc-home-hero:before{content:"";position:absolute;right:-150px;top:-220px;width:670px;height:670px;border:1px solid #ffffff1b;border-radius:50%;box-shadow:0 0 0 94px #ffffff08,0 0 0 180px #ffffff05;pointer-events:none}
@@ -51,23 +51,24 @@
 @media(max-width:1030px){.fc-home-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-home-prices{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-home-news-card{grid-template-columns:110px minmax(0,1fr)}.fc-home-news-card img{width:110px;height:120px}}
 @media(max-width:740px){.fc-home-hero{padding:44px 0 66px}.fc-home-hero-grid{grid-template-columns:1fr;gap:27px}.fc-home-hero h1{font-size:clamp(2.35rem,9.5vw,3.5rem)!important}.fc-home-price{padding:19px}.fc-home-actions{margin-top:-23px;gap:10px}.fc-home-action{padding:16px}.fc-home-action strong{font-size:.93rem}.fc-home-action>span:last-child{font-size:.76rem}.fc-home-prices{gap:10px}.fc-home-price-card{padding:17px}.fc-home-price-card strong{font-size:1.4rem}.fc-home-feature{grid-template-columns:1fr;padding:22px;gap:12px}.fc-home-feature .fc-button{width:100%}.fc-home-news{grid-template-columns:1fr}.fc-home-news-card{grid-template-columns:100px 1fr;gap:11px}.fc-home-news-card img{width:100px;height:104px}.fc-home-news-card h3{font-size:.94rem}}
 @media(max-width:380px){.fc-home-actions{grid-template-columns:1fr}.fc-home-action{display:grid;grid-template-columns:40px 1fr;align-items:center}.fc-home-action>span:last-child{grid-column:2}.fc-home-prices{grid-template-columns:1fr}}
-</style></head><body class="fc-redesign">
+</style><link rel="stylesheet" href="ubulimi-home.css?v=1"></head><body class="fc-redesign ub-home">
 <main class="fc-main">
 <section class="fc-home-hero"><div class="fc-wrap fc-home-hero-grid">
-<div><p class="fc-eyebrow">Cloud-Based Platform for Farmers in Zambia</p><h1>Better prices.<br><em>Better opportunities.</em></h1><p class="fc-lead">See sourced crop and livestock prices, find people buying produce, chickens and other farm products, and advertise what you sell or buy. Built for Zambian farmers and traders.</p>
+<div><p class="fc-eyebrow">Cloud-Based Platform for Farmers in Zambia</p><h1>Know your market.<br><em>Grow your future.</em></h1><p class="fc-lead">See sourced crop and livestock prices, find people buying produce, chickens and other farm products, and advertise what you sell or buy. Built for Zambian farmers and traders.</p>
 <div class="fc-action-row"><a class="fc-button" href="find-buyers.html">Find buyers &amp; sellers →</a><a class="fc-button secondary" href="post-listing.html">Post your produce</a></div>
 <p class="fc-note">Free to browse and post. No account needed to submit a listing.</p></div>
 <div class="fc-home-price"><p class="fc-eyebrow">Price finder</p><h2>Check a crop price</h2><p class="fc-note">Latest available published national average, not a live local quote.</p>
 <label for="fcHomeCrop">Select your commodity</label><select id="fcHomeCrop"><option value="">Loading published prices…</option></select>
 <div class="fc-home-price-output"><strong id="fcHomeCropPrice">—</strong><small id="fcHomeCropMeta">Choose a commodity</small></div><a href="prices.html">Compare prices &amp; view history →</a></div>
 </div></section>
+<div class="ub-gold"><div class="fc-wrap"><span>Published market information</span><span>Direct farmer-to-buyer connections</span><span>Free public access</span></div></div>
 <div class="fc-wrap"><div class="fc-home-actions">
 <a class="fc-home-action" href="prices.html"><span class="fc-home-action-icon" aria-hidden="true">K</span><strong>Market prices</strong><span>Check published prices and previous trends.</span></a>
 <a class="fc-home-action" href="find-buyers.html"><span class="fc-home-action-icon" aria-hidden="true">↗</span><strong>Find a market</strong><span>Browse buyers and sellers across Zambia.</span></a>
 <a class="fc-home-action" href="post-listing.html?type=seller"><span class="fc-home-action-icon" aria-hidden="true">＋</span><strong>Sell produce</strong><span>Advertise crops and your available quantity.</span></a>
 <a class="fc-home-action" href="post-listing.html?type=buyer"><span class="fc-home-action-icon" aria-hidden="true">⇄</span><strong>Buy produce</strong><span>Tell farmers exactly what you want to buy.</span></a>
 </div></div>
-<section class="fc-section" style="padding-bottom:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Free decision tools</p><h2>Make better selling decisions</h2><p>Find relevant crop buyers and compare what you could earn after your costs.</p></div></div>
+<section class="fc-section ub-services" style="padding-bottom:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Free decision tools</p><h2>Make better selling decisions</h2><p>Find relevant crop buyers and compare what you could earn after your costs.</p></div></div>
 <div class="fc-service-grid">
 <a class="fc-service" href="livestock.html"><small>Livestock &amp; fisheries</small><strong>Animal market hub</strong><span>Find poultry, cattle, goat and fish news with sourced historical prices and trading guidance.</span></a>
 <a class="fc-service" href="match.html"><small>Match your produce</small><strong>Find my buyer</strong><span>Search approved buying requests by commodity, quantity, location and price.</span></a>
@@ -79,12 +80,12 @@
 <div class="fc-home-prices" id="fcHomePriceCards" aria-live="polite"><div class="fc-empty">Loading published prices…</div></div>
 <p id="fcHomePriceStatus" class="fc-status" role="status"></p></div></section>
 <section class="fc-section" id="fcHomeOpportunities" hidden style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Marketplace</p><h2>Buyers looking for produce</h2><p>Recently reviewed buying requests you can respond to directly.</p></div><a class="fc-link" href="find-buyers.html">View marketplace →</a></div><div class="fc-service-grid" id="fcHomeOpportunitiesGrid"></div></div></section>
-<section class="fc-section" style="padding-top:0"><div class="fc-wrap"><div class="fc-home-feature"><div><p class="fc-eyebrow">Direct connections</p><h2>Have maize, tomatoes or another crop?</h2><p>Register your produce and preferred price, or let farmers know what you need to buy. Listings are reviewed before anyone can see your contact details.</p></div><a class="fc-button" href="post-listing.html">Create a free listing →</a></div></div></section>
+<section class="fc-section ub-story"><div class="fc-wrap"><div class="ub-story-photo" role="img" aria-label="Maize crop"></div><div class="fc-home-feature"><div><p class="fc-eyebrow">Direct connections</p><h2>Have maize, tomatoes or another crop?</h2><p>Register your produce and preferred price, or let farmers know what you need to buy. Listings are reviewed before anyone can see your contact details.</p></div><a class="fc-button" href="post-listing.html">Create a free listing →</a></div></div></section>
 <section class="fc-section" style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">From the field</p><h2>Recent farming updates</h2><p>Source-linked agricultural news, weather advisories and digital farming initiatives.</p></div><a href="news.html" class="fc-link">Read all news →</a></div>
 <div class="fc-home-news" id="fcHomeNews"><div class="fc-home-no-news">Loading agricultural news…</div></div></div></section>
-<section class="fc-section" id="fcHomeSponsor" hidden style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Partners</p><h2>Sponsored information</h2><p>Advertising is labelled and kept separate from our agricultural price information.</p></div></div><div id="fcHomeSponsorGrid" class="fc-service-grid"></div></div></section>
+<section class="fc-section ub-help"><div class="fc-wrap"><div><p class="fc-eyebrow">Support for farmers</p><h2>How can we help you?</h2><a class="fc-link" href="farmer-guide.html">Open farmer guide →</a></div><div><details><summary>Where do prices come from?</summary><p>Published agricultural observations. Check the source, date and measurement unit on the prices page.</p></details><details><summary>How do I find a buyer?</summary><p>Browse reviewed buying requests or submit a selling offer for review.</p></details><details><summary>Do I need an account?</summary><p>No account is required to browse market information or submit a listing.</p></details></div></div></section><section class="fc-section" id="fcHomeSponsor" hidden style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Partners</p><h2>Sponsored information</h2><p>Advertising is labelled and kept separate from our agricultural price information.</p></div></div><div id="fcHomeSponsorGrid" class="fc-service-grid"></div></div></section>
 </main>
-<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> FarmConnect Zambia · For farmers, buyers &amp; sellers</span><span><a href="news.html">News</a> · <a href="prices.html">Market history</a></span></div></footer>
+<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> Ubulimi · For farmers, buyers &amp; sellers</span><span><a href="news.html">News</a> · <a href="prices.html">Market history</a></span></div></footer>
 <script>
 (()=>{
 'use strict';
@@ -173,5 +174,5 @@ loadPrices();loadOpportunities();loadNews();loadSponsored();
 })();
 </script>
 <div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><a href="https://feligo1.github.io/daka-felix-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Visit Felix Daka’s portfolio" style="display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;max-width:100%;flex-wrap:wrap;justify-content:center"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></a></div>
-<a href="app.html" style="display:block;text-align:center;padding:14px;color:inherit;font-weight:650">Open FarmConnect mobile app</a>
+<a href="app.html" style="display:block;text-align:center;padding:14px;color:inherit;font-weight:650">Open Ubulimi mobile app</a>
 </body></html>
