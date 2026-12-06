@@ -87,9 +87,38 @@ Deno.serve(async(req:Request)=>{
     await audit(actor,"upload","farmconnect-media",fileName);
     return reply({success:true,url:publicUrl.publicUrl,mime});
   }
+  if(resource==="app_branding"){
+    const columns="app_icon_url,app_launch_logo_url,app_icon_color,app_launch_color,logo_url";
+    if(req.method==="GET"){
+      const {data,error}=await db.from("site_appearance").select(columns).eq("id",1).single();
+      if(error)throw error;return reply({success:true,branding:data});
+    }
+    if(req.method!=="POST")return reply({success:false,error:"Method not allowed"},405);
+    const input=await req.json().catch(()=>null);
+    if(!input||typeof input!=="object"||Array.isArray(input))return reply({success:false,error:"Invalid branding settings"},400);
+    const payload:Record<string,unknown>={};
+    for(const field of ["app_icon_url","app_launch_logo_url"]){
+      if(!(field in input))continue;
+      const source=String(input[field]||"").trim();
+      if(source&&(source.length>1900||!/^https:\/\//i.test(source)))return reply({success:false,error:"Image must use a valid HTTPS URL"},400);
+      payload[field]=source||null;
+    }
+    for(const field of ["app_icon_color","app_launch_color"]){
+      if(!(field in input))continue;
+      const color=String(input[field]||"");
+      if(!/^#[0-9a-fA-F]{6}$/.test(color))return reply({success:false,error:"Invalid background colour"},400);
+      payload[field]=color;
+    }
+    if(!Object.keys(payload).length)return reply({success:false,error:"No branding changes provided"},400);
+    payload.updated_at=new Date().toISOString();
+    const {data,error}=await db.from("site_appearance").update(payload).eq("id",1).select(columns).single();
+    if(error)throw error;
+    await audit(actor,"update","app_branding",1);
+    return reply({success:true,branding:data});
+  }
   if(resource==="appearance"){
     if(req.method==="GET"){
-      const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url,updated_at").eq("id",1).single();
+      const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url,app_icon_url,app_launch_logo_url,app_icon_color,app_launch_color,updated_at").eq("id",1).single();
       if(error)throw error;return reply({success:true,appearance:data});
     }
     if(req.method!=="POST")return reply({success:false,error:"Method not allowed"},405);

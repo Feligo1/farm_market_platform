@@ -330,7 +330,7 @@ Deno.serve(async (req: Request) => {
    if(error)throw error;return respond({success:true,news:data,count:data?.length||0});
   }
   if(endpoint==="appearance" && req.method==="GET"){
-    const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url").eq("id",1).single();
+    const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url,app_icon_url,app_launch_logo_url,app_icon_color,app_launch_color").eq("id",1).single();
     if(error)throw error;
     return respond({success:true,appearance:data});
   }
