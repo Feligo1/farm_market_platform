@@ -1,4 +1,4 @@
-/* FarmConnect public appearance – published site preferences only. */
+/* Ubulimi public appearance – published site preferences only. */
 (()=>{
 "use strict";
 const API="https://qlfsmwvehigoildkuevq.supabase.co/functions/v1/farmconnect-api/appearance";

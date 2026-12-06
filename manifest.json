@@ -1,6 +1,6 @@
 {
-  "name": "FarmConnect Zambia",
-  "short_name": "FarmConnect",
+  "name": "Ubulimi",
+  "short_name": "Ubulimi",
   "description": "Market information for Zambian farmers",
   "start_url": "./app.html",
   "scope": "./",

@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Find matching Zambian agricultural buyers and sellers, save searches, and contact people directly. Free to use.">
-<title>Find My Match | FarmConnect Zambia</title>
+<title>Find My Match | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3">
-<script src="farmconnect-nav.js?v=20261123-9" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <style>
 .fc-match-layout{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:24px;align-items:start}
 .fc-match-form,.fc-match-result{background:white;border:1px solid #dae5dc;border-radius:13px;padding:24px}
@@ -35,7 +35,7 @@
 @media(max-width:560px){.fc-match-form,.fc-match-result{padding:18px}}
 </style></head><body class="fc-redesign">
 <main class="fc-main"><section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Free buyer–seller matching</p><h1>Find your market match.</h1>
-<p class="fc-lead">Tell FarmConnect what you want to buy or sell. We'll compare it with administrator-approved listings using crop, location, quantity and price. No account or paid service is needed.</p></div></section>
+<p class="fc-lead">Tell Ubulimi what you want to buy or sell. We'll compare it with administrator-approved listings using crop, location, quantity and price. No account or paid service is needed.</p></div></section>
 <section class="fc-section"><div class="fc-wrap fc-match-layout">
 <form id="fcMatchForm" class="fc-match-form">
 <h2>What are you looking for?</h2>
@@ -52,7 +52,7 @@
 <div id="fcMatchResults" class="fc-match-cards"><div class="fc-match-empty">Choose your commodity to begin.</div></div>
 <div class="fc-match-empty" style="margin-top:22px"><strong>Don't have a listing yet?</strong><p>Posting is free. Enter what you want to buy or sell, then an administrator can review it.</p><a href="post-listing.html">Post a free listing →</a></div>
 </section></div></section></main>
-<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>FarmConnect Zambia · Matching based on public listings</span><a href="find-buyers.html">Browse the full marketplace</a></div> <a href="feedback.html?feature=matching" style="font-weight:700">Share feedback →</a></footer>
+<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>Ubulimi · Matching based on public listings</span><a href="find-buyers.html">Browse the full marketplace</a></div> <a href="feedback.html?feature=matching" style="font-weight:700">Share feedback →</a></footer>
 <script>
 (()=>{
 "use strict";
@@ -122,7 +122,7 @@ function renderCard(match,p){
  const badge=el("span","Admin-reviewed listing");badge.className="fc-match-badge";
  const score=el("small",match.score>=85?"Strong criteria match":match.score>=65?"Potential match":"Check details carefully");
  top.append(badge,score);
- const title=el("h3",row.commodity||"Produce"),name=el("p",(row.business_name||row.farm_name||"FarmConnect member")+" · "+(row.location||"Location unavailable"));
+ const title=el("h3",row.commodity||"Produce"),name=el("p",(row.business_name||row.farm_name||"Ubulimi member")+" · "+(row.location||"Location unavailable"));
  const specs=el("div");specs.className="fc-match-specs";
  const qty=value(p.role==="seller"?row.min_volume:row.available_volume),price=value(p.role==="seller"?row.max_price:row.price_per_kg);
  for(const [label,content] of [[p.role==="seller"?"Minimum volume":"Available quantity",qty?qty.toLocaleString("en-ZM")+" "+(row.quantity_unit||"kg"):"Not stated"],
@@ -133,7 +133,7 @@ function renderCard(match,p){
  const phone=String(row.contact_phone||"").replace(/\D/g,""),links=el("div");links.className="fc-match-links";
  if(/^260[79]\d{8}$/.test(phone)){
   const call=el("a","Call");call.href="tel:+"+phone;
-  const whats=el("a","WhatsApp");whats.href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hello, I found your "+row.commodity+" listing on FarmConnect. Can we discuss it?");whats.target="_blank";whats.rel="noopener noreferrer";links.append(call,whats);
+  const whats=el("a","WhatsApp");whats.href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hello, I found your "+row.commodity+" listing on Ubulimi. Can we discuss it?");whats.target="_blank";whats.rel="noopener noreferrer";links.append(call,whats);
  }else links.append(el("span","No contact number available"));
  wrap.append(top,title,name,specs,note,links);
  return wrap;
@@ -181,7 +181,7 @@ $("fcMatchCrop").addEventListener("input",updateLabel);
 $("fcMatchForm").addEventListener("submit",event=>{event.preventDefault();find()});
 $("fcMatchSave").addEventListener("click",()=>{
  const p=criteria();if(!p.commodity){$("fcMatchSaveMessage").textContent="Enter a commodity before saving.";return}
- try{const type=p.role==="seller"?"buyers":"sellers";const seen=loaded?listings[type].map(x=>rank(x,p)?type+":"+x.id:null).filter(Boolean):[];localStorage.setItem(STORAGE,JSON.stringify({...p,seen}));savedSearchSeen=seen;$("fcMatchSaveMessage").textContent="Search saved. When you revisit this page on this browser, FarmConnect can highlight newly approved matches. It does not send SMS or push alerts."}
+ try{const type=p.role==="seller"?"buyers":"sellers";const seen=loaded?listings[type].map(x=>rank(x,p)?type+":"+x.id:null).filter(Boolean):[];localStorage.setItem(STORAGE,JSON.stringify({...p,seen}));savedSearchSeen=seen;$("fcMatchSaveMessage").textContent="Search saved. When you revisit this page on this browser, Ubulimi can highlight newly approved matches. It does not send SMS or push alerts."}
  catch{$("fcMatchSaveMessage").textContent="Your browser does not allow local saved searches."}
 });
 const query=new URLSearchParams(location.search);

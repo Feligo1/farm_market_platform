@@ -1,7 +1,7 @@
-/* FarmConnect lightweight offline shell. No authentication or API responses are cached. */
-const CACHE="farmconnect-public-shell-v5";
+/* Ubulimi lightweight offline shell. No authentication or API responses are cached. */
+const CACHE="farmconnect-public-shell-v6";
 const SHELL=[
- "./","./app.html","./mobile-app.css","./mobile-app.js","./app-icon.svg","./manifest.json","./index.html","./prices.html","./find-buyers.html","./post-listing.html",
+ "./","./app.html","./mobile-app.css","./mobile-app.js","./app-icon.svg","./manifest.json","./index.html","./ubulimi-home.css","./images/maize.jpg","./prices.html","./find-buyers.html","./post-listing.html",
  "./match.html","./profit-calculator.html","./farmer-guide.html","./news.html","./livestock.html","./feedback.html",
  "./farmconnect-redesign.css","./farmconnect-mobile.css","./farmconnect-nav.js","./farmconnect-appearance.js"
 ];

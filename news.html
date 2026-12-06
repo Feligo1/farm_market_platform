@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Latest sourced agricultural news, farming alerts and market updates for Zambia.">
-<title>Agricultural News | FarmConnect Zambia</title>
+<title>Agricultural News | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=3"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#235c40">
-<script src="farmconnect-nav.js?v=20261123-9" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <style>
 .fc-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
 .fc-story{background:white;border:1px solid var(--fc-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -91,7 +91,7 @@
 <div class="fc-ad-grid" id="fcAdsGrid"></div>
 </div></section>
 </main>
-<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> FarmConnect Zambia · Sources remain with their original publishers</span><span><a href="index.html">Home</a> · <a href="prices.html">Market prices</a></span></div></footer>
+<footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> Ubulimi · Sources remain with their original publishers</span><span><a href="index.html">Home</a> · <a href="prices.html">Market prices</a></span></div></footer>
 <dialog id="fcNewsDialog" class="fc-news-modal" aria-labelledby="fcArticleTitle">
 <div class="fc-news-modal-inside"><header><div><p id="fcArticleCategory" class="fc-eyebrow"></p><h2 id="fcArticleTitle"></h2><p class="fc-note" id="fcArticleMeta"></p></div><button type="button" class="fc-news-close" id="fcCloseDialog" aria-label="Close article">Close</button></header>
 <div id="fcArticleMedia"></div><p id="fcArticleSummary" class="fc-lead"></p><p id="fcArticleBody" class="fc-article-text"></p><p><a id="fcArticleSource" class="fc-link" target="_blank" rel="noopener noreferrer" hidden>Read the original source ↗</a></p>
@@ -215,7 +215,7 @@ function render(){
     card.append(player);
   }else{
     const img=makeMedia(item.image_url,'Illustration for '+item.title);
-    card.append(img||Object.assign(node('div','FarmConnect · Agriculture'),{className:'fc-story-placeholder'}));
+    card.append(img||Object.assign(node('div','Ubulimi · Agriculture'),{className:'fc-story-placeholder'}));
   }
   const body=node('div');body.className='fc-story-body';
   const label=node('span',item.category||'Agricultural news');label.className='fc-story-tag';

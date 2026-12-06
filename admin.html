@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FarmConnect · Admin Control Center</title>
+<title>Ubulimi · Admin Control Center</title>
 <style>
 :root{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#1b3029;background:#f2f6f3}
 *{box-sizing:border-box}body{margin:0}header{background:#123e2b;color:white;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -232,14 +232,14 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 @media(max-width:660px){.fc-review-controls select,.fc-review-controls textarea{width:100%}}
 </style></head>
 <body class="fc-admin-redesign">
-<header><div><h1>Administration</h1><small>FarmConnect Zambia · Secure workspace</small></div>
+<header><div><h1>Administration</h1><small>Ubulimi · Secure workspace</small></div>
 <nav><a href="#" id="logout">Sign out</a></nav></header>
-<main><div class="intro"><div><span class="fc-admin-kicker">FARMCONNECT / CONTROL CENTER</span><h2 id="fcCurrentPageTitle">Overview</h2><p class="muted" id="fcCurrentPageIntro">Your publishing, marketplace and data operations in one place.</p></div><span id="who" class="pill">Verifying access…</span></div>
+<main><div class="intro"><div><span class="fc-admin-kicker">UBULIMI / CONTROL CENTER</span><h2 id="fcCurrentPageTitle">Overview</h2><p class="muted" id="fcCurrentPageIntro">Your publishing, marketplace and data operations in one place.</p></div><span id="who" class="pill">Verifying access…</span></div>
 <div id="loginMessage"></div>
 <div hidden aria-hidden="true"><span id="pendingMetric"></span></div>
 <div class="fc-admin-shell">
 <aside class="fc-admin-sidebar" aria-label="Admin sections">
-<div class="fc-admin-brand"><span class="fc-admin-brand-mark">FC</span><div><strong>FarmConnect</strong><small>Administration</small></div></div><p class="fc-admin-nav-eyebrow">WORKSPACE</p>
+<div class="fc-admin-brand"><span class="fc-admin-brand-mark">FC</span><div><strong>Ubulimi</strong><small>Administration</small></div></div><p class="fc-admin-nav-eyebrow">WORKSPACE</p>
 <nav class="fc-admin-section-nav" aria-label="Admin functions">
 <button type="button" id="fcQuickOverview" class="fc-admin-section-button" data-view="overview" aria-controls="fcOverviewPanel"><span>Overview</span><small>Activity and quick actions</small></button>
 <button type="button" id="fcQuickPending" class="fc-admin-section-button" data-view="pending" aria-controls="fcPendingWorkspace" aria-current="page"><span>Buyer &amp; seller requests</span><small>Review listings</small></button>
@@ -250,7 +250,7 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <button type="button" id="fcQuickAppearance" class="fc-admin-section-button" data-view="appearance" aria-controls="fcAppearancePanel"><span>Website appearance</span><small>Images and colours</small></button>
 <button type="button" id="fcQuickAdvanced" class="fc-admin-section-button" data-view="advanced" aria-controls="workspace"><span>Advanced data tools</span><small>Records and imports</small></button>
 </nav>
-<div class="fc-admin-side-note">FarmConnect Zambia<br><small>Secure administrator workspace</small></div>
+<div class="fc-admin-side-note">Ubulimi<br><small>Secure administrator workspace</small></div>
 </aside>
 <div class="fc-admin-content" id="fcAdminContent">
 <section id="fcOverviewPanel" class="fc-admin-overview-page" hidden>
@@ -303,7 +303,7 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <div class="fc-appearance-field full"><label for="fcOverlay">Photo darkening: <output id="fcOverlayLabel">74%</output></label><input id="fcOverlay" type="range" min="35" max="90" value="74" step="1"><small class="fc-appearance-help">Keep text readable over the background photo.</small></div>
 </div><div class="controls" style="margin-top:20px"><button type="submit" id="fcSaveAppearance">Save website appearance</button><button type="button" class="secondary" id="fcResetAppearance">Reset to previous saved settings</button></div>
 <p class="muted" id="fcAppearanceStatus" role="status"></p></form>
-<div class="fc-appearance-preview" id="fcAppearancePreview"><div class="fc-appearance-hero-preview" id="fcHeroPreview"><strong>Better prices.<br>Better opportunities.</strong><small>See how your chosen background looks behind homepage text.</small></div><div class="fc-appearance-base-preview">Website page background preview · FarmConnect Zambia</div></div>
+<div class="fc-appearance-preview" id="fcAppearancePreview"><div class="fc-appearance-hero-preview" id="fcHeroPreview"><strong>Better prices.<br>Better opportunities.</strong><small>See how your chosen background looks behind homepage text.</small></div><div class="fc-appearance-base-preview">Website page background preview · Ubulimi</div></div>
 </div></section>
 <section class="card" id="workspace" hidden><h3 id="fcManageTitle">Manage content and data</h3><div class="controls fc-admin-resources"><a href="news.html" target="_blank" rel="noopener noreferrer">View news ↗</a><a href="index.html" target="_blank" rel="noopener noreferrer">View website ↗</a></div><div class="controls">
 <label for="resource" id="fcAdvancedPickerLabel" hidden>Advanced resource</label><select id="resource" class="grow" hidden>
@@ -345,19 +345,19 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <p id="tableMessage" class="muted" role="status"></p><div class="table-wrap"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
 <div class="controls" style="margin-top:14px"><button class="secondary" id="previous">Previous</button><span id="pageInfo"></span><button class="secondary" id="next">Next</button></div>
 </section>
-<section class="card" id="fcSourceTools" hidden><h3>Historical data sources</h3><p class="muted">Import real observations only when date, named commodity, market, unit, currency and source are confirmed. FEWS NET publishes historical market-price data; not every product, market or unit is directly compatible with FarmConnect.</p>
+<section class="card" id="fcSourceTools" hidden><h3>Historical data sources</h3><p class="muted">Import real observations only when date, named commodity, market, unit, currency and source are confirmed. FEWS NET publishes historical market-price data; not every product, market or unit is directly compatible with Ubulimi.</p>
 <a href="https://fdw.fews.net/api/marketpricefacts/" target="_blank" rel="noopener noreferrer">FEWS NET price API</a> · <a href="https://fews.net/data/markets-and-trade" target="_blank" rel="noopener noreferrer">FEWS NET market data</a>
 <p class="muted">To add a sourced observation, choose <b>Price history → Add record</b>, select commodity and market, enter the original date, record the original source, then verify the evidence before publishing.</p>
 <div class="controls"><button id="fewsImport" class="secondary" type="button">Import FEWS NET Zambia (100 records/page)</button><span id="fewsInfo" class="muted">Source connector: administrator initiated</span></div>
 <h4>Import CSV from other sources</h4>
-<p class="muted">CSV columns: <code>commodity,market,price,date,unit,currency,source_name,source_url,external_id</code>. Use exact FarmConnect commodity and market names. Only ZMW per kg records are accepted; unmatched records are rejected, never guessed.</p>
+<p class="muted">CSV columns: <code>commodity,market,price,date,unit,currency,source_name,source_url,external_id</code>. Use exact Ubulimi commodity and market names. Only ZMW per kg records are accepted; unmatched records are rejected, never guessed.</p>
 <div class="controls"><input type="file" accept=".csv,text/csv" id="csvFile" aria-label="Historical price CSV">
 <input id="sourceName" placeholder="Original source organization" aria-label="Source organization">
 <input id="sourceUrl" placeholder="https://source.example/record" aria-label="Source URL">
 <button id="csvImport" type="button">Import CSV</button></div><p id="importInfo" class="muted" role="status"></p>
 </section>
 </div></div>
-</main><footer>FarmConnect Zambia · Administrator actions are audited</footer>
+</main><footer>Ubulimi · Administrator actions are audited</footer>
 <div id="editorBackdrop"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
 <div class="controls" style="justify-content:space-between"><h2 id="editorTitle">Record</h2><button id="closeEditor" class="secondary">Close</button></div>
 <p class="muted" id="formHelp"></p><form id="editForm"><div id="fields"></div><div class="controls"><button type="submit" id="save">Save record</button><button type="button" class="secondary" id="cancel">Cancel</button></div></form></div></div>
@@ -446,7 +446,7 @@ async function setup(){
  try{
   await api('GET','users',null,{limit:1});
   authorized=true;$('who').textContent='Admin access verified';
-  $('loginMessage').className='ok';$('loginMessage').textContent='Connected securely to the FarmConnect admin API';
+  $('loginMessage').className='ok';$('loginMessage').textContent='Connected securely to the Ubulimi admin API';
   const requested=location.hash.slice(1).toLowerCase();
   selectAdminSection(adminViews.includes(requested)?requested:'overview',false);
  }catch(e){$('loginMessage').className='error';$('loginMessage').textContent=e.message+'. Sign in with your administrator account and refresh.';$('who').textContent='No admin access'}
@@ -701,9 +701,9 @@ $('fcComposerForm').addEventListener('submit',async event=>{
   const content=$('fcComposerContent').value.trim(),summary=$('fcComposerSummary').value.trim();
   if(summary.length<18||content.length<35){message.textContent='Provide a useful summary (18+ characters) and article (35+ characters).';return}
   if(!validHttpsField('fcComposerSource')){message.textContent='Original source links must use HTTPS.';return}
-  Object.assign(payload,{category:$('fcComposerCategory').value,summary,content,author_name:$('fcComposerAuthor').value.trim()||'FarmConnect Editorial',source_url:$('fcComposerSource').value.trim()||null});
+  Object.assign(payload,{category:$('fcComposerCategory').value,summary,content,author_name:$('fcComposerAuthor').value.trim()||'Ubulimi Editorial',source_url:$('fcComposerSource').value.trim()||null});
   if($('fcComposerPublished').value)payload.published_at=composerIso('fcComposerPublished');
-  if(status==='published'&&!payload.source_url&&!confirm('This published article has no external source link. Confirm it is original FarmConnect content.'))return;
+  if(status==='published'&&!payload.source_url&&!confirm('This published article has no external source link. Confirm it is original Ubulimi content.'))return;
  }else{
   const description=$('fcComposerDescription').value.trim();
   if(description.length<15){message.textContent='Campaign description must be at least 15 characters.';return}
@@ -712,7 +712,7 @@ $('fcComposerForm').addEventListener('submit',async event=>{
   if(starts&&ends&&new Date(starts)>=new Date(ends)){message.textContent='Campaign end date must follow the start date.';return}
   Object.assign(payload,{description,target_url:$('fcComposerTarget').value.trim(),placement:$('fcComposerPlacement').value,starts_at:starts,ends_at:ends});
  }
- const save=$('fcComposerSave');save.disabled=true;message.textContent='Saving to FarmConnect…';
+ const save=$('fcComposerSave');save.disabled=true;message.textContent='Saving to Ubulimi…';
  try{
   const method=composerEditId?'PATCH':'POST';
   await api(method,resource.value,payload,composerEditId?{id:composerEditId}:{});
