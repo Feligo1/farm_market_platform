@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "FarmConnect Zambia",
+    "slug": "farmconnect-zambia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.feligo.farmconnect",
+      "supportsTablet": true,
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.feligo.farmconnect",
+      "versionCode": 1
+    },
+    "icon": "./assets/icon.png"
+  }
+}

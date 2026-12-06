@@ -1,0 +1,76 @@
+name: FarmConnect native builds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'native/**'
+      - '.github/workflows/native-mobile.yml'
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select Xcode
+        run: xcodebuild -version
+      - name: Prepare icon and dependencies
+        run: |
+          mkdir -p assets
+          npx --yes sharp-cli@5.2.0 -i ../app-icon.svg -o assets/icon.png resize 1024 1024
+          npm install
+          npx expo install --check
+          npm run check
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --no-install
+      - name: Install pods
+        run: cd ios && pod install
+      - name: Build physical iPhone release without signing
+        run: |
+          WORKSPACE=$(find ios -maxdepth 1 -name '*.xcworkspace' -print -quit)
+          SCHEME=$(basename "$WORKSPACE" .xcworkspace)
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          /usr/bin/ditto -c -k --keepParent Payload FarmConnect.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FarmConnect-iPhone-IPA
+          path: native/FarmConnect.ipa
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare icon and dependencies
+        run: |
+          mkdir -p assets
+          npx --yes sharp-cli@5.2.0 -i ../app-icon.svg -o assets/icon.png resize 1024 1024
+          npm install
+          npx expo install --check
+          npm run check
+      - name: Generate Android project
+        run: npx expo prebuild --platform android --no-install
+      - name: Build installable test APK
+        run: cd android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FarmConnect-Android-test-APK
+          path: native/android/app/build/outputs/apk/release/*.apk
