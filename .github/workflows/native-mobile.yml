@@ -28,6 +28,7 @@ jobs:
           node prepare-icon.mjs
           npx expo install --check
           npm run check
+          npx expo export --platform all --output-dir .build-validation
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --no-install
       - name: Install pods
@@ -68,6 +69,7 @@ jobs:
           node prepare-icon.mjs
           npx expo install --check
           npm run check
+          npx expo export --platform all --output-dir .build-validation
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
       - name: Build installable test APK
