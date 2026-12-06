@@ -2,20 +2,20 @@
   "expo": {
     "name": "Ubulimi",
     "slug": "ubulimi",
-    "version": "1.5.2",
+    "version": "1.5.3",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.feligo.farmconnect",
       "supportsTablet": true,
-      "buildNumber": "9",
+      "buildNumber": "10",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.feligo.farmconnect",
-      "versionCode": 9
+      "versionCode": 10
     },
     "icon": "./assets/icon.png",
     "splash": {

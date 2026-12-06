@@ -14,3 +14,6 @@ const image=sharp(bytes,{limitInputPixels:25000000});
 await mkdir('assets',{recursive:true});
 await image.rotate().flatten({background:'#ffffff'}).trim({background:'#ffffff',threshold:18}).resize(880,880,{fit:'inside'}).extend({top:72,bottom:72,left:72,right:72,background:'#ffffff'}).resize(1024,1024,{fit:'contain',background:'#ffffff'}).removeAlpha().png().toFile('assets/icon.png');
 console.log('Created Ubulimi launcher icon from the published system logo.');
+
+// Keep the administrator's original lettering, proportions and signature intact.
+await sharp(bytes,{limitInputPixels:25000000}).rotate().trim({threshold:12}).resize(1000,600,{fit:'inside',withoutEnlargement:true}).png().toFile('assets/wordmark.png');
