@@ -230,7 +230,7 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 .fc-review-controls textarea{min-width:min(100%,250px);flex:1}
 .fc-review-controls small{font-size:.73rem;color:#598269}
 @media(max-width:660px){.fc-review-controls select,.fc-review-controls textarea{width:100%}}
-</style></head>
+</style><style>.ub-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}.ub-shortcuts button{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;background:#fff!important;color:#193c29!important;border:1px solid #dce7db!important;border-radius:12px!important;padding:17px!important}.ub-shortcuts strong{font-size:15px}.ub-shortcuts small{grid-column:1;color:#617467;font-weight:400}.ub-shortcuts span{grid-column:2;grid-row:1/3;align-self:center;color:#287548}.ub-admin-intro{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.ub-admin-intro h3{margin:0 0 6px;font-size:23px}.ub-admin-intro p,.ub-brand-item p,.ub-brand-note p{color:#52675a;line-height:1.55;font-size:14px;margin:5px 0 12px}.ub-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ub-brand-item{border:1px solid #dbe5d9;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}.ub-brand-item h4{font-size:17px;margin:0}.ub-preview{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:5px auto 10px;border:1px solid #cbd9c9}.ub-preview-icon{width:132px;height:132px;border-radius:30px;background:#e8efdb;padding:15px}.ub-preview-launch{width:min(100%,210px);height:230px;border-radius:20px;background:#f7f5eb;padding:15px}.ub-preview img{width:100%;height:100%;object-fit:contain}.ub-preview span{font-size:12px;color:#586a5d;text-align:center}.ub-brand-item input[type=file]{max-width:100%;font-size:12px}.ub-brand-item input[type=url]{width:100%;box-sizing:border-box}.ub-brand-item input[type=color]{height:40px;width:100%;border:1px solid #dbe5d9;border-radius:6px}.ub-brand-item details{font-size:13px}.ub-brand-item details>*{margin-top:8px}.ub-brand-item small{color:#52675a;min-height:18px}.ub-upload-label,.ub-brand-item label{font-weight:700;font-size:13px}.ub-brand-note{margin:18px 0;padding:15px;border-left:3px solid #34714b;background:#f5f8f2}.ub-animate img{animation:ub-launch-preview 1.3s ease-in-out both}@keyframes ub-launch-preview{0%{opacity:0;transform:scale(.96)}35%{opacity:1;transform:translateY(-4px) scale(1.02);filter:drop-shadow(0 0 10px #e8ba39)}65%{transform:translateY(1px);filter:drop-shadow(0 0 5px #e8ba39)}100%{transform:none;filter:none}}@media(max-width:650px){.ub-shortcuts,.ub-brand-grid{grid-template-columns:1fr}.ub-admin-intro{flex-direction:column}.ub-brand-item{padding:14px}}@media(prefers-reduced-motion:reduce){.ub-animate img{animation:none}}</style></head>
 <body class="fc-admin-redesign">
 <header><div><h1>Administration</h1><small>Ubulimi · Secure workspace</small></div>
 <nav><a href="#" id="logout">Sign out</a></nav></header>
@@ -239,7 +239,7 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <div hidden aria-hidden="true"><span id="pendingMetric"></span></div>
 <div class="fc-admin-shell">
 <aside class="fc-admin-sidebar" aria-label="Admin sections">
-<div class="fc-admin-brand"><span class="fc-admin-brand-mark">FC</span><div><strong>Ubulimi</strong><small>Administration</small></div></div><p class="fc-admin-nav-eyebrow">WORKSPACE</p>
+<div class="fc-admin-brand"><span class="fc-admin-brand-mark">U</span><div><strong>Ubulimi</strong><small>Administration</small></div></div><p class="fc-admin-nav-eyebrow">WORKSPACE</p>
 <nav class="fc-admin-section-nav" aria-label="Admin functions">
 <button type="button" id="fcQuickOverview" class="fc-admin-section-button" data-view="overview" aria-controls="fcOverviewPanel"><span>Overview</span><small>Activity and quick actions</small></button>
 <button type="button" id="fcQuickPending" class="fc-admin-section-button" data-view="pending" aria-controls="fcPendingWorkspace" aria-current="page"><span>Buyer &amp; seller requests</span><small>Review listings</small></button>
@@ -247,15 +247,17 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <button type="button" id="fcQuickAds" class="fc-admin-section-button" data-view="ads" aria-controls="workspace"><span>Adverts</span><small>Manage campaigns</small></button>
 <button type="button" id="fcQuickInsights" class="fc-admin-section-button" data-view="insights" aria-controls="fcInsightsPanel"><span>Marketplace insights</span><small>Business overview</small></button>
 <button type="button" id="fcQuickFeedback" class="fc-admin-section-button" data-view="feedback" aria-controls="fcFeedbackPanel"><span>Farmer feedback</span><small>Research results</small></button>
-<button type="button" id="fcQuickAppearance" class="fc-admin-section-button" data-view="appearance" aria-controls="fcAppearancePanel"><span>Website appearance</span><small>Images and colours</small></button>
+<button type="button" id="fcQuickAppearance" class="fc-admin-section-button" data-view="appearance" aria-controls="fcAppearancePanel"><span>Website design</span><small>Images and colours</small></button>
+<button type="button" id="ubQuickBranding" class="fc-admin-section-button" data-view="branding" aria-controls="ubBrandingPanel"><span>App branding</span><small>Phone icon and opening animation</small></button>
+<button type="button" id="ubQuickPhotos" class="fc-admin-section-button" data-view="photos" aria-controls="ubPhotosPanel"><span>Commodity photos</span><small>Upload crop and livestock images</small></button>
 <button type="button" id="fcQuickAdvanced" class="fc-admin-section-button" data-view="advanced" aria-controls="workspace"><span>Advanced data tools</span><small>Records and imports</small></button>
 </nav>
 <div class="fc-admin-side-note">Ubulimi<br><small>Secure administrator workspace</small></div>
 </aside>
 <div class="fc-admin-content" id="fcAdminContent">
 <section id="fcOverviewPanel" class="fc-admin-overview-page" hidden>
-<div class="fc-admin-section-heading"><div><span class="fc-admin-kicker">WORKSPACE OVERVIEW</span><h3>Good evening, administrator.</h3><p>Start with the work that needs your attention.</p></div><button type="button" class="secondary" id="fcOverviewRefresh">Refresh overview</button></div>
-<div class="fc-admin-dashboard-stats">
+<div class="fc-admin-section-heading"><div><span class="fc-admin-kicker">WORKSPACE OVERVIEW</span><h3>Manage Ubulimi</h3><p>Start with the work that needs your attention.</p></div><button type="button" class="secondary" id="fcOverviewRefresh">Refresh overview</button></div>
+<div class="ub-shortcuts"><button type="button" data-open-admin="branding"><strong>Change app icon</strong><small>Phone icon and animated logo</small><span>→</span></button><button type="button" data-open-admin="appearance"><strong>Change website design</strong><small>Homepage, logo and colours</small><span>→</span></button><button type="button" data-open-admin="photos"><strong>Upload commodity photos</strong><small>Crops and livestock</small><span>→</span></button><button type="button" data-open-admin="news"><strong>Publish news</strong><small>Manage agricultural articles</small><span>→</span></button></div><div class="fc-admin-dashboard-stats">
 <div class="fc-admin-stat"><span>Pending approvals</span><strong id="fcOverviewPending">—</strong><small>New marketplace requests</small></div>
 <div class="fc-admin-stat"><span>Published articles</span><strong id="fcOverviewNews">—</strong><small>Agricultural news</small></div>
 <div class="fc-admin-stat"><span>Advertisements</span><strong id="fcOverviewAds">—</strong><small>Total campaigns</small></div>
@@ -292,9 +294,9 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <div class="fc-function-toolbar"><label class="fc-select-all"><input type="checkbox" id="fcPendingSelectAll"> Select visible</label><span id="fcPendingSelected" class="muted">0 selected</span><button id="fcPendingApproveSelected" type="button">Approve selected</button><button id="fcPendingRejectSelected" class="secondary" type="button">Reject selected</button></div>
 <p id="fcPendingStatus" class="muted" role="status"></p><div id="fcPendingCards" class="fc-admin-pending-list"></div>
  </section>
- <section class="card" id="fcAppearancePanel" hidden>
+ <section class="card" id="ubBrandingPanel" hidden><div class="ub-admin-intro"><div><h3>App branding</h3><p>Choose how Ubulimi appears on a phone and when it opens.</p></div><a href="https://github.com/Feligo1/farm_market_platform/actions/workflows/native-mobile.yml" target="_blank" rel="noopener noreferrer">Builds &amp; downloads ↗</a></div><form id="ubBrandForm"><div class="ub-brand-grid"><article class="ub-brand-item"><h4>Phone app icon</h4><p>This is the icon shown on your iPhone and Android home screen.</p><div class="ub-preview ub-preview-icon" id="ubIconCanvas"><img id="ubIconImage" hidden alt="Phone app icon preview"><span id="ubIconPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubIconFile">Choose image</label><input type="file" id="ubIconFile" accept="image/png,image/jpeg,image/webp"><small id="ubIconStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubIconColor">Background colour</label><input type="color" id="ubIconColor" value="#e8efdb"><details><summary>More options</summary><label for="ubIconUrl">Image URL</label><input type="url" id="ubIconUrl" placeholder="https://..."><button type="button" class="secondary" id="ubIconClear">Use system logo instead</button></details></article><article class="ub-brand-item"><h4>Opening animation logo</h4><p>This image appears during the animated startup. Transparent PNG is recommended.</p><div class="ub-preview ub-preview-launch" id="ubLaunchCanvas"><img id="ubLaunchImage" hidden alt="Opening animation logo preview"><span id="ubLaunchPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubLaunchFile">Choose image</label><input type="file" id="ubLaunchFile" accept="image/png,image/jpeg,image/webp"><small id="ubLaunchStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubLaunchColor">Background colour</label><input type="color" id="ubLaunchColor" value="#f7f5eb"><details><summary>More options</summary><label for="ubLaunchUrl">Image URL</label><input type="url" id="ubLaunchUrl" placeholder="https://..."><button type="button" class="secondary" id="ubLaunchClear">Use system logo instead</button></details></article></div><div class="ub-brand-note"><strong>How changes are applied</strong><p>Opening animation: changes are retrieved by the updated app after it reconnects. Phone icon: save your changes, then run a new native build and install its IPA or APK. Existing installed icons do not change automatically.</p></div><div class="controls"><button type="submit" id="ubBrandSave">Publish app branding</button><button type="button" class="secondary" id="ubReplay">Preview animation</button><button type="button" class="secondary" id="ubBrandReload">Reload saved settings</button></div><p id="ubBrandStatus" role="status"></p></form></section><section class="card" id="ubPhotosPanel" hidden><div style="margin:0 0 25px;padding:18px;border:1px solid #d5e4d7;border-radius:12px;background:#f7faf6"><h3>Commodity photographs</h3><p class="muted">Choose a commodity, upload your own photograph or paste its HTTPS URL, then publish. Both platforms use the same image.</p><div class="fc-appearance-fields"><div class="fc-appearance-field"><label for="ubCommodity">Commodity</label><select id="ubCommodity"><option>Loading…</option></select></div><div class="fc-appearance-field"><label for="ubCommodityUrl">Photograph URL</label><input id="ubCommodityUrl" type="url" placeholder="https://..."></div><div class="fc-appearance-field"><label for="ubCommodityUpload">Upload photograph (6 MB max)</label><input id="ubCommodityUpload" type="file" accept="image/jpeg,image/png,image/webp"></div><div><img id="ubCommodityPreview" hidden alt="Photograph preview" style="width:160px;height:100px;object-fit:cover;border-radius:9px"></div></div><div class="controls"><button type="button" id="ubCommoditySave">Publish photograph</button><button type="button" class="secondary" id="ubCommodityRemove">Remove photograph</button></div><p id="ubCommodityStatus" role="status" class="muted"></p></div></section><section class="card" id="fcAppearancePanel" hidden>
 <div class="controls" style="justify-content:space-between"><div><p style="font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#286342;margin-bottom:5px">Website design</p><h3 style="margin:0;font-size:1.35rem">Media &amp; Appearance Manager</h3><p class="muted">Change the homepage photo or choose site-wide colours. Preview before saving.</p></div><button class="secondary" type="button" id="fcAppearanceClose">Close</button></div>
-<div style="margin:0 0 25px;padding:18px;border:1px solid #d5e4d7;border-radius:12px;background:#f7faf6"><h3>Commodity photographs</h3><p class="muted">Choose a commodity, upload your own photograph or paste its HTTPS URL, then publish. Both platforms use the same image.</p><div class="fc-appearance-fields"><div class="fc-appearance-field"><label for="ubCommodity">Commodity</label><select id="ubCommodity"><option>Loading…</option></select></div><div class="fc-appearance-field"><label for="ubCommodityUrl">Photograph URL</label><input id="ubCommodityUrl" type="url" placeholder="https://..."></div><div class="fc-appearance-field"><label for="ubCommodityUpload">Upload photograph (6 MB max)</label><input id="ubCommodityUpload" type="file" accept="image/jpeg,image/png,image/webp"></div><div><img id="ubCommodityPreview" hidden alt="Photograph preview" style="width:160px;height:100px;object-fit:cover;border-radius:9px"></div></div><div class="controls"><button type="button" id="ubCommoditySave">Publish photograph</button><button type="button" class="secondary" id="ubCommodityRemove">Remove photograph</button></div><p id="ubCommodityStatus" role="status" class="muted"></p></div><div class="fc-appearance-layout"><form id="fcAppearanceForm">
+<div class="fc-appearance-layout"><form id="fcAppearanceForm">
 <div class="fc-function-toolbar fc-theme-presets"><span class="muted">Design presets</span><button type="button" data-preset="forest" class="secondary">Forest</button><button type="button" data-preset="warm" class="secondary">Warm neutral</button><button type="button" data-preset="slate" class="secondary">Slate</button></div><div class="fc-appearance-fields">
 <div class="fc-appearance-field"><label for="fcHeroColor">Homepage background colour</label><input id="fcHeroColor" type="color" value="#194932"></div>
 <div class="fc-appearance-field"><label for="fcPageColor">Website background colour</label><input id="fcPageColor" type="color" value="#f6f8f5"></div>
@@ -377,7 +379,7 @@ async function api(method,r,body=null,params={}){
 }
 const pretty=k=>k.replaceAll('_',' ').replace(/\b\w/g,x=>x.toUpperCase());
 function brief(x){if(x===null||x===undefined)return '—';if(typeof x==='boolean')return x?'Yes':'No';if(typeof x==='object')return JSON.stringify(x);return String(x).length>85?String(x).slice(0,85)+'…':String(x)}
-const adminViews=['overview','pending','news','ads','insights','feedback','appearance','advanced'];
+const adminViews=['overview','pending','news','ads','insights','feedback','appearance','branding','photos','advanced'];
 const adminMeta={
  overview:['Overview','Your platform activity and management tools.'],
  pending:['Buyer & seller requests','Review new buyer and seller submissions.'],
@@ -385,7 +387,9 @@ const adminMeta={
  ads:['Advertisements','Manage paid placements and sponsor content.'],
  insights:['Marketplace insights','Explore real buyer and seller activity.'],
  feedback:['Farmer feedback','Review usability ratings and suggestions.'],
- appearance:['Website appearance','Update your website images and colours.'],
+ appearance:['Website design','Update your website images and colours.'],
+ branding:['App branding','Manage your phone icon and startup animation.'],
+ photos:['Commodity photos','Upload or replace crop and livestock images.'],
  advanced:['Data management','Manage commodities, markets and source records.']
 };
 let currentAdminView='overview';
@@ -415,8 +419,8 @@ function selectAdminSection(view,focus=true){
  if(!authorized||!adminViews.includes(view))return;
  closeComposer();
  currentAdminView=view;
- const visiblePanel=view==='overview'?'fcOverviewPanel':view==='pending'?'fcPendingWorkspace':view==='insights'?'fcInsightsPanel':view==='feedback'?'fcFeedbackPanel':view==='appearance'?'fcAppearancePanel':'workspace';
- for(const id of ['fcOverviewPanel','fcPendingWorkspace','fcInsightsPanel','fcFeedbackPanel','fcAppearancePanel','workspace','fcSourceTools'])
+ const visiblePanel=view==='overview'?'fcOverviewPanel':view==='pending'?'fcPendingWorkspace':view==='insights'?'fcInsightsPanel':view==='feedback'?'fcFeedbackPanel':view==='appearance'?'fcAppearancePanel':view==='branding'?'ubBrandingPanel':view==='photos'?'ubPhotosPanel':'workspace';
+ for(const id of ['fcOverviewPanel','fcPendingWorkspace','fcInsightsPanel','fcFeedbackPanel','fcAppearancePanel','ubBrandingPanel','ubPhotosPanel','workspace','fcSourceTools'])
    $(id).hidden=(id!==visiblePanel);
  for(const button of document.querySelectorAll('.fc-admin-section-button')){
    if(button.dataset.view===view)button.setAttribute('aria-current','page');
@@ -438,6 +442,8 @@ function selectAdminSection(view,focus=true){
  else if(view==='insights')loadInsights();
  else if(view==='feedback')loadFeedbackSummary();
  else if(view==='appearance')loadAppearance();
+ else if(view==='branding')loadBranding();
+ else if(view==='photos')loadCommodityPhotos();
  try{history.replaceState(null,'','#'+view)}catch{}
  if(focus){const panel=$(visiblePanel);panel.scrollIntoView({behavior:'smooth',block:'start'});}
 }
@@ -1018,6 +1024,13 @@ $('fcInsightsRefresh').onclick=loadInsights;
 $('fcQuickAdvanced').onclick=()=>selectAdminSection('advanced');
 
 
+let ubBrandReady=false,ubBrandFallback='',ubBrandBusy=0;
+function ubBrandPreview(k){const url=$('ub'+k+'Url').value.trim()||ubBrandFallback,canvas=$('ub'+k+'Canvas'),img=$('ub'+k+'Image'),placeholder=$('ub'+k+'Placeholder');canvas.style.backgroundColor=$('ub'+k+'Color').value;img.hidden=true;placeholder.hidden=false;if(/^https:\/\//i.test(url)){img.onload=()=>{img.hidden=false;placeholder.hidden=true};img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.textContent='Image unavailable'};img.src=url}else img.removeAttribute('src')}
+async function loadBranding(){if(!authorized)return;ubBrandReady=false;$('ubBrandSave').disabled=true;$('ubBrandStatus').textContent='Loading saved branding…';try{const {branding}=await api('GET','app_branding');ubBrandFallback=branding.logo_url||'';for(const [k,key,color] of [['Icon','app_icon_url','#e8efdb'],['Launch','app_launch_logo_url','#f7f5eb']]){$('ub'+k+'Url').value=branding[key]||'';$('ub'+k+'Color').value=branding[k==='Icon'?'app_icon_color':'app_launch_color']||color;ubBrandPreview(k)}ubBrandReady=true;$('ubBrandStatus').textContent='Ready to edit.'}catch(e){$('ubBrandStatus').textContent=e.message}finally{$('ubBrandSave').disabled=!ubBrandReady||ubBrandBusy>0}}
+async function ubBrandUpload(k){if(!ubBrandReady)return;const file=$('ub'+k+'File').files?.[0];if(!file)return;const status=$('ub'+k+'Status');if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>6000000){status.textContent='Choose a PNG, JPG or WebP under 6 MB.';return}ubBrandBusy++;$('ubBrandSave').disabled=true;status.textContent='Uploading…';try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file)});const result=await api('POST','media_upload',{mime:file.type,base64});$('ub'+k+'Url').value=result.url;ubBrandPreview(k);status.textContent='Uploaded. Click Publish app branding.'}catch(e){status.textContent=e.message}finally{ubBrandBusy--;$('ubBrandSave').disabled=!ubBrandReady||ubBrandBusy>0}}
+$('ubQuickBranding').onclick=()=>selectAdminSection('branding');$('ubQuickPhotos').onclick=()=>selectAdminSection('photos');$('ubBrandReload').onclick=()=>{if(!ubBrandBusy)loadBranding()};$('ubReplay').onclick=()=>{const canvas=$('ubLaunchCanvas');canvas.classList.remove('ub-animate');void canvas.offsetWidth;canvas.classList.add('ub-animate')};for(const k of ['Icon','Launch']){$('ub'+k+'File').onchange=()=>ubBrandUpload(k);$('ub'+k+'Color').oninput=()=>ubBrandPreview(k);$('ub'+k+'Url').oninput=()=>ubBrandPreview(k);$('ub'+k+'Clear').onclick=()=>{$('ub'+k+'Url').value='';$('ub'+k+'File').value='';ubBrandPreview(k)}}
+$('ubBrandForm').onsubmit=async e=>{e.preventDefault();if(!authorized||!ubBrandReady||ubBrandBusy)return;$('ubBrandSave').disabled=true;$('ubBrandStatus').textContent='Publishing…';try{await api('POST','app_branding',{app_icon_url:$('ubIconUrl').value.trim()||null,app_launch_logo_url:$('ubLaunchUrl').value.trim()||null,app_icon_color:$('ubIconColor').value,app_launch_color:$('ubLaunchColor').value});$('ubBrandStatus').textContent='Published. Opening animation updates on the updated app. For a new phone icon, run a native build and install it.'}catch(e){$('ubBrandStatus').textContent=e.message}finally{$('ubBrandSave').disabled=false}};
+
 let savedAppearance=null;
 const appearanceInputs={
  hero_image_url:'fcHeroImage',hero_color:'fcHeroColor',page_image_url:'fcPageImage',page_color:'fcPageColor',logo_url:'ubLogo',app_banner_url:'ubAppBanner',story_image_url:'ubStory',marketplace_image_url:'ubMarket'
@@ -1050,12 +1063,12 @@ async function loadAppearance(){
  $('fcAppearanceStatus').textContent='Loading current site settings…';
  try{
   const data=await api('GET','appearance');
-  savedAppearance=data.appearance;appearanceFill(savedAppearance);loadCommodityPhotos();
+  savedAppearance=data.appearance;appearanceFill(savedAppearance);
   $('fcAppearanceStatus').textContent='Current site settings loaded.';
  }catch(e){$('fcAppearanceStatus').textContent='Settings could not be loaded: '+e.message}
 }
 $('fcQuickAppearance').onclick=()=>selectAdminSection('appearance');
-$('fcAppearanceClose').onclick=()=>selectAdminSection('pending');
+$('fcAppearanceClose').onclick=()=>selectAdminSection('overview');
 $('fcHeroClear').onclick=()=>{$('fcHeroImage').value='';appearancePreview()};
 $('fcPageClear').onclick=()=>{$('fcPageImage').value='';appearancePreview()};
 $('fcResetAppearance').onclick=()=>{if(savedAppearance)appearanceFill(savedAppearance)};
