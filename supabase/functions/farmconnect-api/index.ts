@@ -320,7 +320,7 @@ Deno.serve(async (req: Request) => {
   }
   if(endpoint==="commodities"||endpoint==="markets"){
    const query=endpoint==="commodities"
-    ?db.from("commodities").select("id,name,category,sub_category,unit_of_measure,icon_emoji,color_code,description,is_active").eq("is_active",true).order("name").limit(limit)
+    ?db.from("commodities").select("id,name,category,sub_category,unit_of_measure,icon_url,icon_emoji,color_code,description,is_active").eq("is_active",true).order("name").limit(limit)
     :db.from("markets").select("id,name,market_code,province,district,town,latitude,longitude,market_days,operating_hours,has_weighbridge,has_storage,is_active").eq("is_active",true).order("name").limit(limit);
    const {data,error}=await query;if(error)throw error;
    return respond({success:true,[endpoint]:data,count:data?.length||0});
@@ -330,7 +330,7 @@ Deno.serve(async (req: Request) => {
    if(error)throw error;return respond({success:true,news:data,count:data?.length||0});
   }
   if(endpoint==="appearance" && req.method==="GET"){
-    const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay").eq("id",1).single();
+    const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url").eq("id",1).single();
     if(error)throw error;
     return respond({success:true,appearance:data});
   }
