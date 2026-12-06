@@ -36,6 +36,7 @@ const protect=(resource:string,input:Record<string,unknown>)=>{
    if(typeof value==="string" && value.length>10000)throw new Error(field+" too long");
    clean[field]=value;
  }
+ if(resource==="commodities" && clean.icon_url!==undefined && clean.icon_url!==null && (typeof clean.icon_url!=="string" || !/^https:\/\//i.test(clean.icon_url) || clean.icon_url.length>1900))throw new Error("Commodity image must use HTTPS");
  if(["news","advertisements"].includes(resource)){
    for(const col of ["image_url","video_url","source_url","target_url"]){
      if(typeof clean[col]==="string" && clean[col] && !/^https:\/\//i.test(String(clean[col])))throw new Error(col+" must start with https://");
@@ -88,13 +89,13 @@ Deno.serve(async(req:Request)=>{
   }
   if(resource==="appearance"){
     if(req.method==="GET"){
-      const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,updated_at").eq("id",1).single();
+      const {data,error}=await db.from("site_appearance").select("hero_image_url,hero_color,page_image_url,page_color,hero_overlay,logo_url,app_banner_url,story_image_url,marketplace_image_url,updated_at").eq("id",1).single();
       if(error)throw error;return reply({success:true,appearance:data});
     }
     if(req.method!=="POST")return reply({success:false,error:"Method not allowed"},405);
     const input=await req.json().catch(()=>null);
     if(!input||typeof input!=="object"||Array.isArray(input))return reply({success:false,error:"Invalid appearance settings"},400);
-    const colors=["hero_color","page_color"],urls=["hero_image_url","page_image_url"];
+    const colors=["hero_color","page_color"],urls=["hero_image_url","page_image_url","logo_url","app_banner_url","story_image_url","marketplace_image_url"];
     const payload:Record<string,unknown>={};
     for(const field of colors){
       const color=String(input[field]||"");
@@ -102,6 +103,7 @@ Deno.serve(async(req:Request)=>{
       payload[field]=color;
     }
     for(const field of urls){
+      if(!(field in input))continue;
       const source=String(input[field]||"").trim();
       if(source && (source.length>1900 || !/^https:\/\//i.test(source)))return reply({success:false,error:"Background images must have a valid HTTPS URL"},400);
       payload[field]=source||null;
