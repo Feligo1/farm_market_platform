@@ -4,7 +4,7 @@
 <title>Ubulimi | Market prices and buyers for farmers</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><meta name="theme-color" content="#235c40"><link rel="manifest" href="manifest.json">
-<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <style>
 .fc-home-hero{background:#194932 url("images/maize.jpg") center/cover;color:white;padding:76px 0 74px;position:relative;overflow:hidden}
 .fc-home-hero:before{content:"";position:absolute;right:-150px;top:-220px;width:670px;height:670px;border:1px solid #ffffff1b;border-radius:50%;box-shadow:0 0 0 94px #ffffff08,0 0 0 180px #ffffff05;pointer-events:none}
@@ -84,7 +84,7 @@
 <section class="fc-section" style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">From the field</p><h2>Recent farming updates</h2><p>Source-linked agricultural news, weather advisories and digital farming initiatives.</p></div><a href="news.html" class="fc-link">Read all news →</a></div>
 <div class="fc-home-news" id="fcHomeNews"><div class="fc-home-no-news">Loading agricultural news…</div></div></div></section>
 <section class="fc-section ub-help"><div class="fc-wrap"><div><p class="fc-eyebrow">Support for farmers</p><h2>How can we help you?</h2><a class="fc-link" href="farmer-guide.html">Open farmer guide →</a></div><div><details><summary>Where do prices come from?</summary><p>Published agricultural observations. Check the source, date and measurement unit on the prices page.</p></details><details><summary>How do I find a buyer?</summary><p>Browse reviewed buying requests or submit a selling offer for review.</p></details><details><summary>Do I need an account?</summary><p>No account is required to browse market information or submit a listing.</p></details></div></div></section><section class="fc-section" id="fcHomeSponsor" hidden style="padding-top:0"><div class="fc-wrap"><div class="fc-section-header"><div><p class="fc-eyebrow">Partners</p><h2>Sponsored information</h2><p>Advertising is labelled and kept separate from our agricultural price information.</p></div></div><div id="fcHomeSponsorGrid" class="fc-service-grid"></div></div></section>
-</main>
+</main><script>document.querySelectorAll(".ub-services .fc-service").forEach((a,i)=>{const img=document.createElement("img");img.src="assets/produce/"+["cattle","tractor","maize","beans","vegetables"][i%5]+".svg";img.alt="";img.loading="lazy";a.prepend(img)})</script>
 <footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> Ubulimi · For farmers, buyers &amp; sellers</span><span><a href="news.html">News</a> · <a href="prices.html">Market history</a></span></div></footer>
 <script>
 (()=>{
@@ -120,7 +120,7 @@ async function loadPrices(){
   for(const item of items){
     const card=make('article');card.className='fc-home-price-card';
     const title=make('h3',item.name),price=make('strong',kwacha(item.price)+' / '+(item.unit||'kg')),period=make('small','National Average · '+month(item.date));
-    card.append(title,price,period);grid.append(card);
+    card.append(UbulimiProduce.image(item.name),title,price,period);grid.append(card);
   }
   if(!items.length)grid.append(make('div','No published prices available.'));
   $('fcHomePriceStatus').textContent=items.length?'Sources: Zambia Ministry of Agriculture and Ministry of Fisheries and Livestock. Historical averages, not live quotes.':'No sourced price records are available.';

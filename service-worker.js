@@ -1,7 +1,7 @@
 /* Ubulimi lightweight offline shell. No authentication or API responses are cached. */
-const CACHE="farmconnect-public-shell-v6";
+const CACHE="farmconnect-public-shell-v7";
 const SHELL=[
- "./","./app.html","./mobile-app.css","./mobile-app.js","./app-icon.svg","./manifest.json","./index.html","./ubulimi-home.css","./images/maize.jpg","./prices.html","./find-buyers.html","./post-listing.html",
+ "./","./app.html","./mobile-app.css","./mobile-app.js","./app-icon.svg","./manifest.json","./index.html","./ubulimi-home.css","./ubulimi-motion.css","./ubulimi-produce.js","./assets/produce/maize.svg","./assets/produce/rice.svg","./assets/produce/wheat.svg","./assets/produce/beans.svg","./assets/produce/groundnuts.svg","./assets/produce/tomato.svg","./assets/produce/onion.svg","./assets/produce/roots.svg","./assets/produce/vegetables.svg","./assets/produce/cattle.svg","./assets/produce/goat.svg","./assets/produce/pig.svg","./assets/produce/chicken.svg","./assets/produce/eggs.svg","./assets/produce/fish.svg","./assets/produce/milk.svg","./assets/produce/fruit.svg","./assets/produce/oil.svg","./assets/produce/tractor.svg","./assets/produce/generic.svg","./images/maize.jpg","./prices.html","./find-buyers.html","./post-listing.html",
  "./match.html","./profit-calculator.html","./farmer-guide.html","./news.html","./livestock.html","./feedback.html",
  "./farmconnect-redesign.css","./farmconnect-mobile.css","./farmconnect-nav.js","./farmconnect-appearance.js"
 ];

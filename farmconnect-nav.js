@@ -2,6 +2,8 @@
 (() => {
  'use strict';
  function init(){
+ const css=document.createElement('link');css.rel='stylesheet';css.href='ubulimi-motion.css?v=1';document.head.append(css);
+
   if(document.getElementById('fc-global-nav'))return;
   const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   const simple=['login.html','register.html','profile.html','admin.html'].includes(page);

@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=3">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#235c40">
-<script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
+<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=ubulimi-1" defer></script><script src="farmconnect-appearance.js?v=1" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <link rel="stylesheet" href="farmconnect-mobile.css?v=3"><style>
 .fc-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-height:610px;overflow-y:auto}
@@ -111,7 +111,7 @@ function renderCatalogue(){
  for(const c of records){
   const price=latest.find(p=>p.commodity===c.name&&p.market==='National Average')||latest.find(p=>p.commodity===c.name);
   const card=el('article');card.className='fc-catalog-item';
-  const name=el('strong',(c.icon_emoji||'')+' '+c.name);
+  const name=el('strong',c.name);card.append(window.UbulimiProduce.image(c.name));
   const unit=el('small',(c.category||'Other')+' · Unit: '+(c.unit_of_measure||'kg'));
   const value=el('div',price?kwacha(price.price)+' / '+price.unit:'No verified historical price yet');
   value.className='fc-catalog-price';
@@ -165,7 +165,7 @@ function renderLatest(){
  const term=$('fcLatestSearch').value.trim().toLowerCase(),commodity=$('fcLatestCommodity').value;
  const rows=latest.filter(p=>(!commodity||p.commodity===commodity)&&(!term||(p.commodity+' '+p.market).toLowerCase().includes(term)));
  const t=$('fcLatestRows');t.replaceChildren();
- for(const p of rows)appendRow(t,[p.commodity,p.market,kwacha(p.price)+' / '+(p.unit||'kg'),month(p.date)],[2]);
+ let previous='';const order=['Cereals','Legumes','Vegetables','Livestock','Other produce'];rows.sort((a,b)=>order.indexOf(UbulimiProduce.group(a.commodity))-order.indexOf(UbulimiProduce.group(b.commodity))||a.commodity.localeCompare(b.commodity)||a.market.localeCompare(b.market)||b.date.localeCompare(a.date));for(const p of rows){const g=UbulimiProduce.group(p.commodity);if(g!==previous){const tr=el('tr');tr.className='ub-group';const td=el('td',g);td.colSpan=4;tr.append(td);t.append(tr);previous=g}appendRow(t,[p.commodity,p.market,kwacha(p.price)+' / '+(p.unit||'kg'),month(p.date)],[2]);const cell=t.lastElementChild.firstElementChild;cell.replaceChildren();const box=el('div');box.className='ub-commodity';const a=el('a',p.commodity);a.href='#history';a.onclick=e=>{e.preventDefault();$('fcHistoryCommodity').value=p.commodity;$('fcHistoryMarket').value=p.market;activate('history')};box.append(UbulimiProduce.image(p.commodity),a);cell.append(box);}
  if(!rows.length)emptyTable('fcLatestRows',4,'No published prices match these filters.');
  $('fcLatestCount').textContent=rows.length+' published commodity prices';
 }
