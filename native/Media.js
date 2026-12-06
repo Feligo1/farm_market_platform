@@ -1,0 +1,8 @@
+import React,{createContext,useContext,useState,useEffect,useCallback} from 'react';
+import {AppState} from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+const {request}=require('./data.cjs');
+const Context=createContext({photos:{},appearance:{},refresh:()=>{}});
+export const useMedia=()=>useContext(Context);
+const valid=x=>typeof x==='string'&&/^https:\/\//i.test(x);
+export function MediaProvider({children}){const [photos,setPhotos]=useState({}),[appearance,setAppearance]=useState({});const refresh=useCallback(async()=>{const results=await Promise.allSettled([request('/commodities?limit=1000'),request('/appearance')]);if(results[0].status==='fulfilled'&&Array.isArray(results[0].value.commodities)){const next=Object.fromEntries(results[0].value.commodities.filter(c=>valid(c.icon_url)).map(c=>[String(c.name).trim().toLowerCase(),c.icon_url]));setPhotos(next);AsyncStorage.setItem('ub-photos-v1',JSON.stringify(next)).catch(()=>{})}if(results[1].status==='fulfilled'&&results[1].value.appearance){const a=results[1].value.appearance;setAppearance(a);AsyncStorage.setItem('ub-appearance-v1',JSON.stringify(a)).catch(()=>{})}},[]);useEffect(()=>{let live=true;Promise.all([AsyncStorage.getItem('ub-photos-v1'),AsyncStorage.getItem('ub-appearance-v1')]).then(([p,a])=>{if(live){if(p)setPhotos(JSON.parse(p));if(a)setAppearance(JSON.parse(a))}}).catch(()=>{}).finally(()=>{if(live)refresh()});const sub=AppState.addEventListener('change',s=>{if(s==='active')refresh()});return()=>{live=false;sub.remove()}},[refresh]);return <Context.Provider value={{photos,appearance,refresh}}>{children}</Context.Provider>}

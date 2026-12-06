@@ -1,3 +1,4 @@
+import {useMedia} from './Media';
 import React,{useState} from 'react';
 import {View,Text,Pressable,TextInput,ScrollView,StyleSheet,ImageBackground,Alert} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -8,6 +9,7 @@ const activities=['Crop farming','Poultry','Livestock','Fish farming','Mixed far
 const commodities=['Maize','Soybeans','Groundnuts','Rice','Beans','Tomatoes','Cassava','Millet','Wheat','Chicken','Eggs','Cattle','Goats','Pigs','Fish'];
 const blank={name:'',farm:'',province:'',district:'',role:'',activities:[],commodities:[]};
 export default function Setup({initial,onFinish,onCancel}){
+ const {appearance}=useMedia();
  const [step,setStep]=useState(initial?1:0),[p,setP]=useState({...blank,...initial}),[query,setQuery]=useState('');
  const update=(k,v)=>setP(old=>({...old,[k]:v}));
  const toggle=(k,v)=>setP(old=>({...old,[k]:old[k].includes(v)?old[k].filter(x=>x!==v):[...old[k],v]}));
@@ -16,7 +18,7 @@ export default function Setup({initial,onFinish,onCancel}){
  const choice=(label,selected,press,description)=> <Pressable key={label} accessibilityRole="button" accessibilityState={{selected}} onPress={press} style={[s.choice,selected&&s.chosen]}><View style={{flex:1}}><Text style={s.choiceTitle}>{label}</Text>{description&&<Text style={s.muted}>{description}</Text>}</View><View style={[s.check,selected&&s.checked]}>{selected&&<Text style={{color:'white',fontWeight:'700'}}>✓</Text>}</View></Pressable>;
  return <SafeAreaView style={s.safe}><View style={s.top}><Text style={s.brand}>Ubulimi</Text>{step>0&&<Pressable onPress={()=>setStep(step-1)}><Text style={s.link}>‹ Back</Text></Pressable>}</View>{step>0&&<View style={s.progressWrap}><Text style={s.step}>STEP {step} OF 5</Text><View style={s.track}><View style={[s.fill,{width:(step*20)+'%'}]}/></View></View>}
  <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled"><Text style={s.title}>{titles[step]}</Text>
- {step===0&&<><ImageBackground source={{uri:'https://feligo1.github.io/farm_market_platform/images/maize.jpg'}} style={s.photo} imageStyle={{borderRadius:20}}><View style={s.photoShade}><Text style={s.photoTitle}>Your farm. Your market.</Text></View></ImageBackground><Text style={s.lead}>Discover published prices, compare markets and connect with buyers across Zambia.</Text><Text style={s.muted}>Set up your preferences in a few steps. No account is required.</Text></>}
+ {step===0&&<><ImageBackground source={appearance.app_banner_url||appearance.hero_image_url?{uri:appearance.app_banner_url||appearance.hero_image_url}:undefined} style={s.photo} imageStyle={{borderRadius:20}}><View style={s.photoShade}><Text style={s.photoTitle}>Your farm. Your market.</Text></View></ImageBackground><Text style={s.lead}>Discover published prices, compare markets and connect with buyers across Zambia.</Text><Text style={s.muted}>Set up your preferences in a few steps. No account is required.</Text></>}
  {step===1&&<><Text style={s.lead}>Choose the option that best describes you.</Text>{roles.map(x=>choice(x,p.role===x,()=>update('role',x)))}</>}
  {step===2&&<><Text style={s.lead}>These details are optional and remain on this device.</Text><Text style={s.label}>Your name</Text><TextInput style={s.input} placeholder="Full name (optional)" value={p.name} onChangeText={v=>update('name',v)}/><Text style={s.label}>Farm or business name</Text><TextInput style={s.input} placeholder="Farm name (optional)" value={p.farm} onChangeText={v=>update('farm',v)}/><Text style={s.label}>Province</Text><View style={s.chips}>{provinces.map(x=><Pressable key={x} onPress={()=>update('province',x)} style={[s.chip,p.province===x&&s.selectedChip]}><Text style={s.choiceTitle}>{x}</Text></Pressable>)}</View><Text style={s.label}>District or town</Text><TextInput style={s.input} placeholder="e.g. Mkushi" value={p.district} onChangeText={v=>update('district',v)}/></>}
  {step===3&&<><Text style={s.lead}>Select all that apply.</Text>{activities.map(x=>choice(x,p.activities.includes(x),()=>toggle('activities',x)))}</>}

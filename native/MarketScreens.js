@@ -1,10 +1,11 @@
+import {useMedia} from './Media';
 import React,{useEffect,useMemo,useState} from 'react';
 import {View,Text,Pressable,TextInput,ScrollView,StyleSheet,ActivityIndicator,Image,Linking,Alert,useWindowDimensions} from 'react-native';
 import Svg,{Polyline,Line,Circle,Text as SvgText,SvgUri} from 'react-native-svg';
 const {commodity,market,day,key,request}=require('./data.cjs');
 const SITE='https://feligo1.github.io/farm_market_platform/';
 const {imageKey,group}=require('./produce.cjs');
-export function ProduceImage({name,size=48,wide=false}){return <View style={{width:wide?'100%':size,height:wide?160:size,borderRadius:wide?14:10,backgroundColor:'#edf3e7',overflow:'hidden',alignItems:'center',justifyContent:'center'}}>{/maize/i.test(name)?<Image source={{uri:SITE+'images/maize.jpg'}} style={{width:'100%',height:'100%'}} resizeMode='cover'/>:<SvgUri width={wide?140:size} height={wide?140:size} uri={SITE+'assets/produce/'+imageKey(name)+'.svg'}/>}</View>}
+export function ProduceImage({name,size=48,wide=false}){const {photos}=useMedia();const uri=photos[String(name||'').trim().toLowerCase()];const [failed,setFailed]=useState(false);useEffect(()=>setFailed(false),[uri]);if(!uri||failed)return null;return <Image source={{uri}} onError={()=>setFailed(true)} style={{width:wide?'100%':size,height:wide?160:size,borderRadius:wide?14:10,backgroundColor:'#edf3e7'}} resizeMode="cover"/>}
 const fmt=n=>'K'+Number(n).toLocaleString('en-ZM',{minimumFractionDigits:2,maximumFractionDigits:2});
 const good=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n))&&Number(n)>0;
 const livestock=p=>/livestock|poultry|fish|animal|meat|dairy/i.test(p.category||'')||/chicken|egg|goat|cattle|beef|pig|milk|bream|tilapia|sheep|fish/i.test(commodity(p));
