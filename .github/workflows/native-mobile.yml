@@ -1,4 +1,4 @@
-name: FarmConnect native builds
+name: Ubulimi native builds
 on:
   workflow_dispatch:
   push:
@@ -23,8 +23,9 @@ jobs:
       - name: Prepare icon and dependencies
         run: |
           mkdir -p assets
-          npx --yes sharp-cli@5.2.0 -i ../app-icon.svg -o assets/icon.png resize 1024 1024
           npm install
+          npm install --no-save --package-lock=false sharp@0.34.5
+          node prepare-icon.mjs
           npx expo install --check
           npm run check
       - name: Generate native iOS project
@@ -40,11 +41,11 @@ jobs:
           test -n "$APP"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          /usr/bin/ditto -c -k --keepParent Payload FarmConnect.ipa
+          /usr/bin/ditto -c -k --keepParent Payload Ubulimi.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: FarmConnect-iPhone-IPA
-          path: native/FarmConnect.ipa
+          name: Ubulimi-iPhone-IPA
+          path: native/Ubulimi.ipa
   android:
     runs-on: ubuntu-latest
     defaults:
@@ -62,8 +63,9 @@ jobs:
       - name: Prepare icon and dependencies
         run: |
           mkdir -p assets
-          npx --yes sharp-cli@5.2.0 -i ../app-icon.svg -o assets/icon.png resize 1024 1024
           npm install
+          npm install --no-save --package-lock=false sharp@0.34.5
+          node prepare-icon.mjs
           npx expo install --check
           npm run check
       - name: Generate Android project
@@ -72,5 +74,5 @@ jobs:
         run: cd android && ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: FarmConnect-Android-test-APK
+          name: Ubulimi-Android-test-APK
           path: native/android/app/build/outputs/apk/release/*.apk
