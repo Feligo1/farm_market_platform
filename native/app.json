@@ -1,21 +1,21 @@
 {
   "expo": {
-    "name": "FarmConnect Zambia",
-    "slug": "farmconnect-zambia",
-    "version": "1.0.0",
+    "name": "Ubulimi",
+    "slug": "ubulimi",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.feligo.farmconnect",
       "supportsTablet": true,
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "package": "com.feligo.farmconnect",
-      "versionCode": 1
+      "versionCode": 2
     },
     "icon": "./assets/icon.png"
   }

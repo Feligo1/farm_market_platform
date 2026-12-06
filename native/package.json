@@ -1,6 +1,6 @@
 {
-  "name": "farmconnect-zambia",
-  "version": "1.0.0",
+  "name": "ubulimi",
+  "version": "1.1.0",
   "private": true,
   "main": "index.js",
   "scripts": {
@@ -15,6 +15,7 @@
     "react-native": "0.81.5",
     "expo-blur": "~15.0.8",
     "react-native-safe-area-context": "~5.6.0",
-    "@react-native-async-storage/async-storage": "2.2.0"
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react-native-svg": "15.12.1"
   }
 }
