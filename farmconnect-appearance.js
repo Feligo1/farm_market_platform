@@ -22,6 +22,9 @@ function apply(input={}){
  body.style.backgroundSize=bg?"cover":"";
  body.style.backgroundAttachment=bg?"fixed":"";
  body.style.backgroundPosition=bg?"center":"";
+ const logo=url(prefs.logo_url);const brand=document.querySelector('.fc-brand');if(brand){let img=brand.querySelector('.ub-admin-logo');if(logo){if(!img){img=document.createElement('img');img.className='ub-admin-logo';img.alt='Ubulimi';img.style.cssText='max-height:50px;max-width:180px;object-fit:contain';brand.prepend(img)}img.src=logo;img.onload=()=>{for(const child of brand.children)if(child!==img)child.hidden=true};img.onerror=()=>{img.remove();for(const child of brand.children)child.hidden=false}}else{img?.remove();for(const child of brand.children)child.hidden=false}}
+ const story=document.querySelector('.ub-story-photo');if(story){const photo=url(prefs.story_image_url);story.style.backgroundImage=photo?'url('+JSON.stringify(photo)+')':'none';story.hidden=!photo}
+ const marketHead=document.querySelector('.fc-market-intro');if(marketHead){const photo=url(prefs.marketplace_image_url);let img=marketHead.querySelector('.ub-market-banner');if(photo){if(!img){img=document.createElement('img');img.className='ub-market-banner';img.alt='';img.style.cssText='width:100%;max-height:220px;object-fit:cover;border-radius:12px;grid-column:1/-1';marketHead.prepend(img)}img.src=photo;img.onerror=()=>img.remove()}else img?.remove()}
  const heroEl=document.querySelector(".fc-home-hero");
  if(heroEl){
   const photo=url(prefs.hero_image_url);
