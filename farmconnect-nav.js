@@ -17,7 +17,7 @@
   const top=document.createElement('div');top.className='fc-nav-top';top.append(brand,menu);
   const links=document.createElement('div');links.id='fc-nav-links';links.className='fc-nav-links';
   const items=[['index.html','Home'],['prices.html','Prices'],['find-buyers.html','Marketplace'],['match.html','Find a match'],['news.html','News']];
-  const extras=[['livestock.html','Livestock hub'],['profit-calculator.html','Profit calculator'],['price-watch.html','Price watch'],['farmer-guide.html','Farmer guide'],['post-listing.html','Post listing'],['feedback.html','Give feedback']];
+  const extras=[['livestock.html','Livestock hub'],['profit-calculator.html','Profit calculator'],['price-watch.html','Price watch'],['farmer-guide.html','Farmer guide'],['post-listing.html','Post listing'],['feedback.html','Give feedback'],['app.html','Open mobile app']];
   const makeLink=(url,label)=>{
     const a=document.createElement('a');a.href=url;a.textContent=label;
     if(page===url){a.classList.add('fc-current');a.setAttribute('aria-current','page')}
@@ -32,6 +32,24 @@
   more.append(summary,moreLinks);links.append(more);
   inner.append(top,links);nav.append(inner);
   document.body.insertBefore(nav,document.body.firstChild);
+  if(!simple){
+   const style=document.createElement('style');style.textContent=`
+   .fc-global-nav{box-shadow:0 5px 20px #213d2c0b!important;border-bottom:1px solid #cbd9cc!important}
+   .fc-global-nav .fc-brand-mark{border-radius:10px!important}
+   .fc-global-nav .fc-nav-more-links{border-radius:12px!important}
+   .fc-redesign .fc-hero-aside,.fc-redesign .fc-home-price-card,.fc-redesign .fc-service{border-radius:12px!important;box-shadow:0 4px 16px #193f2609}
+   .fc-redesign .fc-table-wrap,.fc-redesign .fc-chart-wrap{border-radius:12px!important}
+   .fc-global-nav a:focus-visible,.fc-global-nav button:focus-visible,.fc-global-nav summary:focus-visible{outline:3px solid #609878;outline-offset:2px}
+   @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .fc-global-nav{background:#f6faf3e6!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .fc-global-nav .fc-nav-more-links{background:#f7faf5ed!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+   }
+   @media(max-width:720px){.fc-global-nav .fc-nav-more-links{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}}
+   `;document.head.append(style);
+  }
+  document.addEventListener('click',event=>{if(!nav.contains(event.target)){more.open=false;nav.classList.remove('fc-mobile-expanded');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}});
+  links.addEventListener('click',event=>{if(event.target.closest('a')){more.open=false;nav.classList.remove('fc-mobile-expanded');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}});
+
   menu.addEventListener('click',()=>{
    const expanded=menu.getAttribute('aria-expanded')==='true';
    menu.setAttribute('aria-expanded',String(!expanded));menu.setAttribute('aria-label',expanded?'Open navigation':'Close navigation');
