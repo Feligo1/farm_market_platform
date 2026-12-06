@@ -1,5 +1,5 @@
 /* FarmConnect lightweight offline shell. No authentication or API responses are cached. */
-const CACHE="farmconnect-public-shell-v4";
+const CACHE="farmconnect-public-shell-v5";
 const SHELL=[
  "./","./app.html","./mobile-app.css","./mobile-app.js","./app-icon.svg","./manifest.json","./index.html","./prices.html","./find-buyers.html","./post-listing.html",
  "./match.html","./profit-calculator.html","./farmer-guide.html","./news.html","./livestock.html","./feedback.html",
@@ -34,7 +34,7 @@ self.addEventListener("fetch",event=>{
    }
    return response;
   }catch{
-   const cached=await caches.match(req,{ignoreSearch:true});
+   const cache=await caches.open(CACHE);const cached=await cache.match(req,{ignoreSearch:true});
    if(cached)return cached;
    return Response.error();
   }
