@@ -188,7 +188,7 @@ async function loadLatest(){
    for(const id of ['fcHistoryMarket','fcForecastMarket'])setOptions(id,markets,null);
    renderLatest();renderCatalogue();
    if(!latest.length){emptyTable('fcLatestRows',4,'No sourced published prices have been loaded.');return}
-   if(location.hash==='#history')loadHistory();
+   const requested=new URLSearchParams(location.search).get('commodity');if(requested&&crops.includes(requested)){$('fcHistoryCommodity').value=requested;const matched=latest.find(x=>x.commodity===requested);if(matched)$('fcHistoryMarket').value=matched.market;}if(location.hash==='#history')loadHistory();
    if(location.hash==='#forecast')loadForecast();
  }catch(e){latest=[];emptyTable('fcLatestRows',4,'Published prices are currently unavailable.');$('fcLatestCount').textContent='Data unavailable';}
 }
