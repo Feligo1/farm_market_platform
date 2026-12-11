@@ -10,9 +10,9 @@
   "id": "./",
   "icons": [
     {
-      "src": "app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "ubulimi-logo.png",
+      "sizes": "1335x1178",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

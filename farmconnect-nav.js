@@ -12,7 +12,7 @@
   nav.id='fc-global-nav';nav.className='fc-global-nav';nav.setAttribute('aria-label','Main navigation');
   const inner=document.createElement('div');inner.className='fc-nav-inner';
   const brand=document.createElement('a');brand.href='index.html';brand.className='fc-brand';
-  brand.innerHTML='<span class="fc-brand-mark" aria-hidden="true">U</span><span>Ubulimi</span>';
+  brand.innerHTML='<img src="ubulimi-logo.png" alt="Ubulimi" fetchpriority="high" style="display:block;width:clamp(61px,8vw,78px);height:auto;object-fit:contain">';
   const menu=document.createElement('button');menu.type='button';menu.className='fc-mobile-toggle';
   menu.setAttribute('aria-label','Open navigation');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','fc-nav-links');
   menu.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
@@ -37,7 +37,7 @@
   if(!simple){
    const style=document.createElement('style');style.textContent=`
    .fc-global-nav{box-shadow:0 5px 20px #213d2c0b!important;border-bottom:1px solid #cbd9cc!important}
-   .fc-global-nav .fc-brand-mark{border-radius:10px!important}
+   .fc-global-nav .fc-brand{display:flex!important;align-items:center;flex-shrink:0}.fc-global-nav .fc-brand img{max-height:69px!important;object-fit:contain}
    .fc-global-nav .fc-nav-more-links{border-radius:12px!important}
    .fc-redesign .fc-hero-aside,.fc-redesign .fc-home-price-card,.fc-redesign .fc-service{border-radius:12px!important;box-shadow:0 4px 16px #193f2609}
    .fc-redesign .fc-table-wrap,.fc-redesign .fc-chart-wrap{border-radius:12px!important}
