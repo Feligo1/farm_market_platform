@@ -34,6 +34,9 @@
 </div>
 
 <section class="fc-panel" id="fcLatestPanel" role="tabpanel" aria-labelledby="fcLatestTab">
+<details style="margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:16px"><summary style="cursor:pointer"><strong>District retail lows and highs · November 2026</strong></summary>
+<p>These are individual price extremes across Zambia, not district averages. They are excluded from forecasts.</p>
+<div class="fc-table-wrap"><table class="fc-table"><thead><tr><th>Commodity</th><th>Lowest</th><th>Highest</th></tr></thead><tbody><tr><td>Breakfast Mealie Meal · 25 kg</td><td>Mkushi · K175</td><td>Chilubi · K390</td></tr><tr><td>Roller Mealie Meal · 25 kg</td><td>Kabwe · K130</td><td>Sioma · K250</td></tr><tr><td>Maize grain · 20 L Tin</td><td>Petauke · K60</td><td>Lusaka · K160</td></tr><tr><td>Cooking Oil · 2.5 L</td><td>Kitwe · K109</td><td>Chadiza · K175</td></tr><tr><td>Eggs · 1 tray</td><td>Mumbwa · K68</td><td>Namwala · K120</td></tr><tr><td>Sugar - 2 Kg · 2 kg</td><td>Mansa · K59</td><td>Chiengi · K90</td></tr></tbody></table></div><a class="fc-link" href="https://www.zamstats.gov.zm/wp-content/uploads/2026/11/Vol-284-of-2026-The-Monthly-November.pdf#page=9">ZamStats · Table 6 ↗</a></details>
 <div class="fc-section-header"><div><h2>Latest published observations</h2><p>Reference prices by commodity. These are the most recent sourced historical observations, not today's market quotations.</p></div></div>
 <div class="fc-toolbar">
 <div class="fc-field"><label for="fcLatestCommodity">Commodity</label><select id="fcLatestCommodity"><option value="">All commodities</option></select></div>
@@ -169,12 +172,28 @@ function renderLatest(){
  if(!rows.length)emptyTable('fcLatestRows',4,'No published prices match these filters.');
  $('fcLatestCount').textContent=rows.length+' published commodity prices';
 }
+const retailMarket='National Retail (ZamStats)';
+const bulletin=[["Breakfast Mealie Meal","25 kg",[273.26,286.7,300.98,296.1,289.12,272.66,252.13,243.96,236.34,235.86,234.2]],["Roller Mealie Meal","25 kg",[216.08,225.97,246.21,245.97,236.4,222.19,202.28,192.11,182.19,181.99,181.11]],["Maize Grain (20L Tin)","20 L tin",[129.66,138.85,157.82,149.94,126.66,110.8,99.83,97.38,101.67,106.98,108.95]],["Samp","kg",[24.97,25.11,26.14,25.98,26.7,24.78,25.67,25.59,26.06,24.79,25.09]],["Local Rice","kg",[41.05,41.35,42.71,43.34,42.17,41.41,40.94,40.07,41.76,41.51,40.94]],["Plain Wheat Flour","2.5 kg",[76.55,78.59,74.12,74.82,74.08,71.75,72.14,70.72,69.39,68.37,68.24]],["Beef Fillet Steak","kg",[126.87,131.53,130.91,131.83,137.28,137.23,141.59,136.68,141.09,140.27,139.73]],["Beef Mixed Cuts","kg",[101.77,102.21,104.5,104.79,107.17,106,106.33,106.53,108.18,107.72,107.93]],["Live Chicken (per kg)","kg",[65.75,64.62,64.25,63.41,65.18,66.1,65.59,65.09,63.78,65.27,64.33]],["Imported Cooking Oil","750 ml",[46.79,46.63,44.98,44.25,43.85,43.36,42.97,42.57,41.46,41.38,41.41]],["Bananas","kg",[17.87,17.44,18.72,19.27,19.39,19.41,18.94,19.2,18.92,19.36,19.59]],["Cabbage","kg",[8.27,8.22,9.09,9.61,9.74,9.39,9.14,8.94,8.18,7.95,7.52]],["Tomatoes","kg",[15.97,17.89,14,16.81,18.08,18.2,17.51,16.35,14.58,14.83,14.52]],["Sweet Potatoes","kg",[9.39,11.98,11.72,9.91,10.2,9.85,8.72,8.71,8.95,8.99,9.44]],["Sugar","2 kg",[72.63,72.23,71.37,70.88,70.98,69.89,69.24,68.77,68.66,68.29,68.26]],["Instant Coffee","250 g",[94.17,93.4,91.84,93.68,95.36,94.69,93.89,94.04,91.61,91.63,89.87]]];
+const retailRows=bulletin.flatMap(([commodity,unit,prices])=>prices.map((price,i)=>({commodity,unit,price,market:retailMarket,source_name:'ZamStats',source_url:'https://www.zamstats.gov.zm/wp-content/uploads/2026/11/Vol-284-of-2026-The-Monthly-November.pdf#page=10',price_date:["2025-11-01","2025-12-01","2026-03-01","2026-04-01","2026-05-01","2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01","2026-11-01"][i],is_verified:true,data_kind:'observed'})));
+async function observations(commodity,market){
+ const saved=market===retailMarket?retailRows.filter(x=>x.commodity===commodity):[];
+ let result;
+ try{result=await request('/prices/history?days=3650&'+new URLSearchParams({commodity,market}))}
+ catch(e){if(!saved.length)throw e;return saved}
+ const records=(result.history||[]).filter(x=>x.is_verified&&x.data_kind!=='demo'&&Number(x.price)>0&&(!x.unit||x.unit===latest.find(p=>p.commodity===commodity&&p.market===market)?.unit));
+ return [...saved.filter(x=>!records.some(r=>String(r.price_date).slice(0,7)===x.price_date.slice(0,7))),...records];
+}
+function syncMarkets(view){
+ const c=$('fc'+view+'Commodity').value,id='fc'+view+'Market';
+ const matching=latest.filter(x=>x.commodity===c).sort((a,b)=>b.date.localeCompare(a.date));
+ setOptions(id,matching.map(x=>x.market),null);
+}
 async function loadLatest(){
  $('fcLatestCount').textContent='Updating observations…';
  try{
-   const response=await request('/prices?limit=500');
+   const response=await request('/prices?limit=500').catch(()=>({prices:[],offline:true}));
    const unique=new Map();
-   for(const p of response.prices||[]){
+   for(const p of [...(response.prices||[]),...retailRows]){
      const item={commodity:p.commodity_name||p.commodity,market:p.market_name||p.market,date:String(p.price_date||p.last_updated||'').slice(0,10),price:safeNum(p.price),unit:p.unit||'kg',category:p.category||'Other',source:p.source_name||'Published source',source_url:p.source_url||null};
      if(!item.commodity||!item.market||item.price<=0)continue;
      const key=item.commodity+'|'+item.market,prev=unique.get(key);
@@ -185,10 +204,15 @@ async function loadLatest(){
    const crops=[...new Set(latest.map(x=>x.commodity))].sort();
    setOptions('fcLatestCommodity',crops,'All commodities');
    for(const id of ['fcHistoryCommodity','fcForecastCommodity'])setOptions(id,crops,null);
-   for(const id of ['fcHistoryMarket','fcForecastMarket'])setOptions(id,markets,null);
-   renderLatest();renderCatalogue();
+   for(const view of ['Forecast','History']){
+ const picker=$('fc'+view+'Commodity'),q=new URLSearchParams(location.search).get('commodity');
+ if(crops.includes(q))picker.value=q;
+ else if(crops.includes('Maize Grain (20L Tin)'))picker.value='Maize Grain (20L Tin)';
+ syncMarkets(view);
+ }
+   renderLatest();renderCatalogue();if(response.offline)$('fcLatestCount').textContent="Showing saved November 2026 retail bulletin. Live service unavailable.";
    if(!latest.length){emptyTable('fcLatestRows',4,'No sourced published prices have been loaded.');return}
-   const requested=new URLSearchParams(location.search).get('commodity');if(requested&&crops.includes(requested)){$('fcHistoryCommodity').value=requested;const matched=latest.find(x=>x.commodity===requested);if(matched)$('fcHistoryMarket').value=matched.market;}if(location.hash==='#history')loadHistory();
+   if(location.hash==='#history')loadHistory();
    if(location.hash==='#forecast')loadForecast();
  }catch(e){latest=[];emptyTable('fcLatestRows',4,'Published prices are currently unavailable.');$('fcLatestCount').textContent='Data unavailable';}
 }
@@ -208,8 +232,7 @@ async function loadHistory(){
  if(!commodity||!market){status('fcHistoryStatus','No sourced commodity and market combination is available.');return}
  status('fcHistoryStatus','Loading historical observations…');
  try{
-   const response=await request('/prices/history?days=3650&commodity='+encodeURIComponent(commodity)+'&market='+encodeURIComponent(market));
-   const rows=(response.history||[]).filter(x=>x.is_verified&&x.data_kind!=='demo'&&safeNum(x.price)>0).sort((a,b)=>String(a.price_date).localeCompare(String(b.price_date)));
+   const rows=(await observations(commodity,market)).sort((a,b)=>String(a.price_date).localeCompare(String(b.price_date)));
    const tbody=$('fcHistoryRows');tbody.replaceChildren();
    for(const p of [...rows].reverse())appendRow(tbody,[month(p.price_date),p.commodity||commodity,p.market||market,kwacha(p.price)+' / '+(p.unit||'kg'),p.source_name||'Published source'],[3]);
    if(!rows.length)emptyTable('fcHistoryRows',5,'No sourced historical prices found for this selection.');
@@ -219,23 +242,67 @@ async function loadHistory(){
    if(rows.length)chartHistory=showChart('fcHistoryChart',null,rows.map(x=>month(x.price_date)),[{label:'Historical price',data:rows.map(x=>safeNum(x.price))}]);
  }catch(e){status('fcHistoryStatus',e.message,true);emptyTable('fcHistoryRows',5,'Unable to load historical records.');}
 }
+function outlook(rows,horizon,now=new Date()){
+ const monthId=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))-1;
+ const byMonth=new Map();
+ for(const r of rows){
+   if(!r.is_verified||r.data_kind==='demo'||!(Number(r.price)>0)||!Number.isFinite(Number(r.price)))continue;
+   const key=String(r.price_date).slice(0,7);
+   if(!/^\d{4}-(0[1-9]|1[012])$/.test(key))continue;
+   const group=byMonth.get(key)||[];
+   group.push(Number(r.price));byMonth.set(key,group);
+ }
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ const historical=[];
+ for(const key of [...byMonth.keys()].sort()){
+   if(historical.length&&monthId(key)!==monthId(historical.at(-1).date)+1)historical.length=0;
+   historical.push({date:key+'-01',price:mean(byMonth.get(key))});
+ }
+ const y=historical.map(x=>x.price), n=y.length;
+ if(n<6)throw Error('At least six consecutive verified months are needed. Check History for available prices.');
+ const last=historical.at(-1).date;
+ const age=monthId(new Date(now.getTime()+7200000).toISOString())-monthId(last);
+ if(age>1||age<0)throw Error('Last observation was '+last.slice(0,7)+'. A current outlook needs data from this month or last month.');
+ const models=[
+   ['Last price',a=>a.at(-1)],
+   ['Weighted average',a=>(3*a.at(-1)+2*a.at(-2)+a.at(-3))/6],
+   ['Damped trend',(a,h)=>Math.max(0,a.at(-1)+(a.at(-1)-a.at(-3))/2*(1-0.6**h)/0.4)]
+ ];
+ const scores=models.map(([method,predict])=>{
+   const errors=y.slice(3).map((actual,i)=>Math.abs(actual-predict(y.slice(0,i+3),1)));
+   return {method,predict,errors,mae:mean(errors)};
+ });
+ const best=scores.sort((a,b)=>a.mae-b.mae)[0];
+ const spread=[...best.errors].sort((a,b)=>a-b)[Math.ceil(best.errors.length*.8)-1];
+ const forecast=Array.from({length:Number(horizon)},(_,i)=>{
+   const date=new Date(last+'T00:00:00Z');date.setUTCMonth(date.getUTCMonth()+i+1);
+   const p=best.predict(y,i+1),w=spread*Math.sqrt(i+1);
+   return {date:date.toISOString().slice(0,10),predicted_price:p,lower_estimate:Math.max(0,p-w),upper_estimate:p+w};
+ });
+ return {forecast,historical,method:best.method,current_price:y.at(-1),last_observed_date:last,observations:n,
+ notice:'Selected from three methods using '+(n-3)+' rolling one-month tests. Mean absolute error on those tests was K'+best.mae.toFixed(2)+'. Ranges use past errors and widen with time. They are indicative only. Only the latest consecutive months are used.'};
+}
+let forecastVersion=0;
 async function loadForecast(){
+ const version=++forecastVersion;
  const commodity=$('fcForecastCommodity').value,market=$('fcForecastMarket').value,months=$('fcForecastMonths').value;
  if(!commodity||!market){status('fcForecastStatus','No sourced commodity and market combination is available.');return}
  $('fcForecastResult').hidden=true;
  status('fcForecastStatus','Calculating outlook from published historical prices…');
  try{
-   const data=await request('/forecast?'+new URLSearchParams({commodity,market,months}));
+   const rows=await observations(commodity,market);
+   if(version!==forecastVersion)return;
+   const data=outlook(rows,months);
    if(!Array.isArray(data.forecast)||!data.forecast.length)throw Error('No forecast observations were returned.');
-   $('fcLastPrice').textContent=kwacha(data.current_price)+' / '+(latest.find(p=>p.commodity===commodity)?.unit||'kg');
+   $('fcLastPrice').textContent=kwacha(data.current_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg');
    $('fcLastDate').textContent='Recorded '+month(data.last_observed_date);
-   $('fcNextPrice').textContent=kwacha(data.forecast[0].predicted_price)+' / '+(latest.find(p=>p.commodity===commodity)?.unit||'kg');
+   $('fcNextPrice').textContent=kwacha(data.forecast[0].predicted_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg');
    $('fcNextMonth').textContent=month(data.forecast[0].date);
-   $('fcForecastMethod').textContent='Monthly trend';
+   $('fcForecastMethod').textContent=data.method;
    $('fcForecastObservations').textContent=data.observations+' recorded months';
    $('fcForecastNotice').textContent=data.notice||'Experimental forecast; interpret cautiously.';
    const t=$('fcForecastRows');t.replaceChildren();
-   for(const item of data.forecast)appendRow(t,[month(item.date),kwacha(item.predicted_price)+' / '+(latest.find(p=>p.commodity===commodity)?.unit||'kg'),kwacha(item.lower_estimate)+' / '+(latest.find(p=>p.commodity===commodity)?.unit||'kg'),kwacha(item.upper_estimate)+' / '+(latest.find(p=>p.commodity===commodity)?.unit||'kg')],[1,2,3]);
+   for(const item of data.forecast)appendRow(t,[month(item.date),kwacha(item.predicted_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg'),kwacha(item.lower_estimate)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg'),kwacha(item.upper_estimate)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg')],[1,2,3]);
    const historical=data.historical||[], forecasts=data.forecast||[];
    const labels=[...historical.map(x=>month(x.date)),...forecasts.map(x=>month(x.date))];
    const recorded=[...historical.map(x=>safeNum(x.price)),...forecasts.map(()=>null)];
@@ -244,8 +311,14 @@ async function loadForecast(){
    chartForecast=showChart('fcForecastChart',null,labels,[{label:'Recorded',data:recorded},{label:'Projection',data:projected}]);
    $('fcForecastResult').hidden=false;
    status('fcForecastStatus','Forecast generated from '+data.observations+' sourced monthly observations. Last source date: '+month(data.last_observed_date)+'.');
- }catch(e){status('fcForecastStatus',e.message,true);$('fcForecastResult').hidden=true}
+ }catch(e){if(version!==forecastVersion)return;status('fcForecastStatus',e.message,true);$('fcForecastResult').hidden=true}
 }
+for(const view of ['Forecast','History']){
+ const refresh=view==='Forecast'?loadForecast:loadHistory;
+ $('fc'+view+'Commodity').addEventListener('change',()=>{syncMarkets(view);refresh()});
+ $('fc'+view+'Market').addEventListener('change',refresh);
+}
+$('fcForecastMonths').addEventListener('change',loadForecast);
 $('fcYear').textContent=new Date().getFullYear();
 for(const tab of document.querySelectorAll('.fc-tab'))tab.addEventListener('click',()=>activate(tab.dataset.view));
 $('fcLatestSearch').addEventListener('input',renderLatest);
