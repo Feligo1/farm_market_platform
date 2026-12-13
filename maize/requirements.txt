@@ -1,0 +1,8 @@
+beautifulsoup4>=4.12,<5
+requests>=2.32,<3
+pypdf>=6,<8
+pandas==2.2.3
+numpy==2.3.5
+jax[cpu]==0.12.1
+keras==3.16.0
+xgboost-cpu==3.4.1

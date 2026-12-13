@@ -1,0 +1,137 @@
+{
+  "month": "2026-12",
+  "feeds": {
+    "FRA": 3,
+    "Ministry": "unavailable",
+    "ZESCO": 1,
+    "ERB": 1
+  },
+  "events": [
+    [
+      "2016-10-25",
+      "export_restricted",
+      "FAO",
+      "https://www.fao.org/giews/food-prices/food-policies/detail/en/c/449127/"
+    ],
+    [
+      "2017-04-28",
+      "export_reopened",
+      "FAO",
+      "https://www.fao.org/giews/food-prices/food-policies/detail/en/c/883597/"
+    ],
+    [
+      "2017-08-01",
+      "procurement",
+      "FAO",
+      "https://www.fao.org/giews/food-prices/food-policies/detail/en/c/1027695/"
+    ],
+    [
+      "2018-11-05",
+      "export_restricted",
+      "FAO",
+      "https://www.fao.org/giews/food-prices/food-policies/detail/en/c/1164115/"
+    ],
+    [
+      "2019-07-08",
+      "procurement",
+      "FAO",
+      "https://www.fao.org/giews/food-prices/food-policies/detail/en/c/1201259/"
+    ],
+    [
+      "2021-12-16",
+      "fuel_up",
+      "ERB",
+      "https://www.erb.org.zm/wp-content/uploads/files/esr2021.pdf#page=46"
+    ],
+    [
+      "2024-10-04",
+      "procurement",
+      "FRA",
+      "https://fra.org.zm/index.php/download/fra-starts-buying-maize-from-satellite-depots-at-k330-per-50kg-bag/"
+    ],
+    [
+      "2024-10-20",
+      "power_loss",
+      "ZESCO",
+      "https://www.zesco.co.zm/cms-file.php?path=posts%2Ffiles%2FPOWER_SUPPLY_UPDATE_LOSS_OF_150_MW.pdf"
+    ],
+    [
+      "2025-07-14",
+      "procurement",
+      "FRA",
+      "https://fra.org.zm/index.php/2025/07/14/fra-early-maize-contracts-publication-10-07-2025/"
+    ],
+    [
+      "2025-10-20",
+      "release",
+      "FRA",
+      "https://fra.org.zm/index.php/2025/10/20/maize-sales-program-for-2025/"
+    ],
+    [
+      "2026-03-26",
+      "release",
+      "FRA",
+      "https://fra.org.zm/index.php/2026/03/26/fra-maize-sales-programme-for-2026/"
+    ],
+    [
+      "2026-12-01",
+      "fuel_up",
+      "ERB",
+      "https://www.erb.org.zm/wp-content/uploads/PressStatements/CurrentFuelPumpPricesDecember2026.pdf"
+    ]
+  ],
+  "markets": [
+    {
+      "market": "Kabwe",
+      "unit": "KG",
+      "count": 126,
+      "last": "2022-08",
+      "price": 3.69,
+      "status": "Historical evaluation only",
+      "without_events": 0.3772,
+      "mae": 0.386,
+      "baseline": 0.4375,
+      "test": 24,
+      "start": "2020-09",
+      "end": "2022-08",
+      "train": 95
+    },
+    {
+      "market": "Kabwe",
+      "unit": "Tin (20 L)",
+      "count": 20,
+      "last": "2025-06",
+      "price": 100.0,
+      "status": "Insufficient consecutive history"
+    },
+    {
+      "market": "Kitwe",
+      "unit": "KG",
+      "count": 221,
+      "last": "2022-02",
+      "price": 3.74,
+      "status": "Historical evaluation only",
+      "without_events": 0.3587,
+      "mae": 0.3726,
+      "baseline": 0.3937,
+      "test": 24,
+      "start": "2019-07",
+      "end": "2022-02",
+      "train": 168
+    },
+    {
+      "market": "Kitwe",
+      "unit": "Tin (20 L)",
+      "count": 20,
+      "last": "2025-06",
+      "price": 115.0,
+      "status": "Insufficient consecutive history"
+    }
+  ],
+  "drivers": {
+    "mw": "2026-04",
+    "cd": "2026-03",
+    "zw": "2025-11",
+    "rain": "2026-10"
+  }
+}
