@@ -8,15 +8,35 @@
     header.setAttribute('data-scroll-header', '');
     const style = document.createElement('style');
     style.textContent = `
-      [data-scroll-header] { transition-property: translate; transition-duration: 180ms; transition-timing-function: ease-out; }
-      [data-scroll-header][data-scroll-hidden] { translate: 0 calc(-100% - 16px); pointer-events: none; }
+      body :is(#fc-global-nav,header)[data-scroll-header] {
+        background: #f7fbf3f5 !important;
+        border-bottom: 1px solid #ffffffad !important;
+        box-shadow: 0 6px 24px #102f2514 !important;
+        transform: translate3d(0,0,0);
+        transition: transform 320ms cubic-bezier(.2,.75,.25,1), opacity 240ms ease !important;
+      }
+      @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+        body :is(#fc-global-nav,header)[data-scroll-header] {
+          background: rgba(246,251,242,.72) !important;
+          -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
+          backdrop-filter: blur(22px) saturate(145%) !important;
+        }
+      }
+      body :is(#fc-global-nav,header)[data-scroll-header][data-scroll-hidden] {
+        transform: translate3d(0,calc(-100% - 20px),0);
+        opacity: 0;
+        pointer-events: none;
+      }
       @media (prefers-reduced-motion: reduce) {
-        [data-scroll-header] { transition-duration: 0s; }
+        body :is(#fc-global-nav,header)[data-scroll-header] { transition: none !important; }
       }
     `;
     document.head.append(style);
 
-    const scrollTop = () => Math.max(0, window.scrollY);
+    const scrollTop = () => {
+      const root = document.scrollingElement || document.documentElement;
+      return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+    };
     const reveal = () => header.removeAttribute('data-scroll-hidden');
     let previous = scrollTop();
     let distance = 0;
