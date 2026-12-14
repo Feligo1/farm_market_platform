@@ -1,4 +1,4 @@
-name: FarmConnect smoke tests
+name: Ubulimi smoke tests
 on:
   workflow_dispatch:
   push:
@@ -46,6 +46,7 @@ jobs:
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError
           def get(url):
+              if url.startswith(site) and "?" not in url:url+="?build="+os.environ["GITHUB_SHA"]
               for attempt in range(4):
                   try:
                       with urlopen(Request(url,headers={"User-Agent":"FarmConnectSmoke/1.0"}),timeout=20) as r:
@@ -56,14 +57,22 @@ jobs:
                       if attempt==3: raise
                       time.sleep(5)
           site=os.environ["SITE"]; api=os.environ["API"]; admin=os.environ["ADMIN"]
-          for name,path,expected in [("homepage","/", "FarmConnect"),("admin page","/admin.html","Admin Control Center"),("history page","/prices.html","History"),("login","/login.html","Email address or username"),("registration","/register.html","No account required"),("profile","/profile.html","Farming details"),("news page","/news.html","FarmConnect"),("buyers page","/find-buyers.html","FarmConnect"),("settings","/settings.html","Settings"),("theme","/farmconnect-theme.css","fc-global-nav"),("navigation","/farmconnect-nav.js","fc-nav-links")]:
+          for attempt in range(18):
+              status,home=get(site+"/?check="+str(int(time.time())))
+              if status==200 and 'id="fcHomePriceCards"' in home and 'field/design.css' in home:break
+              time.sleep(10)
+          else:raise AssertionError("Ubulimi homepage did not deploy")
+          if "field/market.js" not in get(site+"/prices.html")[1]:raise AssertionError("Missing market tools")
+          report=json.loads(get(site+"/maize/outlook.json")[1])
+          assert "markets" in report and "Breakfast Maize Meal" in report["products"]
+          for name,path,expected in [("homepage","/", "Ubulimi"),("admin page","/admin.html","Admin Control Center"),("history page","/prices.html","History"),("login","/login.html","Email address or username"),("registration","/register.html","No account required"),("profile","/profile.html","Farming details"),("news page","/news.html","Ubulimi"),("buyers page","/find-buyers.html","Ubulimi"),("settings","/settings.html","Settings"),("theme","/farmconnect-theme.css","fc-global-nav"),("navigation","/farmconnect-nav.js","fc-nav-links")]:
               code,html=get(site+path)
               assert code==200 and expected.lower() in html.lower(),f"{name} failed HTTP {code}"
               print(f"PASS: {name}")
 
           code,homepage=get(site+"/")
           assert code==200 and 'id="market-overview"' in homepage,"Merged market overview missing"
-          assert 'id="fcMarketList"' in homepage and 'id="livePricesContainer"' in homepage,"Live prices / market dashboard missing"
+          assert 'id="fcHomeCrop"' in homepage and 'id="fcHomePriceCards"' in homepage,"Live prices / market dashboard missing"
           assert all(text not in homepage for text in ["Why Choose FarmConnect?","Multiple Ways to Access","Ready to Get Started?","Create Free Account",">Register</a>",">Login</a>"]),"Legacy account/promotional text remains"
           code,old_dashboard=get(site+"/dashboard.html")
           assert code==200 and "index.html#market-overview" in old_dashboard,"Old dashboard should redirect to homepage"
@@ -77,14 +86,14 @@ jobs:
           assert 'admin.href = "admin.html"' not in nav,"Admin must not appear in shared navigation for any visitor"
           assert 'admin.textContent' not in nav,"Admin item is still being created by shared navigation"
           assert 'id="adminNavItem"' not in homepage,"Hidden old admin menu remains in homepage markup"
-          assert 'farmconnect-nav.js?v=20261122-5' in homepage,"Homepage is loading stale navigation script"
+          assert 'farmconnect-nav.js?v=logo-2' in homepage,"Homepage is loading stale navigation script"
           print("PASS: no Admin link in public navigation, including cached legacy versions")
 
 
 
           assert "await fetchUserStats()" not in homepage,"Legacy homepage initialization bug still present"
-          assert 'const displayPrices = uniquePrices.slice(0, 6)' in homepage,"Homepage preview must be compact"
-          assert 'View all market prices & history' in homepage,"Missing link to detailed market prices"
+          assert 'preferredList' in homepage and '.slice(0,8)' in homepage,"Homepage preview must be compact"
+          assert 'View all market prices' in homepage,"Missing link to detailed market prices"
           code,settings_page=get(site+"/settings.html")
           assert code==200 and "Settings moved" in settings_page,"Duplicate settings page was not consolidated"
           css=get(site+"/farmconnect-theme.css")[1]
