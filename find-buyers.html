@@ -34,24 +34,26 @@
 </style><link rel="stylesheet" href="field/design.css?v=2"></head>
 <body data-field="find-buyers" style="--field-photo:url(images/farms/2.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main"><section class="fc-page-head"><div class="fc-wrap fc-market-intro">
-<div><p class="fc-eyebrow">Ubulimi marketplace</p><h1>Find the right buyer or seller.</h1><p class="fc-lead">Selling produce? Explore buyers looking for your crop. Buying? Find farmers and traders offering produce in Zambia. Connect directly by phone or WhatsApp. List crops, chickens, goats, fish, eggs and other produce.</p><p class="fc-note">Only administrator-reviewed listings are displayed. Ubulimi does not guarantee a transaction or handle payments.</p></div>
-<div class="fc-market-cta"><strong>Have produce to sell, or want to buy?</strong><p>Post a free listing and describe exactly what you need. No account is required.</p><a href="post-listing.html?type=seller" class="fc-button">I want to sell produce →</a><a href="post-listing.html?type=buyer" class="fc-button secondary">I want to buy produce →</a></div>
+<h1>Marketplace</h1>
+<div class="quick-links"><a href="post-listing.html?type=seller">Sell produce</a><a href="post-listing.html?type=buyer">Post a buying request</a></div>
 </div></section>
 <section class="fc-section"><div class="fc-wrap">
-<div class="fc-market-help" style="margin:0 0 28px;background:#edf6ee">
-<div><p class="fc-eyebrow">New · Free smart search</p><h2 style="font-size:1.34rem;margin:3px 0 8px">Find a buyer or seller who matches your crop.</h2><p>Choose a commodity, quantity and district. Ubulimi will rank suitable reviewed listings without requiring an account.</p></div>
-<a href="match.html" class="fc-button">Find my match →</a></div>
-<div class="fc-market-top"><div><p class="fc-eyebrow">Browse opportunities</p><h2>Available listings</h2><p class="fc-note">Search for maize, chickens, goats, eggs, fish, vegetables and other products by location or name.</p></div><p id="fcMarketCount" class="fc-note" role="status">Loading listings…</p></div>
+<p id="fcMarketCount" class="fc-note" role="status">Loading listings…</p>
 <div class="fc-market-tabs" aria-label="Choose listings">
-<button type="button" data-kind="buyers" class="fc-choice" aria-pressed="true">Buyers looking for produce</button>
-<button type="button" data-kind="sellers" class="fc-choice" aria-pressed="false">Produce for sale</button>
+<button type="button" data-kind="buyers" class="fc-choice" aria-pressed="true">Find buyers</button>
+<button type="button" data-kind="sellers" class="fc-choice" aria-pressed="false">Find sellers</button>
 </div>
 <div class="fc-market-filter">
 <div class="fc-field"><label for="fcMarketSearch">Search listings</label><input type="search" id="fcMarketSearch" placeholder="Maize, tomato, Lusaka…"></div>
-<div class="fc-field"><label for="fcMarketCrop">Commodity</label><select id="fcMarketCrop"><option value="">All commodities</option></select></div>
+<details class="plain-tools"><summary>Filter by crop or location</summary><div class="fc-field"><label for="fcMarketCrop">Commodity</label><select id="fcMarketCrop"><option value="">All commodities</option></select></div>
 <div class="fc-field"><label for="fcMarketLocation">Location</label><input id="fcMarketLocation" type="search" placeholder="Town or district"></div>
+</details>
 </div>
+<button type="button" class="clear-market" onclick="for(const id of ['fcMarketSearch','fcMarketCrop','fcMarketLocation'])document.getElementById(id).value='';document.getElementById('fcMarketSearch').dispatchEvent(new Event('input'))">Clear filters</button>
 <div class="fc-market-grid" id="fcMarketGrid" aria-live="polite"><div class="fc-empty">Loading reviewed listings…</div></div>
+<div class="fc-market-help" style="margin:0 0 28px;background:#edf6ee">
+<div><p class="fc-eyebrow">New · Free smart search</p><h2 style="font-size:1.34rem;margin:3px 0 8px">Find a buyer or seller who matches your crop.</h2><p>Choose a commodity, quantity and district. Ubulimi will rank suitable reviewed listings without requiring an account.</p></div>
+<a href="match.html" class="fc-button">Find my match →</a></div>
 <div class="fc-market-help"><div><h2 style="font-size:1.3rem;margin:0">Don't see a match?</h2><p>Register what you want to buy or sell, and your listing can appear here after review.</p></div><a href="post-listing.html" class="fc-button">Post a listing</a></div>
 </div></section></main>
 <footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>Ubulimi · Connect fairly, verify independently</span><span><a href="prices.html">Check market prices</a> · <a href="news.html">News</a></span></div></footer>

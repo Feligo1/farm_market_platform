@@ -22,28 +22,24 @@
 <body data-field="prices" style="--field-photo:url(images/farms/8.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main">
 <section class="fc-page-head"><div class="fc-wrap">
-<div class="mk-title"><small>UBULIMI &nbsp; / &nbsp; ZAMBIA</small><strong>Price outlook</strong></div><p class="fc-eyebrow">Market intelligence</p><h1>Prices, history &amp; forecasts</h1>
-<p class="fc-lead">One place to compare published agricultural prices, examine historical changes and explore cautious monthly price outlooks.</p>
-<div class="fc-action-row" style="margin-top:18px"><a class="fc-button" href="price-watch.html">Set a free price watch →</a><a class="fc-button secondary" href="profit-calculator.html">Calculate selling profit</a></div>
+<div class="mk-title"><small>UBULIMI &nbsp; / &nbsp; ZAMBIA</small><strong>Price outlook</strong></div><h1>Market prices</h1>
 </div></section>
 <div class="fc-wrap fc-workspace">
 <div class="fc-tabs" role="tablist" aria-label="Market price analysis">
-<button type="button" class="fc-tab" role="tab" aria-selected="true" aria-controls="fcLatestPanel" id="fcLatestTab" data-view="latest">Latest published prices</button>
-<button type="button" class="fc-tab" role="tab" aria-selected="false" aria-controls="fcHistoryPanel" id="fcHistoryTab" data-view="history" tabindex="-1">Price history</button>
-<button type="button" class="fc-tab" role="tab" aria-selected="false" aria-controls="fcForecastPanel" id="fcForecastTab" data-view="forecast" tabindex="-1">Price forecast</button>
+<button type="button" class="fc-tab" role="tab" aria-selected="true" aria-controls="fcLatestPanel" id="fcLatestTab" data-view="latest">Prices</button>
+<button type="button" class="fc-tab" role="tab" aria-selected="false" aria-controls="fcHistoryPanel" id="fcHistoryTab" data-view="history" tabindex="-1">History</button>
+<button type="button" class="fc-tab" role="tab" aria-selected="false" aria-controls="fcForecastPanel" id="fcForecastTab" data-view="forecast" tabindex="-1">Forecast</button>
 </div>
 
 <section class="fc-panel" id="fcLatestPanel" role="tabpanel" aria-labelledby="fcLatestTab">
-<details style="margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:16px"><summary style="cursor:pointer"><strong>District retail lows and highs · November 2026</strong></summary>
-<p>These are individual price extremes across Zambia, not district averages. They are excluded from forecasts.</p>
-<div class="fc-table-wrap"><table class="fc-table"><thead><tr><th>Commodity</th><th>Lowest</th><th>Highest</th></tr></thead><tbody><tr><td>Breakfast Mealie Meal · 25 kg</td><td>Mkushi · K175</td><td>Chilubi · K390</td></tr><tr><td>Roller Mealie Meal · 25 kg</td><td>Kabwe · K130</td><td>Sioma · K250</td></tr><tr><td>Maize grain · 20 L Tin</td><td>Petauke · K60</td><td>Lusaka · K160</td></tr><tr><td>Cooking Oil · 2.5 L</td><td>Kitwe · K109</td><td>Chadiza · K175</td></tr><tr><td>Eggs · 1 tray</td><td>Mumbwa · K68</td><td>Namwala · K120</td></tr><tr><td>Sugar - 2 Kg · 2 kg</td><td>Mansa · K59</td><td>Chiengi · K90</td></tr></tbody></table></div><a class="fc-link" href="https://www.zamstats.gov.zm/wp-content/uploads/2026/11/Vol-284-of-2026-The-Monthly-November.pdf#page=9">ZamStats · Table 6 ↗</a></details>
-<div class="fc-section-header"><div><h2>Latest published observations</h2><p>Reference prices by commodity. These are the most recent sourced historical observations, not today's market quotations.</p></div></div>
+<p class="fc-note">Check the date and unit before comparing prices.</p>
 <div class="fc-toolbar">
 <div class="fc-field"><label for="fcLatestCommodity">Commodity</label><select id="fcLatestCommodity"><option value="">All commodities</option></select></div>
 <div class="fc-field"><label for="fcLatestSearch">Search</label><input id="fcLatestSearch" type="search" placeholder="Search crop or market"></div>
 <button type="button" id="fcLatestRefresh" class="fc-button secondary">Refresh</button>
+<button type="button" id="clearPrice" hidden>Clear filters</button>
 </div>
-<div class="fc-data-caption"><strong id="fcLatestCount">Loading prices…</strong><small>All prices in Zambian kwacha per the unit shown (kg, bird, animal, tray, litre or other)</small></div>
+<div class="fc-data-caption"><strong id="fcLatestCount">Loading prices…</strong><small>ZMW per unit shown</small></div>
 <div class="fc-table-wrap"><table class="fc-table"><thead><tr><th scope="col">Commodity</th><th scope="col">Market coverage</th><th scope="col">Published price</th><th scope="col">Observation date</th></tr></thead><tbody id="fcLatestRows"><tr><td colspan="4">Loading published prices…</td></tr></tbody></table></div>
 <p class="fc-source">Historical sources: Zambia Ministry of Agriculture and Ministry of Fisheries and Livestock. National averages are not live local offers.</p>
 </section>
@@ -90,11 +86,12 @@
 </div>
 <div id="mkContext" hidden>
 <div id="mkCompare"><div class="mk-section"><h3>Compare estimates</h3><small id="mkCompareDate"></small></div><div class="mk-rivals" id="mkRivals"></div></div>
-<div class="mk-section"><h3>Market signals</h3><small>Latest available reports</small></div>
+<details class="plain-tools"><summary>Policy, rainfall and regional prices</summary><div class="mk-section"><h3>Market signals</h3><small>Latest available reports</small></div>
 <div class="mk-grid"><div class="mk-box"><h4>Policy &amp; costs</h4><div id="mkNews"></div></div>
 <div class="mk-box"><h4>Rainfall in Zambia</h4><div id="mkRain"></div></div>
 <div class="mk-box"><h4>Regional maize prices</h4><div id="mkRegion"></div></div></div>
 <p class="mk-note" id="mkCoverage"></p>
+</details>
 </div>
 <div class="field-tools" id="fieldTools" hidden></div><details id="mkDetails"><summary>How was this estimated?</summary><div id="mkExplanation"></div></details>
 <div class="mk-links"><a href="price-watch.html">Set a price watch ↗</a><a href="profit-calculator.html">Calculate profit ↗</a>
@@ -102,12 +99,17 @@
 </section>
 
 </div>
+<details class="plain-tools fc-wrap"><summary>More price tools and commodity list</summary><div class="fc-action-row" style="margin-top:18px"><a class="fc-button" href="price-watch.html">Set a free price watch →</a><a class="fc-button secondary" href="profit-calculator.html">Calculate selling profit</a></div>
+<details style="margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:16px"><summary style="cursor:pointer"><strong>District retail lows and highs · November 2026</strong></summary>
+<p>These are individual price extremes across Zambia, not district averages. They are excluded from forecasts.</p>
+<div class="fc-table-wrap"><table class="fc-table"><thead><tr><th>Commodity</th><th>Lowest</th><th>Highest</th></tr></thead><tbody><tr><td>Breakfast Mealie Meal · 25 kg</td><td>Mkushi · K175</td><td>Chilubi · K390</td></tr><tr><td>Roller Mealie Meal · 25 kg</td><td>Kabwe · K130</td><td>Sioma · K250</td></tr><tr><td>Maize grain · 20 L Tin</td><td>Petauke · K60</td><td>Lusaka · K160</td></tr><tr><td>Cooking Oil · 2.5 L</td><td>Kitwe · K109</td><td>Chadiza · K175</td></tr><tr><td>Eggs · 1 tray</td><td>Mumbwa · K68</td><td>Namwala · K120</td></tr><tr><td>Sugar - 2 Kg · 2 kg</td><td>Mansa · K59</td><td>Chiengi · K90</td></tr></tbody></table></div><a class="fc-link" href="https://www.zamstats.gov.zm/wp-content/uploads/2026/11/Vol-284-of-2026-The-Monthly-November.pdf#page=9">ZamStats · Table 6 ↗</a></details>
 <section class="fc-section"><div class="fc-wrap"><section class="fc-panel" id="fcCatalogPanel" style="margin:0 0 24px">
 <div class="fc-section-header"><div><h2>Browse all agricultural commodities</h2><p>Chickens, goats, cattle, eggs, fish, fruit, vegetables and crops. A commodity can be listed even when no verified historical price has been published.</p></div></div>
 <div class="fc-toolbar"><div class="fc-field"><label for="fcCatalogCategory">Category</label><select id="fcCatalogCategory"><option value="">All categories</option></select></div>
 <div class="fc-field"><label for="fcCatalogSearch">Search commodities</label><input type="search" id="fcCatalogSearch" placeholder="Chicken, maize, goats…"></div></div>
 <p class="fc-status" id="fcCatalogCount" role="status">Loading commodity catalogue…</p><div id="fcCatalogGrid" class="fc-catalog-grid"></div></section>
 </div></section>
+</details>
 </main>
 <footer class="fc-footer"><div class="fc-wrap fc-footer-row"><span>© <span id="fcYear"></span> Ubulimi</span><span><a href="index.html">Home</a> · <a href="find-buyers.html">Buyers &amp; sellers</a> · <a href="news.html">News</a></span></div></footer>
 <script>
@@ -185,6 +187,7 @@ function activate(view,updateHash=true){
 }
 function renderLatest(){
  const term=$('fcLatestSearch').value.trim().toLowerCase(),commodity=$('fcLatestCommodity').value;
+ $('clearPrice').hidden=!term&&!commodity;
  const rows=latest.filter(p=>(!commodity||p.commodity===commodity)&&(!term||(p.commodity+' '+p.market).toLowerCase().includes(term)));
  const t=$('fcLatestRows');t.replaceChildren();
  let previous='';const order=['Cereals','Legumes','Vegetables','Livestock','Other produce'];rows.sort((a,b)=>order.indexOf(UbulimiProduce.group(a.commodity))-order.indexOf(UbulimiProduce.group(b.commodity))||a.commodity.localeCompare(b.commodity)||a.market.localeCompare(b.market)||b.date.localeCompare(a.date));for(const p of rows){const g=UbulimiProduce.group(p.commodity);if(g!==previous){const tr=el('tr');tr.className='ub-group';const td=el('td',g);td.colSpan=4;tr.append(td);t.append(tr);previous=g}appendRow(t,[p.commodity,p.market,kwacha(p.price)+' / '+(p.unit||'kg'),month(p.date)],[2]);const cell=t.lastElementChild.firstElementChild;cell.replaceChildren();const box=el('div');box.className='ub-commodity';const a=el('a',p.commodity);a.href='#history';a.onclick=e=>{e.preventDefault();$('fcHistoryCommodity').value=p.commodity;syncMarkets('History');$('fcHistoryMarket').value=p.market;activate('history')};box.append(UbulimiProduce.image(p.commodity),a);cell.append(box);}
@@ -478,6 +481,8 @@ for(const view of ['Forecast','History']){
 $('fcForecastMonths').addEventListener('change',loadForecast);
 $('fcYear').textContent=new Date().getFullYear();
 for(const tab of document.querySelectorAll('.fc-tab'))tab.addEventListener('click',()=>activate(tab.dataset.view));
+$('fcLatestSearch').value=new URLSearchParams(location.search).get('q')||'';
+$('clearPrice').onclick=()=>{$('fcLatestSearch').value='';$('fcLatestCommodity').value='';renderLatest();$('fcLatestSearch').focus()};
 $('fcLatestSearch').addEventListener('input',renderLatest);
 $('fcLatestCommodity').addEventListener('change',renderLatest);
 $('fcLatestRefresh').addEventListener('click',loadLatest);

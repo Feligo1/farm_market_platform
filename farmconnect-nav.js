@@ -18,17 +18,17 @@
   menu.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
   const top=document.createElement('div');top.className='fc-nav-top';top.append(brand,menu);
   const links=document.createElement('div');links.id='fc-nav-links';links.className='fc-nav-links';
-  const items=[['index.html','Home'],['prices.html','Prices'],['find-buyers.html','Marketplace'],['match.html','Find a match'],['news.html','News']];
-  const extras=[['livestock.html','Livestock hub'],['profit-calculator.html','Profit calculator'],['price-watch.html','Price watch'],['farmer-guide.html','Farmer guide'],['post-listing.html','Post listing'],['feedback.html','Give feedback'],['app.html','Open mobile app']];
+  const items=[['index.html','Home'],['prices.html','Prices'],['find-buyers.html','Market'],['post-listing.html?type=seller','Sell'],['news.html','News']];
+  const extras=[['livestock.html','Livestock hub'],['profit-calculator.html','Profit calculator'],['price-watch.html','Price watch'],['farmer-guide.html','Farmer guide'],['match.html','Find a match'],['post-listing.html?type=buyer','Post buying request'],['feedback.html','Give feedback'],['app.html','Open mobile app']];
   const makeLink=(url,label)=>{
     const a=document.createElement('a');a.href=url;a.textContent=label;
-    if(page===url){a.classList.add('fc-current');a.setAttribute('aria-current','page')}
+    if(page===url.split('?')[0] && (!url.includes('?') || (new URLSearchParams(location.search).get('type')||'seller')===url.split('=')[1])){a.classList.add('fc-current');a.setAttribute('aria-current','page')}
     return a;
   };
   for(const [url,label] of items)links.append(makeLink(url,label));
   const more=document.createElement('details');more.className='fc-nav-more';
   if(extras.some(([url])=>url===page))more.classList.add('fc-more-current');
-  const summary=document.createElement('summary');summary.textContent='More tools';
+  const summary=document.createElement('summary');summary.textContent='More';
   const moreLinks=document.createElement('div');moreLinks.className='fc-nav-more-links';
   for(const [url,label] of extras)moreLinks.append(makeLink(url,label));
   more.append(summary,moreLinks);links.append(more);
