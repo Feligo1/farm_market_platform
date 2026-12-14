@@ -10,10 +10,10 @@ body[data-field=app] #home .hero {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: space-between;
+  justify-content: center;
   gap: clamp(48px, 12svh, 160px);
-  min-height: min(850px, calc(100svh - 76px));
-  padding: clamp(46px, 8svh, 100px) 0 24px;
+  min-height: clamp(400px, 62svh, 680px);
+  padding: 64px 0;
   background: var(--farm-img-7, url('../images/farms/7.webp')) center 40% / cover;
   color: white;
 }
@@ -60,7 +60,7 @@ body[data-field=app] .harvest-links a {
 body.ub-home .ub-cover .fc-button.secondary,
 body[data-field=app] .harvest-links a + a {
   color: white !important;
-  border-color: #ffffffad;
+  border: 0;
   background: #0f3027aa;
 }
 body.ub-home #market-overview {
@@ -70,94 +70,100 @@ body.ub-home #market-overview {
 .harvest-panel[hidden], #fieldStrip[hidden] { display: none; }
 .harvest-panel {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: clamp(20px, 5vw, 80px);
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.5fr);
+  gap: clamp(26px, 6vw, 94px);
   align-items: center;
-  background: #102f25de;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #ffffff40;
-  border-radius: 20px;
-  padding: 24px 32px;
-  color: white;
+  padding-block: clamp(32px, 5vw, 72px);
   font-variant-numeric: tabular-nums;
+  color: var(--harvest-ink);
 }
-.harvest-summary { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.harvest-summary { display: grid; gap: 12px; justify-items: start; }
 body[data-field] .harvest-summary label, .harvest-history figcaption {
-  font-size: .94rem;
-  font-weight: 600;
-  color: white;
+  font-size: .95rem;
+  font-weight: 650;
+  color: var(--harvest-ink);
   margin: 0;
 }
 body[data-field] #harvestMarket {
-  background: #244a3b;
-  color: white;
-  color-scheme: dark;
-  border: 1px solid #ffffff73;
-  padding: 8px 10px;
+  color: var(--harvest-ink);
+  background-color: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  padding: 6px 0;
   min-height: 44px;
-  width: auto;
-  max-width: 100%;
-  font-size: 1rem;
-  border-radius: 10px;
+  font-size: 1.1rem;
+  width: 100%;
+  border-radius: 0;
 }
-body[data-field] #harvestPrice { font-size: clamp(1.25rem, 2.3vw, 2rem); color: white; }
-body[data-field] #harvestDate { margin: 4px 0 0; font-size: .875rem; letter-spacing: 0; color: #d9e8df; }
-body[data-field] #harvestForecast { color: var(--harvest-lime); font-weight: 600; text-underline-offset: 4px; font-size: .94rem; }
+body[data-field] #harvestPrice { font-size: clamp(1.7rem, 3vw, 2.8rem); letter-spacing: -.035em; }
+body[data-field] #harvestDate { margin: 4px 0; font-size: .9rem; color: #456251; }
+body[data-field] #harvestForecast { color: #17623d; font-weight: 650; text-underline-offset: 4px; }
 .harvest-history { margin: 0; min-width: 0; }
+.harvest-history figcaption { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; }
+.history-plot { position: relative; margin-top: 12px; }
+#historyLine {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke: #21754a;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
 #harvestBars {
   list-style: none;
   display: flex;
-  align-items: end;
-  height: 108px;
-  gap: 4px;
-  margin: 12px 0 0;
-  padding: 0;
-}
-#harvestBars li {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  flex-direction: column;
-  justify-content: end;
-  height: 100%;
-  min-width: 0;
+  height: clamp(155px, 15vw, 216px);
   margin: 0;
   padding: 0;
-  gap: 4px;
+  border: none;
 }
-#harvestBars :is(small,time) { color: white; font-size: .82rem; line-height: 1.15; }
-#harvestBars li span {
-  flex: none;
-  width: min(72%, 52px);
-  background: #a6cdb5;
-  border-radius: 4px 4px 0 0;
+#harvestBars li {
+  flex: 1;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  text-align: center;
 }
-#harvestBars li:last-child span, body[data-field] #fieldStrip { background: var(--harvest-lime); }
-body[data-field] #fieldStrip { max-width: none; padding-inline: max(4%, (100% - 1240px)/2); }
+#harvestBars li > * { position: absolute; left: 50%; transform: translateX(-50%); }
+#harvestBars li small {
+  top: calc(var(--point) - 30px);
+  color: #153f2d;
+  font-weight: 650;
+  font-size: .875rem;
+}
+#harvestBars li time { bottom: 4px; font-size: .8rem; color: #425e50; }
+body[data-field] #fieldStrip {
+  background: var(--harvest-lime);
+  max-width: none;
+  padding-inline: max(4%, (100% - 1240px)/2);
+}
 #fieldStrip strong, #fieldStrip small { display: block; color: var(--harvest-ink); }
-#fieldStrip a { border-color: #244a3b55; }
+#fieldStrip a { border: 0; }
 body.ub-home :is(.ub-section-top,.ub-story,.ub-help) h2 {
   font-family: Inter, system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.1;
 }
-body[data-field=app] #home .hero { min-height: auto; padding: 28px 16px 16px; gap: 16px; }
+body[data-field=app] #home .hero { min-height: 350px; padding: 42px 18px; gap: 16px; border: 0; border-radius: 0; box-shadow: none; }
 body[data-field=app] #home .hero h1 { font-size: clamp(1.8rem, 8vw, 3rem); margin: 0; }
-body[data-field=app] #fieldStrip { border-radius: 14px; margin-top: 12px; }
+body[data-field=app] #fieldStrip { border-radius: 0; margin: 0; }
 @media(max-width: 760px) {
   body.ub-home #market-overview { width: calc(100% - 32px); }
   body.ub-home .ub-cover h1 { font-size: clamp(2rem, 10.5vw, 3.6rem) !important; }
-  body.ub-home .fc-home-hero.ub-cover { gap: 54px; padding-block: 42px 16px; }
+  body.ub-home .fc-home-hero.ub-cover { padding-block: 56px; min-height: 54svh; }
   body.ub-home .ub-cover .fc-button, body[data-field=app] .harvest-links a { padding: 10px 14px; font-size: .875rem; }
 }
 @media(max-width: 900px) {
-  .harvest-panel { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 16px; }
+  .harvest-panel { grid-template-columns: minmax(0,1fr); gap: 24px; }
 }
-body[data-field=app] .harvest-panel { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 12px; }
+body[data-field=app] .harvest-panel { grid-template-columns: minmax(0,1fr); gap: 24px; }
 @media(max-width: 400px) {
-  .harvest-summary { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .harvest-summary { gap: 8px; }
   #harvestBars :is(small,time) { font-size: .75rem; }
   body[data-field=app] #home .hero { padding-inline: 10px; }
 }
@@ -177,4 +183,27 @@ body.ub-home .fc-brand::after, body[data-field=app] .brand::after {
   body[data-field=app] .brand::after { content: none; }
   .harvest-links { gap: 6px; }
   body[data-field=app] .harvest-links a { padding-inline: 10px; }
+}
+
+body.ub-home .ub-photo-caption, body.ub-home .ub-benefit > b { display: none; }
+body.ub-home .ub-feature-copy small { display: none; }
+body.ub-home .ub-feature-copy { gap: 6px; padding-block: 14px 0; }
+body.ub-home .ub-feature-copy span { padding-top: 6px; font-size: .93rem; }
+body.ub-home .ub-feature-grid { gap: clamp(24px, 3vw, 46px); }
+body.ub-home .ub-steps b { color: #236447; font-size: 1.45rem; letter-spacing: normal; }
+body.ub-home .ub-steps a { gap: 18px; padding-block: 16px; }
+body.ub-home .ub-story-grid:has(.ub-story-photo[hidden]) { grid-template-columns: 1fr 1fr; }
+body.ub-home .ub-story-copy { padding-inline: 0; }
+body.ub-home .ub-story .ub-pill { color: #defb78; }
+body.ub-home .ub-help summary { list-style: none; }
+body.ub-home .ub-help summary::-webkit-details-marker { display: none; }
+body.ub-home .ub-help summary::after { content: "+"; float: right; }
+body.ub-home .ub-help details[open] summary::after { content: "−"; }
+body[data-field=app] #home :is(.hero, #fieldStrip) { border: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 760px) {
+  body.ub-home .ub-story-grid:has(.ub-story-photo[hidden]) { grid-template-columns: 1fr; }
+  body.ub-home .ub-feature-grid { grid-template-columns: minmax(0,1fr); }
+  body.ub-home .ub-feature-image { height: auto; aspect-ratio: 1.85; }
+  body.ub-home .ub-feature-copy p { font-size: 1rem; }
+  body.ub-home .ub-feature-copy h3 { font-size: 1.4rem; }
 }

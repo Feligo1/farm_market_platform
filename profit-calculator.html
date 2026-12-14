@@ -56,8 +56,8 @@
 </div>
 <div class="fc-calc-panel"><p class="fc-eyebrow">Estimated result</p><h2 style="font-size:1.4rem;margin:0 0 18px">Current selling option</h2>
 <div class="fc-calc-results">
-<div class="fc-calc-result"><small>Estimated sales revenue</small><strong id="fcCalcRevenue">—</strong></div>
-<div class="fc-calc-result"><small>Total entered costs</small><strong id="fcCalcCosts">—</strong></div>
+<div class="fc-calc-result"><small>Estimated sales revenue</small><strong id="fcCalcRevenue">—</strong><div class="sale-bar" aria-hidden="true" id="fcCalcRevenueBar" hidden></div></div>
+<div class="fc-calc-result"><small>Total entered costs</small><strong id="fcCalcCosts">—</strong><div class="sale-bar" aria-hidden="true" id="fcCalcCostBar" hidden></div></div>
 <div class="fc-calc-result fc-calc-highlight"><small>Estimated net result</small><strong id="fcCalcNet">—</strong></div>
 <div class="fc-calc-result"><small>Break-even price per unit</small><strong id="fcCalcBreakEven">—</strong></div>
 </div>
@@ -99,12 +99,18 @@ async function loadCommodities(){
 }
 function calculate(){
  const q=num("fcCalcQty"),price=num("fcCalcPrice"),transport=num("fcCalcTransport"),production=num("fcCalcProduction"),other=num("fcCalcOther");
+ const salesBar=$("fcCalcRevenueBar");
+ const costBar=$("fcCalcCostBar");
+ salesBar.hidden=costBar.hidden=!q || !price;
  if(!q || !price){
    for(const id of ["fcCalcRevenue","fcCalcCosts","fcCalcNet","fcCalcBreakEven"])$(id).textContent="—";
    $("fcCalcSummary").textContent="Enter the actual quantity and expected selling price to begin your calculation.";
    $("fcCalcAlternative").hidden=true;return;
  }
  const revenue=q*price,costs=transport+production+other,net=revenue-costs,breakEven=q?costs/q:null;
+ const maximum=Math.max(revenue,costs);
+ salesBar.style.width=(100*revenue/maximum)+'%';
+ costBar.style.width=(100*costs/maximum)+'%';
  $("fcCalcRevenue").textContent=money(revenue);$("fcCalcCosts").textContent=money(costs);
  $("fcCalcNet").textContent=money(net);$("fcCalcBreakEven").textContent=breakEven==null?"—":money(breakEven);
  $("fcCalcSummary").textContent=net>=0?"At the entered prices and costs, the sale would leave "+money(net)+".":"At the entered prices and costs, this sale would result in a loss of "+money(-net)+".";

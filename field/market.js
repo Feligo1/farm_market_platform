@@ -85,15 +85,37 @@ function marketHistory(report) {
   $('harvestPrice').textContent = money(price) + ' / kg';
   $('harvestDate').textContent = 'Last recorded ' + label(month);
   $('harvestForecast').href = 'prices.html?market=' + encodeURIComponent(picker.value) + '#forecast';
-  const maximum = Math.max(...entries.map(([, value]) => value));
-  const bars = entries.map(([date, value]) => {
+  const line = $('historyLine');
+  const values = entries.map(([, value]) => value);
+  const low = Math.min(...values);
+  const range = Math.max(...values) - low;
+  const namespace = 'http://www.w3.org/2000/svg';
+  const trend = document.createElementNS(namespace, 'polyline');
+  const points = [];
+  const bars = entries.map(([date, value], index) => {
    const item = make('li', '');
    item.setAttribute('aria-label', label(date) + ', ' + money(value) + ' per kg');
-   const bar = make('span', '');
-   bar.style.height = (value / maximum * 58) + 'px';
-   item.append(make('small', value.toFixed(2)), bar, make('time', label(date).split(' ')[0]));
+   const y = range ? 75 - (value - low) * 50 / range : 50;
+   points.push((index + .5) * 100 / entries.length + ',' + y);
+   item.style.setProperty('--point', y + '%');
+   const month = make('time', label(date).split(' ')[0]);
+   month.dateTime = date;
+   item.append(make('small', value.toFixed(2)), month);
    return item;
   });
+  if (line) {
+   line.setAttribute('viewBox', '0 0 100 100');
+   trend.setAttribute('points', points.join(' '));
+   trend.setAttribute('vector-effect', 'non-scaling-stroke');
+   line.replaceChildren(trend);
+   const change = price - values[0];
+   const caption = line.closest('figure').querySelector('figcaption');
+   caption.textContent = 'K/kg, ' + label(entries[0][0]) + (entries.length > 1 ? ' – ' + label(month) : '');
+   if (entries.length > 1) {
+    const delta = Math.abs(change) < .005 ? 'No change' : (change > 0 ? '+' : '−') + money(Math.abs(change));
+    caption.append(make('strong', delta));
+   }
+  }
   $('harvestBars').replaceChildren(...bars);
  }
  picker.addEventListener('change', draw);
@@ -103,7 +125,7 @@ function marketHistory(report) {
 function home(r){
  marketHistory(r);
  const strip=$('fieldStrip');if(!strip||r.month!==now())return;
- const title=make('div','');title.append(make('strong','White maize'),make('small',label(r.month)+' · Retail estimates per kg'));strip.append(title);
+ const title=make('div','');title.append(make('strong','White maize'),make('small',label(r.month)+' retail estimates per kg'));strip.append(title);
  for(const m of ['Kabwe','Kitwe','Lusaka']){
   const f=r.markets[m]?.forecasts[0];if(!f)continue;
   const a=make('a',m);a.href='prices.html?market='+m+'#forecast';a.append(make('b',money(f.price)));strip.append(a)

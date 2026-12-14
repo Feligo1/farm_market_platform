@@ -223,3 +223,97 @@ body[data-field="register"] { --ub-page-photo: var(--farm-img-3, url("../images/
     overflow-wrap: anywhere;
   }
 }
+
+/* Content shares the page surface. Keep field controls and focus indicators visible. */
+body[data-field]:not([data-field=admin]) :is(
+  .fc-panel, .fc-table-wrap, .fc-chart-wrap, .fc-service, .fc-choice:not([aria-pressed=true]),
+  .fc-catalog-item, .field-unit, .field-unit output, .mk-box, .mk-plot, .mk-rivals button,
+  #mkDetails, .fc-listing, .fc-listing-details, .fc-market-help, .fc-market-cta,
+  .fc-hub-card, .fc-hub-checklist, .fc-hub-planner, .fc-hub-plan-results,
+  .fc-livestock-aside, .fc-match-form, .fc-match-result, .fc-match-specs,
+  .fc-watch-form, .fc-watch-card, .fc-watch-note, .fc-calc-panel, .fc-calc-result,
+  .fc-calc-comparison, .fc-calc-sources, .fc-feedback-form, .fc-feedback-help,
+  .fc-post-form, .fc-post-info, .fc-post-step, .fc-guide-card, .fc-guide-banner,
+  .fc-story, .fc-home-news-card, .fc-home-price, .fc-home-price-card, .ub-price-table,
+  .ub-feature, .ub-pill, .fc-empty, .fc-match-empty, .fc-news-quick, .fc-main details
+) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding-inline: 0 !important;
+}
+body[data-field]:not([data-field=admin]) :is(
+  .fc-story-body, .ub-feature-copy, .ub-price-head, .fc-home-news-body
+) { padding-inline: 0 !important; }
+body[data-field]:not([data-field=admin]) :is(
+  .fc-story-media, .field-media, .field-unit img, .ub-help-photo, .ub-story-photo,
+  .ub-story-secondary, .ub-process-photo, .ub-feature-image, .fc-page-head,
+  .ub-steps a, .fc-tabs, .fc-market-tabs, .fc-calc-section, .fc-footer
+) {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body[data-field] :is(.fc-guide-grid,.fc-market-grid,.fc-news-grid,.fc-hub-grid,.field-tools,.fc-watch-cards,.fc-match-cards) {
+  gap: clamp(24px, 3vw, 48px);
+}
+body[data-field] :is(.fc-guide-card,.fc-listing,.fc-hub-card,.fc-watch-card,.fc-story,.fc-match-result,.fc-service) {
+  padding-block: 10px;
+}
+body[data-field] :is(.fc-listing:hover,.fc-story:hover,.ub-feature:hover,.fc-service:hover) {
+  transform: none !important;
+}
+body[data-field] .ub-feature:hover h3,
+body[data-field] .fc-service:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+body[data-field] :is(.fc-guide-card,.fc-hub-card,.fc-story,.fc-catalog-item,.field-unit) :is(p,small) {
+  line-height: 1.55;
+}
+body[data-field] .fc-choice:not([aria-pressed=true]) { padding-inline: 12px !important; }
+body[data-field] .fc-main .fc-market-cta { display: flex; flex-wrap: wrap; }
+body[data-field] #fcForecastPanel .mk-plan {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  --soft: #456151;
+  padding-inline: 0;
+}
+body[data-field] #fcForecastPanel .mk-plan button:not([aria-pressed=true]) { color: var(--ink); border: 0; }
+body[data-field] #fcForecastPanel .mk-plan button[aria-pressed=true] { border: 0; border-radius: 0; }
+body[data-field] :is(.fc-main, .screen) :is(.fc-rating-group, .fc-role, .fc-form-section) { box-shadow: none; }
+body[data-field=app] :is(.rows,.row,.actions a,.action,.price-controls) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+body[data-field=app] .actions a, body[data-field=app] .action {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+body[data-field=app] .rows .row { padding-block: 14px; }
+body[data-field=app] .field-media { max-height: none; aspect-ratio: 2.2; }
+body[data-field] #fc-global-nav .fc-mobile-toggle,
+body[data-field]:not([data-field=admin]) :is(.fc-source, .fc-consent, .fc-post-step > strong) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #184932 !important;
+  border-radius: 0 !important;
+}
+body[data-field]:not([data-field=admin]) :is(.fc-button, .harvest-links a) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-field] .fc-main .fc-button.secondary:not(.ub-cover *) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+body[data-field] .fc-guide-card ul { list-style: none; padding-inline-start: 0; }
+body[data-field] .fc-guide-card li + li { margin-top: .6em; }
+body[data-field] .fc-calc-results { align-items: start; }
+.fc-calc-result .sale-bar { height: 7px; margin-top: 10px; background: #186447; }
+#fcCalcCostBar { background: #a46224; }

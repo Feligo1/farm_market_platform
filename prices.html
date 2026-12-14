@@ -263,7 +263,7 @@ function showChart(id,existing,labels,series){
  return new Chart(ctx,{type:'line',data:{labels,datasets:series.map((s,i)=>({
   label:s.label,data:s.data,borderColor:i===0?'#235c40':'#d1a34a',
   backgroundColor:i===0?'rgba(35,92,64,.09)':'rgba(209,163,74,.09)',
-  borderWidth:2.5,pointRadius:3,pointHoverRadius:5,tension:.18,spanGaps:false,
+  borderWidth:2.5,pointRadius:0,pointHitRadius:12,pointHoverRadius:0,tension:.18,spanGaps:false,
   borderDash:i===0?[]:[6,5]
  }))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:series.length>1,position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+kwacha(c.parsed.y)+' / '+(latest.find(p=>p.commodity===$('fcHistoryCommodity').value)?.unit||'kg')}}},scales:{y:{title:{display:true,text:'ZMW per selected unit'},beginAtZero:false},x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10}}}}});
 }
@@ -436,8 +436,8 @@ function draw(){
  const ctx=$('fcForecastChart').getContext('2d'),fade=ctx.createLinearGradient(0,0,0,210);
  fade.addColorStop(0,'#24956840');fade.addColorStop(1,'#24956800');
  chartForecast=new Chart(ctx,{type:'line',data:{labels:keys.map(date),datasets:[
- {label:'Recorded',data:points('price',true),borderColor:'#197456',pointBackgroundColor:'#197456',borderWidth:2.5,pointRadius:2,fill:'origin',backgroundColor:fade},
- {label:'Estimate',data:points('price'),spanGaps:true,borderColor:'#aa6100',borderDash:[5,4],pointRadius:keys.map(k=>k===monthKey(r.date)?5:2),pointBackgroundColor:'#b56a04',borderWidth:2.5},
+ {label:'Recorded',data:points('price',true),borderColor:'#197456',pointBackgroundColor:'#197456',borderWidth:2.5,pointRadius:0,pointHoverRadius:0,fill:'origin',backgroundColor:fade},
+ {label:'Estimate',data:points('price'),spanGaps:true,borderColor:'#aa6100',borderDash:[5,4],pointRadius:0,pointHoverRadius:0,pointBackgroundColor:'#b56a04',borderWidth:2.5},
  {label:'Lower',data:points('low'),spanGaps:true,borderWidth:0,pointRadius:0},
  {label:'Upper',data:points('high'),spanGaps:true,borderWidth:0,pointRadius:0,backgroundColor:'#f3c66d66',fill:'-1'}
  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.dataset.label+' '+kwacha(x.raw)}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:5,maxRotation:0,color:'#55695e'}},y:{ticks:{maxTicksLimit:5,callback:v=>'K'+v,color:'#55695e'},grid:{color:'#e6ede9'},border:{display:false}}}}});
