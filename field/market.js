@@ -95,11 +95,7 @@ function tools(active,selected,scale){
  if(mount.hidden)return;
  const {commodity,market,rows,hist}=active,f=rows[selected],unit=scale===1?'kg':scale+' kg';
  const qty=Number($('mkQuantity').value);
- const key=JSON.stringify([commodity,market,scale]);
- const values=mount.dataset.key===key?['offer','later','cost','loss'].map(id=>$(id)?.value||''):[];
- const expanded=Array.from(mount.querySelectorAll(':scope > details'),el=>el.open);
- mount.dataset.key=key;
- mount.innerHTML='<details class="field-unit"><summary>Sell now or store?</summary><img src="images/farms/0.webp" alt="Maize harvest in Keembe"><p id="sellDate"></p><div class="field-fields"><label>Offer now (K/unit)<input id="offer" type="number" min="0" step="any" placeholder="Buyer price"></label><label>Later offer (K/unit)<input id="later" type="number" min="0" step="any" placeholder="Buyer price"></label><label>Extra costs (K total)<input id="cost" type="number" min="0" step="any" placeholder="Storage, transport"></label><label>Expected loss (%)<input id="loss" type="number" min="0" max="99" step="any" placeholder="0 to 99"></label></div><output id="decision">Enter both buyer offers, extra costs and spoilage. Use zero if none.</output></details><details class="field-unit"><summary>What moves this estimate?</summary><div id="effects"></div><h3>Buyer demand</h3><p id="volume">Checking monthly volumes…</p></details><details class="field-unit"><summary>Estimate versus actual</summary><div id="tests"></div></details><details class="field-unit"><summary>Policy alerts</summary><img src="images/farms/4.webp" alt="Farmers walking to their field"><div id="fieldPolicy"></div></details>';
+ mount.innerHTML='<section class="field-unit"><img src="images/farms/0.webp" alt="Maize harvest in Keembe"><h3>Sell now or store?</h3><p id="sellDate"></p><div class="field-fields"><label>Offer now (K/unit)<input id="offer" type="number" min="0" step="any" placeholder="Buyer price"></label><label>Later offer (K/unit)<input id="later" type="number" min="0" step="any" placeholder="Buyer price"></label><label>Extra costs (K total)<input id="cost" type="number" min="0" step="any" placeholder="Storage, transport"></label><label>Expected loss (%)<input id="loss" type="number" min="0" max="99" step="any" placeholder="0 to 99"></label></div><output id="decision">Enter both buyer offers, extra costs and spoilage. Use zero if none.</output></section><section class="field-unit"><h3>What moves this estimate?</h3><div id="effects"></div><h3>Buyer demand</h3><p id="volume">Checking monthly volumes…</p></section><section class="field-unit"><h3>Estimate versus actual</h3><div id="tests"></div></section><section class="field-unit"><img src="images/farms/4.webp" alt="Farmers walking to their field"><h3>Policy alerts</h3><div id="fieldPolicy"></div></section>';
  $('sellDate').textContent=market+' · '+unit+' units · '+label(f.date)+' retail reference '+money(f.price*scale)+'. Use the quantity above and your own farm-gate offers.';
  function compare(){
   const [a,b,c,l]=['offer','later','cost','loss'].map(id=>$(id).valueAsNumber),n=$('mkQuantity').valueAsNumber;
@@ -109,9 +105,6 @@ function tools(active,selected,scale){
  }
  for(const id of ['offer','later','cost','loss'])$(id).oninput=compare;
  $('mkQuantity').oninput=compare;
- mount.querySelectorAll(':scope > details').forEach((el,i)=>el.open=!!expanded[i]);
- values.forEach((value,i)=>$(['offer','later','cost','loss'][i]).value=value);
- if(values.some(Boolean))compare();
  const effects=Object.entries(f.effects||{}).filter(x=>Math.abs(x[1])*scale>=.005);
  if(effects.length){
   const top=Math.max(...effects.map(x=>Math.abs(x[1])));

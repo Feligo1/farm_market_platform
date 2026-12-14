@@ -27,14 +27,3 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('install').hidden=true}});if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js').catch(()=>{});show(location.hash.slice(1));loadPrices();
 $('savedOnly').addEventListener('click',()=>{savedOnly=!savedOnly;$('savedOnly').setAttribute('aria-pressed',String(savedOnly));render()});
 window.addEventListener('offline',()=>{offline=true;render();$('connection').dataset.state='offline';$('connection').textContent='Offline'});
-
-document.getElementById('quickSearch').addEventListener('submit',event=>{
- event.preventDefault();
- const saved=document.getElementById('savedOnly');
- if(saved.getAttribute('aria-pressed')==='true')saved.click();
- document.getElementById('market').value='';
- const input=document.getElementById('commodity');
- input.value=event.currentTarget.querySelector('input').value.trim();
- input.dispatchEvent(new Event('input'));
- location.hash='prices';
-});

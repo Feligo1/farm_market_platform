@@ -24,7 +24,6 @@ export default function FieldOutlook({open,site}){
   },[site]);
   const series=report && (crop==='White maize'?report.markets:report.products?.[crop]);
   return <View style={{marginVertical:14}}>
-    {!series && <Text onPress={()=>open(site+'prices.html#forecast')} style={{padding:12,color:'#185338'}}>Open forecast and history ↗</Text>}
     {series && <>
       <Text style={{color:'#345e49',fontWeight:'700'}}>{report.month} · Retail estimates per kg</Text>
       <ScrollView horizontal>{['White maize','Breakfast Maize Meal','Roller Maize Meal'].map(name=>
