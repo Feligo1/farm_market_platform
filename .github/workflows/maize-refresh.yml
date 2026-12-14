@@ -1,0 +1,38 @@
+name: Ubulimi maize refresh
+on:
+  schedule:
+    - cron: '15 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ubulimi-maize-refresh
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: maize/requirements.txt
+      - run: python -m pip install -r maize/requirements.txt
+      - run: python maize/test_model.py
+      - run: python maize/refresh.py
+      - name: Publish checked data only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add maize/{drivers.csv,markets.csv,events.json,feeds.json,fews.csv,outlook.json}
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh Zambia maize prices, policy signals and rolling estimates"
+          gh auth setup-git
+          git push origin HEAD:main

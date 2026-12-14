@@ -18,11 +18,11 @@
 .fc-catalog-item a{color:#235c40;font-size:.82rem;font-weight:750;text-decoration:underline}
 @media(max-width:940px){.fc-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fc-catalog-grid{grid-template-columns:1fr;max-height:530px}}
-</style></head>
+</style><link rel="stylesheet" href="maize/forecast.css?v=1"></head>
 <body class="fc-redesign">
 <main class="fc-main">
 <section class="fc-page-head"><div class="fc-wrap">
-<p class="fc-eyebrow">Market intelligence</p><h1>Prices, history &amp; forecasts</h1>
+<div class="mk-title"><small>UBULIMI &nbsp; / &nbsp; ZAMBIA</small><strong>Price outlook</strong></div><p class="fc-eyebrow">Market intelligence</p><h1>Prices, history &amp; forecasts</h1>
 <p class="fc-lead">One place to compare published agricultural prices, examine historical changes and explore cautious monthly price outlooks.</p>
 <div class="fc-action-row" style="margin-top:18px"><a class="fc-button" href="price-watch.html">Set a free price watch →</a><a class="fc-button secondary" href="profit-calculator.html">Calculate selling profit</a></div>
 </div></section>
@@ -62,33 +62,45 @@
 </section>
 
 <section class="fc-panel" id="fcForecastPanel" role="tabpanel" aria-labelledby="fcForecastTab" hidden>
-<div class="fc-section-header"><div><h2>Monthly price outlook</h2><p>Experimental projections based on sourced historical monthly observations. Forecasts are not guarantees or live demand predictions.</p></div></div>
-<div class="fc-toolbar">
-<div class="fc-field"><label for="fcForecastCommodity">Commodity</label><select id="fcForecastCommodity"></select></div>
-<div class="fc-field"><label for="fcForecastMarket">Market coverage</label><select id="fcForecastMarket"></select></div>
-<div class="fc-field"><label for="fcForecastMonths">Forecast horizon</label><select id="fcForecastMonths"><option value="1">1 month</option><option value="2">2 months</option><option value="3" selected>3 months</option></select></div>
-<button class="fc-button" id="fcForecastLoad" type="button">Generate forecast</button>
+<div class="mk-controls">
+<label>Commodity<select id="fcForecastCommodity"></select></label>
+<label>Market<select id="fcForecastMarket"></select></label>
+<label>Outlook<select id="fcForecastMonths"><option value="1">1 month</option><option value="2">2 months</option><option value="3" selected>3 months</option></select></label>
+<button id="fcForecastLoad" type="button">Update</button>
 </div>
-<p class="fc-status" id="fcForecastStatus" role="status">Select a commodity to generate a monthly outlook.</p>
+<p role="status" id="fcForecastStatus">Loading market prices…</p>
 <div id="fcForecastResult" hidden>
-<div class="fc-summary-grid">
-<div class="fc-summary-item"><span>Last recorded price</span><strong id="fcLastPrice">—</strong><small id="fcLastDate" class="fc-note"></small></div>
-<div class="fc-summary-item"><span>Next forecast month</span><strong id="fcNextPrice">—</strong><small id="fcNextMonth" class="fc-note"></small></div>
-<div class="fc-summary-item"><span>Forecast method</span><strong style="font-size:1.06rem" id="fcForecastMethod">—</strong><small id="fcForecastObservations" class="fc-note"></small></div>
+<div class="mk-layout">
+<div class="mk-plot">
+<div class="mk-plothead"><div><small id="mkMarket"></small><h2 id="mkCrop"></h2></div><div id="mkUnits" hidden><button data-kg="1" aria-pressed="true">1 kg</button><button data-kg="50" aria-pressed="false">50 kg</button></div></div>
+<div class="mk-pair"><div><span id="fcLastDate"></span><b id="fcLastPrice"></b></div><div><span id="fcNextMonth"></span><b id="fcNextPrice"></b><em id="mkDelta"></em></div></div>
+<div class="mk-canvas"><canvas id="fcForecastChart" role="img" aria-label="Recorded and estimated prices by month"></canvas></div>
+<div class="mk-legend"><span>Recorded</span><span>Estimated</span><span>Price range*</span></div>
+<p class="mk-note" id="mkBasis"></p><p class="mk-note" id="mkNote"></p>
 </div>
-<div class="fc-chart-wrap"><canvas id="fcForecastChart" role="img" aria-label="Historical observations and projected monthly prices"></canvas></div>
-<div class="fc-data-caption"><strong>Forecast breakdown</strong><small>Illustrative ranges are not statistically calibrated confidence intervals</small></div>
-<div class="fc-table-wrap"><table class="fc-table"><thead><tr><th scope="col">Month</th><th scope="col">Estimated price</th><th scope="col">Indicative lower</th><th scope="col">Indicative upper</th></tr></thead><tbody id="fcForecastRows"></tbody></table></div>
-<p class="fc-source" id="fcForecastNotice"></p>
+<aside class="mk-plan">
+<h3>Monthly estimates</h3>
+<div id="fcForecastRows"></div>
+<label for="mkQuantity" id="mkLabel">Quantity</label>
+<input type="number" min="0.01" max="1000000" step="any" id="mkQuantity" value="1" inputmode="decimal">
+<small id="mkTotalLabel"></small><strong id="mkTotal" aria-live="polite"></strong>
+<p class="mk-note">Retail value before costs. A buyer may offer less.</p>
+</aside>
 </div>
-<article style="margin:1.5rem 0;padding:clamp(12px,3vw,26px);border:1px solid rgba(117,153,135,.45);border-radius:18px">
-<p class="fc-eyebrow">White maize · Research</p>
-<h2>Market outlook with policy events</h2>
-<p>These local tests combine maize prices, policy announcements, rainfall and regional retail prices. The national forecast above uses its own price history.</p>
-<div id="maizeEvidence" aria-live="polite">Loading market coverage…</div>
-</article>
-<script defer src="maize/panel.js"></script>
+</div>
+<div id="mkContext" hidden>
+<div id="mkCompare"><div class="mk-section"><h3>Compare estimates</h3><small id="mkCompareDate"></small></div><div class="mk-rivals" id="mkRivals"></div></div>
+<div class="mk-section"><h3>Market signals</h3><small>Latest available reports</small></div>
+<div class="mk-grid"><div class="mk-box"><h4>Policy &amp; costs</h4><div id="mkNews"></div></div>
+<div class="mk-box"><h4>Rainfall in Zambia</h4><div id="mkRain"></div></div>
+<div class="mk-box"><h4>Regional maize prices</h4><div id="mkRegion"></div></div></div>
+<p class="mk-note" id="mkCoverage"></p>
+</div>
+<details id="mkDetails"><summary>How was this estimated?</summary><div id="mkExplanation"></div></details>
+<div class="mk-links"><a href="price-watch.html">Set a price watch ↗</a><a href="profit-calculator.html">Calculate profit ↗</a>
+<a href="https://commons.wikimedia.org/wiki/File:Maize_Fields.jpg">Chisamba photo · Vickileigh1981 · CC BY-SA 4.0</a></div>
 </section>
+
 </div>
 <section class="fc-section"><div class="fc-wrap"><section class="fc-panel" id="fcCatalogPanel" style="margin:0 0 24px">
 <div class="fc-section-header"><div><h2>Browse all agricultural commodities</h2><p>Chickens, goats, cattle, eggs, fish, fruit, vegetables and crops. A commodity can be listed even when no verified historical price has been published.</p></div></div>
@@ -161,7 +173,7 @@ function appendRow(tbody,values,numberCols=[]){
 function emptyTable(id,count,message){const t=$(id);t.replaceChildren();const row=el('tr');const cell=el('td',message);cell.colSpan=count;row.append(cell);t.append(row)}
 function activate(view,updateHash=true){
  const known=['latest','history','forecast'];if(!known.includes(view))view='latest';
- for(const name of known){
+ document.body.classList.toggle('mk-active',view==='forecast');for(const name of known){
    const active=name===view;
    const label=$(name==='latest'?'fcLatestTab':name==='history'?'fcHistoryTab':'fcForecastTab');
    const panel=$(name==='latest'?'fcLatestPanel':name==='history'?'fcHistoryPanel':'fcForecastPanel');
@@ -192,13 +204,21 @@ async function observations(commodity,market){
 }
 function syncMarkets(view){
  const c=$('fc'+view+'Commodity').value,id='fc'+view+'Market';
+ if(view==='Forecast'&&c===white&&report){
+   const list=Object.keys(report.markets);
+   if(!list.includes(soweto))list.push(soweto);
+   setOptions(id,list,null);
+   const requested=new URLSearchParams(location.search).get('market');
+   $(id).value=list.includes(requested)?requested:list.includes('Kabwe')?'Kabwe':list[0];
+   return;
+ }
  const matching=latest.filter(x=>x.commodity===c).sort((a,b)=>b.date.localeCompare(a.date));
  setOptions(id,matching.map(x=>x.market),null);
 }
 async function loadLatest(){
  $('fcLatestCount').textContent='Updating observations…';
  try{
-   const response=await request('/prices?limit=500').catch(()=>({prices:[],offline:true}));
+   const [response]=await Promise.all([request('/prices?limit=500').catch(()=>({prices:[],offline:true})),refreshReport()]);
    const unique=new Map();
    for(const p of [...(response.prices||[]),...retailRows]){
      const item={commodity:p.commodity_name||p.commodity,market:p.market_name||p.market,date:String(p.price_date||p.last_updated||'').slice(0,10),price:safeNum(p.price),unit:p.unit||'kg',category:p.category||'Other',source:p.source_name||'Published source',source_url:p.source_url||null};
@@ -210,10 +230,11 @@ async function loadLatest(){
    markets=[...new Set(latest.map(x=>x.market))].sort();
    const crops=[...new Set(latest.map(x=>x.commodity))].sort();
    setOptions('fcLatestCommodity',crops,'All commodities');
-   for(const id of ['fcHistoryCommodity','fcForecastCommodity'])setOptions(id,crops,null);
+   setOptions('fcHistoryCommodity',crops,null);setOptions('fcForecastCommodity',report?[white,...crops.filter(c=>c!==white)]:crops,null);
    for(const view of ['Forecast','History']){
  const picker=$('fc'+view+'Commodity'),q=new URLSearchParams(location.search).get('commodity');
- if(crops.includes(q))picker.value=q;
+ if(view==='Forecast'&&report&&(!q||q===white))picker.value=white;
+ else if(crops.includes(q))picker.value=q;
  else if(crops.includes('Maize Grain (20L Tin)'))picker.value='Maize Grain (20L Tin)';
  syncMarkets(view);
  }
@@ -290,39 +311,168 @@ function outlook(rows,horizon,now=new Date()){
  notice:'Selected from three methods using '+(n-3)+' rolling one-month tests. Mean absolute error on those tests was K'+best.mae.toFixed(2)+'. Ranges use past errors and widen with time. They are indicative only. Only the latest consecutive months are used.'};
 }
 let forecastVersion=0;
+const white='White maize', soweto='Soweto', methods={events:'Weather, regional prices and policy events',regional:'Weather and regional prices',last:'Last recorded price'};
+let report=null,active=null,scale=1,selected=0;
+async function refreshReport(){
+ try{
+   const get=async url=>{
+     const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(6000)});
+     if(!response.ok)throw Error();
+     return response;
+   };
+   const r=await get('https://raw.githubusercontent.com/Feligo1/farm_market_platform/main/maize/outlook.json').catch(()=>get('maize/outlook.json'));
+   if(r.ok){const j=await r.json();if(j.markets&&j.drivers)report=j}
+ }catch{}
+}
+function signals(){
+ const labels={procurement:'FRA buying notice',release:'Maize sales programme',export_restricted:'Export limits',export_reopened:'Export easing',power_loss:'Electricity disruption',fuel_down:'Diesel price cut',fuel_up:'Diesel price rise'};
+ $('mkNews').replaceChildren();
+ for(const [date,key,source,url] of report.events.filter(x=>x[0]<=new Date(Date.now()+7200000).toISOString().slice(0,10)).slice(-3).reverse()){
+   if(!url.startsWith('https://'))continue;
+   const link=el('a',labels[key]||key);
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+   link.append(el('small',month(date)+' ↗'));$('mkNews').append(link);
+ }
+ const rain=Object.entries(report.drivers.rain),[d,v]=rain.at(-1);
+ const bars=el('div');bars.className='mk-bars';bars.setAttribute('role','img');bars.setAttribute('aria-label','Monthly rainfall in mm. '+rain.map(([m,n])=>month(m+'-01')+' '+n.toFixed(1)).join(', '));
+ for(const [m,n] of rain){const bar=el('i');bar.style.height=Math.max(1,n/Math.max(...rain.map(r=>r[1]),1)*100)+'%';bar.title=month(m+'-01')+' · '+n.toFixed(1)+' mm';bars.append(bar)}
+ $('mkRain').replaceChildren(el('strong',v.toFixed(1)+' mm · '+month(d+'-01')),bars,el('small','CHIRPS · National monthly totals since '+month(rain[0][0]+'-01')));
+ $('mkRegion').replaceChildren();
+ for(const [key,name] of Object.entries({mw:'Malawi',cd:'DR Congo',zw:'Zimbabwe'})){
+  const [m,n]=Object.entries(report.drivers[key]).at(-1);
+  const row=el('div');row.className='mk-between';row.append(el('span',name),el('small',month(m+'-01')),el('b','$'+n.toFixed(2)));$('mkRegion').append(row);
+ }
+ $('mkRegion').append(el('small','WFP · Retail median, USD/kg'));
+ const missing=Object.entries(report.feeds).filter(x=>x[1]==='unavailable').map(x=>x[0]);
+ $('mkCoverage').textContent='Market context only. Later announcements are excluded from earlier predictions. Gaps in regional data are flagged in the model.'+(missing.length?' Unavailable during refresh: '+missing.join(', ')+'.':'');
+}
+function compareMarkets(){
+ const root=$('mkRivals');root.replaceChildren();
+ const picks=[...new Set(['Kabwe','Kitwe','Lusaka',...Object.keys(report.markets)])].filter(name=>name!==active.market&&report.markets[name]?.forecasts?.[selected]?.date===active.rows[selected].date).slice(0,3);
+ $('mkCompare').hidden=!picks.length;
+ $('mkCompareDate').textContent=month(active.rows[selected].date+'-01')+' · '+(scale===1?'1 kg':'50 kg');
+ for(const name of picks){
+   const record=report.markets[name],f=record.forecasts[selected],b=el('button'),t=el('span',name);
+   b.type='button';t.append(el('b',money(f.price)),el('small','View market ↗'));
+   const vals=Object.values(record.history).slice(-8),min=Math.min(...vals),max=Math.max(...vals);
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 104 42');svg.setAttribute('aria-label','Recent recorded prices, '+name);svg.setAttribute('role','img');
+   const line=document.createElementNS(svg.namespaceURI,'polyline');
+   for(const [k,v] of Object.entries({stroke:'#187653','stroke-width':2.5,'stroke-linejoin':'round',fill:'none',points:vals.map((p,i)=>[2+i*100/(vals.length-1),38-34*(p-min)/(max-min||1)].join(',')).join(' ')}))line.setAttribute(k,v);
+   svg.append(line);b.append(t,svg);root.append(b);
+   b.onclick=async()=>{const target=selected;$('fcForecastMarket').value=name;await loadForecast();if(active?.rows[target]){selected=target;draw()}$('fcForecastMarket').scrollIntoView({block:'center'})};
+ }
+}
+function money(p){return kwacha(p*scale)}
+function total(){
+ const n=$('mkQuantity').valueAsNumber;
+ $('mkTotal').textContent=active&&Number.isFinite(n)&&n>0&&n<=1000000?money(active.rows[selected].price*n):'Enter a valid quantity';
+}
+function draw(){
+ const {rows,hist,market,commodity,local,unit}=active,r=rows[selected],last=hist.at(-1);
+ const u=local?(scale===1?'kg':'50 kg'):unit;
+ const date=d=>month(d.slice(0,7)+'-01');
+ $('fcForecastResult').hidden=false;
+ $('mkDetails').hidden=false;
+ $('mkUnits').hidden=!local;
+ $('mkMarket').textContent=market+' · Retail outlook';
+ if(!local)$('mkMarket').textContent=market;
+ $('mkCrop').textContent=commodity+' / '+u;
+ $('fcLastDate').textContent=date(last.date)+' · Recorded';
+ $('fcNextMonth').textContent=date(r.date)+' · Estimate';
+ $('fcLastPrice').textContent=money(last.price);
+ $('fcNextPrice').textContent=money(r.price);
+ const pct=(r.price/last.price-1)*100;
+ $('mkDelta').textContent=Math.abs(pct)<.1?'Little change':(pct>0?'↑ ':'↓ ')+Math.abs(pct).toFixed(1)+'%';
+ $('mkLabel').textContent='Quantity in '+u;
+ if(local)$('mkLabel').textContent=scale===50?'Number of 50 kg bags':'Quantity in kg';
+ $('mkTotalLabel').textContent=date(r.date)+' · Estimated retail value';
+ $('mkNote').textContent='*Range based on past errors. Prices can fall outside it.'+(scale===50?' A 50 kg value is the retail price per kg multiplied by 50.':'');
+ $('fcForecastRows').replaceChildren();
+ rows.forEach((o,i)=>{
+  const btn=el('button');btn.type='button';btn.setAttribute('aria-pressed',String(i===selected));
+  const value=el('span');value.append(el('b',money(o.price)),el('small',money(o.low)+' – '+money(o.high)));
+  btn.append(el('span',date(o.date)),value);
+  btn.onclick=()=>{selected=i;draw();$('fcForecastRows').children[i].focus({preventScroll:true})};
+  $('fcForecastRows').append(btn);
+ });
+ total();
+ const expl=$('mkExplanation');expl.replaceChildren();
+ if(local){
+  compareMarkets();
+  const summary={events:'This estimate uses policy announcements, rainfall and available regional prices.',regional:'This estimate uses rainfall and available regional prices. Adding policy events did not qualify for this month.',last:'Recent tests favoured keeping the last recorded price.'};
+  $('mkBasis').textContent=summary[r.method]+' Inputs stop at '+date(last.date)+'.';
+  expl.append(el('p',methods[r.method]+' · '+r.horizon+' months from the last recorded price. The system compares two XGBoost + LSTM models with a simple last-price estimate. It keeps the simpler estimate unless a model reduces average error by at least 2%.'));
+  expl.append(el('p','Average error per '+u+' over '+r.tests+' historical tests for this horizon. Lower is better.'));
+  for(const [k,v] of Object.entries(r.mae)){
+   const line=el('div');line.className='mk-between';line.append(el('span',methods[k]),el('b',money(v)));expl.append(line);
+  }
+  const link=el('a','Source · FEWS NET, Zambia retail prices ↗');link.href='https://fdw.fews.net/api/marketpricefacts/?country_code=ZM&cpcv2=R01122AC&format=json&start_date=2025-01-01';link.target='_blank';link.rel='noopener';expl.append(link);
+ }else{$('mkBasis').textContent='Based on recorded monthly prices for this market.';expl.append(el('p',active.notice));}
+ if(chartForecast){chartForecast.destroy();chartForecast=null}
+ if(typeof Chart==='undefined'){$('mkNote').textContent+=' Chart unavailable. Use the monthly estimates below.';return}
+ const h=hist.slice(-9);
+ const monthKey=d=>d.slice(0,7);
+ const keys=[];let cursor=new Date(monthKey(h[0].date)+'-01T00:00:00Z');
+ while(keys.length<48&&cursor.toISOString().slice(0,7)<=monthKey(rows.at(-1).date)){keys.push(cursor.toISOString().slice(0,7));cursor.setUTCMonth(cursor.getUTCMonth()+1)}
+ const points=(field,observed=false)=>keys.map(k=>{
+   const source=observed?h:rows,match=source.find(x=>monthKey(x.date)===k);
+   if(match)return Number((match[field]*scale).toFixed(2));
+   if(!observed&&k===monthKey(last.date))return Number((last.price*scale).toFixed(2));
+   return null;
+ });
+ const ctx=$('fcForecastChart').getContext('2d'),fade=ctx.createLinearGradient(0,0,0,210);
+ fade.addColorStop(0,'#24956840');fade.addColorStop(1,'#24956800');
+ chartForecast=new Chart(ctx,{type:'line',data:{labels:keys.map(date),datasets:[
+ {label:'Recorded',data:points('price',true),borderColor:'#197456',pointBackgroundColor:'#197456',borderWidth:2.5,pointRadius:2,fill:'origin',backgroundColor:fade},
+ {label:'Estimate',data:points('price'),spanGaps:true,borderColor:'#aa6100',borderDash:[5,4],pointRadius:keys.map(k=>k===monthKey(r.date)?5:2),pointBackgroundColor:'#b56a04',borderWidth:2.5},
+ {label:'Lower',data:points('low'),spanGaps:true,borderWidth:0,pointRadius:0},
+ {label:'Upper',data:points('high'),spanGaps:true,borderWidth:0,pointRadius:0,backgroundColor:'#f3c66d66',fill:'-1'}
+ ]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.dataset.label+' '+kwacha(x.raw)}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:5,maxRotation:0,color:'#55695e'}},y:{ticks:{maxTicksLimit:5,callback:v=>'K'+v,color:'#55695e'},grid:{color:'#e6ede9'},border:{display:false}}}}});
+}
 async function loadForecast(){
  const version=++forecastVersion;
- const commodity=$('fcForecastCommodity').value,market=$('fcForecastMarket').value,months=$('fcForecastMonths').value;
- if(!commodity||!market){status('fcForecastStatus','No sourced commodity and market combination is available.');return}
- $('fcForecastResult').hidden=true;
- status('fcForecastStatus','Calculating outlook from published historical prices…');
+ const commodity=$('fcForecastCommodity').value,market=$('fcForecastMarket').value,months=Number($('fcForecastMonths').value);
+ if(!commodity||!market)return;
+ active=null;selected=0;
+ $('fcForecastResult').hidden=true;$('mkDetails').hidden=true;
+ const local=commodity===white;
+ $('mkContext').hidden=!local;
+ $('mkCompare').hidden=true;
+ if(local&&report)signals();
+ else scale=1;
+ for(const b of document.querySelectorAll('[data-kg]'))b.setAttribute('aria-pressed',String(+b.dataset.kg===scale));
+ status('fcForecastStatus','Loading prices…');
  try{
-   const rows=await observations(commodity,market);
-   if(version!==forecastVersion)return;
-   const data=outlook(rows,months);
-   if(!Array.isArray(data.forecast)||!data.forecast.length)throw Error('No forecast observations were returned.');
-   $('fcLastPrice').textContent=kwacha(data.current_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg');
-   $('fcLastDate').textContent='Recorded '+month(data.last_observed_date);
-   $('fcNextPrice').textContent=kwacha(data.forecast[0].predicted_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg');
-   $('fcNextMonth').textContent=month(data.forecast[0].date);
-   $('fcForecastMethod').textContent=data.method;
-   $('fcForecastObservations').textContent=data.observations+' recorded months';
-   $('fcForecastNotice').textContent=data.notice||'Experimental forecast; interpret cautiously.';
-   const t=$('fcForecastRows');t.replaceChildren();
-   for(const item of data.forecast)appendRow(t,[month(item.date),kwacha(item.predicted_price)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg'),kwacha(item.lower_estimate)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg'),kwacha(item.upper_estimate)+' / '+(latest.find(p=>p.commodity===commodity&&p.market===market)?.unit||'kg')],[1,2,3]);
-   const historical=data.historical||[], forecasts=data.forecast||[];
-   const labels=[...historical.map(x=>month(x.date)),...forecasts.map(x=>month(x.date))];
-   const recorded=[...historical.map(x=>safeNum(x.price)),...forecasts.map(()=>null)];
-   const projected=[...historical.slice(0,-1).map(()=>null),safeNum(historical.at(-1)?.price||data.current_price),...forecasts.map(x=>safeNum(x.predicted_price))];
-   if(chartForecast){chartForecast.destroy();chartForecast=null}
-   chartForecast=showChart('fcForecastChart',null,labels,[{label:'Recorded',data:recorded},{label:'Projection',data:projected}]);
-   $('fcForecastResult').hidden=false;
-   status('fcForecastStatus','Forecast generated from '+data.observations+' sourced monthly observations. Last source date: '+month(data.last_observed_date)+'.');
+  if(local){
+    const record=report.markets[market];
+    if(!record)throw Error('No verified Soweto series yet. Choose Lusaka for city-level prices.');
+    const hist=Object.entries(record.history).map(([date,price])=>({date,price}));
+    const now=new Date(Date.now()+7200000).toISOString().slice(0,7);
+    const rows=record.forecasts.filter(x=>x.date>=now).slice(0,months);
+    if(!rows.length||report.month!==now)throw Error('No current estimate for '+market+'. Last observation: '+month(hist.at(-1).date+'-01')+' · '+kwacha(hist.at(-1).price)+'/kg. Choose another market.');
+    active={market,commodity,local,hist,rows};
+    status('fcForecastStatus','Retail · '+record.count+' monthly prices · '+rows[0].horizon+'-month lead');
+  }else{
+    const source=await observations(commodity,market);
+    if(version!==forecastVersion)return;
+    const data=outlook(source,months);
+    active={market,commodity,local,hist:data.historical,rows:data.forecast.map(x=>({price:x.predicted_price,date:x.date,low:x.lower_estimate,high:x.upper_estimate})),unit:latest.find(x=>x.commodity===commodity&&x.market===market)?.unit||'kg',notice:data.method+'. '+data.notice};
+    status('fcForecastStatus',data.observations+' recorded months · '+data.method);
+  }
+  draw();
  }catch(e){if(version!==forecastVersion)return;status('fcForecastStatus',e.message,true);$('fcForecastResult').hidden=true}
 }
+$('mkQuantity').addEventListener('input',total);
+for(const b of document.querySelectorAll('[data-kg]'))b.onclick=()=>{
+ if(!active)return;
+ scale=+b.dataset.kg;$('mkQuantity').value=1;
+ for(const other of document.querySelectorAll('[data-kg]'))other.setAttribute('aria-pressed',String(b===other));
+ draw();
+};
 for(const view of ['Forecast','History']){
  const refresh=view==='Forecast'?loadForecast:loadHistory;
- $('fc'+view+'Commodity').addEventListener('change',()=>{syncMarkets(view);refresh()});
+ $('fc'+view+'Commodity').addEventListener('change',()=>{if(view==='Forecast'){$('mkQuantity').value=1;scale=1}syncMarkets(view);refresh()});
  $('fc'+view+'Market').addEventListener('change',refresh);
 }
 $('fcForecastMonths').addEventListener('change',loadForecast);
@@ -334,7 +484,7 @@ $('fcLatestRefresh').addEventListener('click',loadLatest);
 $('fcCatalogCategory').addEventListener('change',renderCatalogue);
 $('fcCatalogSearch').addEventListener('input',renderCatalogue);
 $('fcHistoryLoad').addEventListener('click',loadHistory);
-$('fcForecastLoad').addEventListener('click',loadForecast);
+$('fcForecastLoad').addEventListener('click',async()=>{await refreshReport();loadForecast()});
 window.addEventListener('hashchange',()=>activate(location.hash.slice(1),false));
 activate(location.hash.slice(1),false);
 loadLatest();loadCatalogue();

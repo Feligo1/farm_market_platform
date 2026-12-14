@@ -1,0 +1,96 @@
+body.mk-active .fc-page-head{background:linear-gradient(100deg,#082d21ed 0%,#0e352699 47%,transparent 95%),url("https://upload.wikimedia.org/wikipedia/commons/7/7b/Maize_Fields.jpg") center 46% / cover,#184936;padding:38px 0}
+body.mk-active .fc-page-head :is(.fc-action-row,.fc-lead,h1,.fc-eyebrow){display:none}
+.mk-title{display:none}
+.mk-active .mk-title{display:block;color:white}
+.mk-title strong{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.04em;display:block;margin-top:7px}
+.mk-title small,#mkMarket{font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:#ffdf8d}
+.mk-active .fc-workspace{padding-top:10px}
+#fcForecastPanel{--ink:#133f32;--soft:#53685e;--edge:#dce5dd;color:var(--ink);font-variant-numeric:tabular-nums}
+#fcForecastPanel [hidden]{display:none!important}
+#fcForecastPanel :is(h2,h3,h4,p){margin:0}
+.mk-controls,.mk-layout,.mk-grid{display:grid;grid-template-columns:1fr 1fr .65fr auto;gap:14px;align-items:end}
+#fcForecastPanel label,#fcForecastPanel small,.mk-note,#fcForecastStatus{font-size:13px;color:var(--soft);line-height:1.5}
+#fcForecastPanel label{font-weight:650;display:block;min-width:0}
+#fcForecastPanel :is(select,input),#fcForecastLoad{width:100%;min-width:0;height:46px;border:1px solid #bccfc1;border-radius:10px;background:#fff;display:block;color:#143b2c;font:500 16px system-ui;padding:0 10px;margin-top:5px}
+#fcForecastLoad{background:#17583e;color:white;font-weight:650;cursor:pointer;padding:0 20px}
+#fcForecastPanel #fcForecastStatus{margin:14px 0}
+#fcForecastStatus:empty{height:4px}
+.mk-layout{grid-template-columns:minmax(0,2.1fr) minmax(290px,1fr);align-items:stretch}
+.mk-plot,.mk-plan,.mk-box,#mkDetails{background:white;border-radius:18px;border:1px solid var(--edge);padding:clamp(16px,2vw,26px);min-width:0}
+.mk-plothead,.mk-pair,.mk-section,.mk-links,.mk-legend,.mk-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fcForecastPanel #mkMarket{color:#416b56;font-size:11px}
+#fcForecastPanel h2{font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.035em}
+#mkUnits{border-radius:10px;background:#edf2ec;padding:3px;white-space:nowrap}
+#mkUnits button{border:none;padding:10px;background:none;color:#204b37;font-weight:650;border-radius:8px;cursor:pointer}
+#mkUnits button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #16252222}
+.mk-pair{justify-content:start;gap:6%;margin:20px 0 10px;align-items:start}
+.mk-pair>div+div{border-left:1px solid var(--edge);padding-left:6%}
+.mk-pair span,.mk-legend{color:var(--soft);font-size:12px;display:block}
+.mk-pair b,#mkTotal{font-size:clamp(24px,3vw,36px);line-height:1.35;letter-spacing:-.045em;overflow-wrap:anywhere}
+#mkDelta{font-style:normal;font-weight:650;font-size:12px;color:#755019;background:#fff0c7;display:inline-block;border-radius:6px;padding:2px 6px;margin-left:6px}
+.mk-canvas{height:225px;position:relative}
+.mk-legend{display:flex;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.mk-legend span:before{content:'';display:inline-block;width:16px;border-top:3px solid #187252;vertical-align:middle;margin-right:5px}
+.mk-legend span:nth-child(2):before{border-top:3px dashed #ba710d}
+.mk-legend span:last-child:before{border-top:9px solid #f9e6bb}
+.mk-plan{background:#103e30;color:white;--soft:#c4dcd1}
+#fcForecastPanel :is(h3,h4){font-size:19px;letter-spacing:-.025em;color:inherit}
+.mk-plan button{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid #ffffff35;color:white;background:transparent;text-align:left;cursor:pointer;padding:10px 12px;border-radius:10px;font:inherit;margin:9px 0}
+.mk-plan button[aria-pressed=true]{background:#ffdf90;color:#263622;--soft:#544820}
+.mk-plan button span:last-child{text-align:right}
+.mk-plan :is(small,strong){display:block}
+#fcForecastPanel .mk-plan label{margin-top:17px}
+#mkTotalLabel{margin-top:15px}
+.mk-section{margin:25px 0 10px}
+.mk-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-bottom:10px}
+.mk-box{padding:18px}
+.mk-box>div{margin-top:12px}
+.mk-box a,.mk-links a,#mkDetails a{color:#176344;text-decoration:underline;text-underline-offset:3px}
+.mk-box a,.mk-between{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:7px 0}
+.mk-box a small{white-space:nowrap}
+.mk-bars{display:flex;align-items:end;gap:4px;height:58px;margin:10px 0;border-bottom:1px solid #c6d3ce}
+.mk-bars i{background:#82b7b0;border-radius:4px 4px 0 0;flex:1}
+.mk-bars i:last-child{background:#14665a}
+#mkDetails{margin:18px 0;padding:16px;font-size:14px}
+#mkDetails summary{cursor:pointer;font-weight:700}
+#mkExplanation{margin-top:10px}
+.mk-links{font-size:13px;flex-wrap:wrap}
+.mk-links a:last-child{font-size:11px;margin-left:auto}
+@media(max-width:800px){
+.mk-layout,.mk-grid{grid-template-columns:1fr}
+.mk-controls{grid-template-columns:1fr 1fr;gap:8px}
+.mk-active .fc-page-head{padding:20px 0!important;background-position:60% 45%!important}
+.mk-active .fc-wrap{width:calc(100% - 28px)!important}
+.mk-active .fc-tabs{justify-content:space-between}
+.mk-active .fc-tabs .fc-tab{font-size:12px!important;padding:12px 4px!important}
+.mk-canvas{height:185px}
+.mk-pair{gap:4%}
+.mk-pair>div+div{padding-left:4%}
+.mk-pair b{display:block;font-size:24px}
+#mkDelta{margin:2px 0}
+.mk-section small{max-width:44%;text-align:right}
+.mk-legend{font-size:11px;gap:7px}
+.mk-legend span:before{width:11px}
+}
+body.mk-active .fc-page-head .fc-action-row{display:none!important}
+body.mk-active .fc-page-head{background-position:center 39%}
+#fcForecastPanel .mk-plan .mk-note{margin-top:5px}
+#fcForecastPanel .mk-plan :is(input,label){max-width:none}
+.mk-rivals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mk-rivals button{border:1px solid var(--edge);border-radius:14px;background:#fff;color:var(--ink);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font:inherit;text-align:left;cursor:pointer;gap:8px}
+.mk-rivals button:hover,.mk-rivals button:focus-visible{border-color:#28754c}
+.mk-rivals svg{width:32%;height:40px}
+.mk-rivals b,.mk-rivals small{display:block}
+.mk-rivals b{font-size:20px;letter-spacing:-.03em}
+#fcForecastPanel #mkDetails{color:#12372b}
+.mk-plan #mkTotal{font-size:28px}
+@media(max-width:800px){
+.mk-rivals{grid-template-columns:1fr}
+.mk-rivals button{padding:11px 16px}
+.mk-rivals b{display:inline-block;margin-left:12px;font-size:17px}
+.mk-rivals svg{max-width:96px;height:34px}
+.mk-active .fc-tabs{margin-bottom:10px!important}
+#fcForecastPanel #fcForecastStatus{margin:10px 0;font-size:12px}
+}
+#fcForecastPanel #mkBasis{font-weight:600;color:#26593e;margin:10px 0 6px}
+#fcForecastPanel .mk-plan button:focus-visible,#fcForecastPanel #mkUnits button:focus-visible{outline:3px solid #e9a938}
