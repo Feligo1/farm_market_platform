@@ -64,12 +64,49 @@ function notices(r){
  }
  mount.append(box);
 }
+function marketHistory(report) {
+ const panel = $('harvestPanel');
+ if (!panel) return;
+ const picker = $('harvestMarket');
+ const histories = new Map();
+ for (const [market, series] of Object.entries(report.markets || {})) {
+  const entries = Object.entries(series.history || {})
+   .filter(([month, price]) => month <= now() && Number.isFinite(price) && price > 0)
+   .sort(([a], [b]) => a.localeCompare(b)).slice(-6);
+  if (entries.length) histories.set(market, entries);
+ }
+ if (!histories.size) return;
+ choices(picker, [...histories.keys()].sort());
+ if (histories.has('Kabwe')) picker.value = 'Kabwe';
+
+ function draw() {
+  const entries = histories.get(picker.value);
+  const [month, price] = entries.at(-1);
+  $('harvestPrice').textContent = money(price) + ' / kg';
+  $('harvestDate').textContent = 'Last recorded ' + label(month);
+  $('harvestForecast').href = 'prices.html?market=' + encodeURIComponent(picker.value) + '#forecast';
+  const maximum = Math.max(...entries.map(([, value]) => value));
+  const bars = entries.map(([date, value]) => {
+   const item = make('li', '');
+   item.setAttribute('aria-label', label(date) + ', ' + money(value) + ' per kg');
+   const bar = make('span', '');
+   bar.style.height = (value / maximum * 58) + 'px';
+   item.append(make('small', value.toFixed(2)), bar, make('time', label(date).split(' ')[0]));
+   return item;
+  });
+  $('harvestBars').replaceChildren(...bars);
+ }
+ picker.addEventListener('change', draw);
+ draw();
+ panel.hidden = false;
+}
 function home(r){
+ marketHistory(r);
  const strip=$('fieldStrip');if(!strip||r.month!==now())return;
  const title=make('div','');title.append(make('strong','White maize'),make('small',label(r.month)+' · Retail estimates per kg'));strip.append(title);
  for(const m of ['Kabwe','Kitwe','Lusaka']){
   const f=r.markets[m]?.forecasts[0];if(!f)continue;
-  const a=make('a',m+' ↗');a.href='prices.html?market='+m+'#forecast';a.append(make('b',money(f.price)));strip.append(a)
+  const a=make('a',m);a.href='prices.html?market='+m+'#forecast';a.append(make('b',money(f.price)));strip.append(a)
  }
  strip.hidden=false;
 }
@@ -215,5 +252,16 @@ if(['prices','admin'].includes(page)){
  },{once:true});
 }
 window.FieldMarket={db,read,choices,tools,demand,productList};
-if(page!=='prices'&&page!=='admin')read('outlook.json').then(r=>{home(r);notices(r)}).catch(()=>{});
+if (page !== 'prices' && page !== 'admin') {
+ const ready = new Promise(resolve => {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resolve, {once:true});
+  else resolve();
+ });
+ Promise.all([read('outlook.json'), ready]).then(([report]) => {
+  home(report);
+  notices(report);
+ }).catch(() => {
+  // Price links and the independent published price list remain usable offline.
+ });
+}
 })();

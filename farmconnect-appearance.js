@@ -23,7 +23,7 @@ function apply(input={}){
  body.style.backgroundAttachment=bg?"fixed":"";
  body.style.backgroundPosition=bg?"center":"";
  const logo=url(prefs.logo_url);
- const brandImage=document.querySelector('.fc-brand img');
+ const brandImage=document.querySelector('.fc-brand img, body[data-field=app] header .brand img');
  if(brandImage){
    brandImage.onerror=()=>{brandImage.onerror=null;brandImage.src='ubulimi-logo.png'};
    brandImage.src=logo||'ubulimi-logo.png';
@@ -31,18 +31,15 @@ function apply(input={}){
  const story=document.querySelector('.ub-story-photo');if(story){const photo=url(prefs.story_image_url);story.style.backgroundImage=photo?'url('+JSON.stringify(photo)+')':'none';story.hidden=!photo}
  const marketHead=document.querySelector('.fc-market-intro');if(marketHead){const photo=url(prefs.marketplace_image_url);let img=marketHead.querySelector('.ub-market-banner');if(photo){if(!img){img=document.createElement('img');img.className='ub-market-banner';img.alt='';img.style.cssText='width:100%;max-height:220px;object-fit:cover;border-radius:12px;grid-column:1/-1';marketHead.prepend(img)}img.src=photo;img.onerror=()=>img.remove()}else img?.remove()}
  for(const element of document.querySelectorAll('[data-ub-photo]')){const photo=url(prefs[element.dataset.ubPhoto]);element.hidden=!photo;element.style.backgroundImage=photo?'url('+JSON.stringify(photo)+')':'none';}
- const heroEl=document.querySelector(".fc-home-hero");
+ const heroEl=document.querySelector(".fc-home-hero, body[data-field=app] #home .hero");
  if(heroEl){
   const photo=(!prefs.hero_image_url||prefs.hero_image_url===DEFAULT.hero_image_url||/images\/maize.jpg/.test(prefs.hero_image_url))?new URL("images/farms/7.webp",location.href).href:url(prefs.hero_image_url);
   heroEl.style.backgroundColor=hero;
   const rgb=toRgb(hero);
-  const dark=Math.max(.62,overlay), light=Math.max(.12,overlay*.28);
-  const shade=amount=>Math.round((dark+(light-dark)*amount)*1000)/1000;
-  const stops=[[0,0],[18,.08],[38,.32],[62,.68],[82,.92],[100,1]]
-    .map(([percent,amount])=>'rgba('+rgb+','+shade(amount)+') '+percent+'%').join(',');
+  heroEl.style.setProperty('--harvest-shade', 'rgba('+rgb+','+Math.max(.52,overlay*.74)+')');
   const picture=photo?'url('+JSON.stringify(photo)+')':'none';
   const background=photo?.includes('images/farms/7.webp')?'var(--farm-img-7,'+picture+')':picture;
-  heroEl.style.backgroundImage=photo?'linear-gradient(90deg,'+stops+'),'+background:'none';
+  heroEl.style.backgroundImage=background;
   heroEl.style.backgroundPosition="center";
   heroEl.style.backgroundSize="cover";
  }
