@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=3">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#235c40">
-<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 <link rel="stylesheet" href="farmconnect-mobile.css?v=3"><style>
 .fc-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-height:610px;overflow-y:auto}
@@ -18,8 +18,8 @@
 .fc-catalog-item a{color:#235c40;font-size:.82rem;font-weight:750;text-decoration:underline}
 @media(max-width:940px){.fc-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fc-catalog-grid{grid-template-columns:1fr;max-height:530px}}
-</style><link rel="stylesheet" href="maize/forecast.css?v=1"></head>
-<body class="fc-redesign">
+</style><link rel="stylesheet" href="maize/forecast.css?v=1"><link rel="stylesheet" href="field/design.css?v=2"></head>
+<body data-field="prices" style="--field-photo:url(images/farms/8.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main">
 <section class="fc-page-head"><div class="fc-wrap">
 <div class="mk-title"><small>UBULIMI &nbsp; / &nbsp; ZAMBIA</small><strong>Price outlook</strong></div><p class="fc-eyebrow">Market intelligence</p><h1>Prices, history &amp; forecasts</h1>
@@ -96,7 +96,7 @@
 <div class="mk-box"><h4>Regional maize prices</h4><div id="mkRegion"></div></div></div>
 <p class="mk-note" id="mkCoverage"></p>
 </div>
-<details id="mkDetails"><summary>How was this estimated?</summary><div id="mkExplanation"></div></details>
+<div class="field-tools" id="fieldTools" hidden></div><details id="mkDetails"><summary>How was this estimated?</summary><div id="mkExplanation"></div></details>
 <div class="mk-links"><a href="price-watch.html">Set a price watch ↗</a><a href="profit-calculator.html">Calculate profit ↗</a>
 <a href="https://commons.wikimedia.org/wiki/File:Maize_Fields.jpg">Chisamba photo · Vickileigh1981 · CC BY-SA 4.0</a></div>
 </section>
@@ -204,9 +204,9 @@ async function observations(commodity,market){
 }
 function syncMarkets(view){
  const c=$('fc'+view+'Commodity').value,id='fc'+view+'Market';
- if(view==='Forecast'&&c===white&&report){
-   const list=Object.keys(report.markets);
-   if(!list.includes(soweto))list.push(soweto);
+ if(view==='Forecast'&&report&&FieldMarket.productList(report)[c]){
+   const list=Object.keys(FieldMarket.productList(report)[c]);
+   if(c===white&&!list.includes(soweto))list.push(soweto);
    setOptions(id,list,null);
    const requested=new URLSearchParams(location.search).get('market');
    $(id).value=list.includes(requested)?requested:list.includes('Kabwe')?'Kabwe':list[0];
@@ -230,10 +230,10 @@ async function loadLatest(){
    markets=[...new Set(latest.map(x=>x.market))].sort();
    const crops=[...new Set(latest.map(x=>x.commodity))].sort();
    setOptions('fcLatestCommodity',crops,'All commodities');
-   setOptions('fcHistoryCommodity',crops,null);setOptions('fcForecastCommodity',report?[white,...crops.filter(c=>c!==white)]:crops,null);
+   setOptions('fcHistoryCommodity',crops,null);setOptions('fcForecastCommodity',report?[...new Set([...Object.keys(FieldMarket.productList(report)),...crops])]:crops,null);
    for(const view of ['Forecast','History']){
  const picker=$('fc'+view+'Commodity'),q=new URLSearchParams(location.search).get('commodity');
- if(view==='Forecast'&&report&&(!q||q===white))picker.value=white;
+ if(view==='Forecast'&&report&&(!q||Object.hasOwn(FieldMarket.productList(report),q)))picker.value=q||white;
  else if(crops.includes(q))picker.value=q;
  else if(crops.includes('Maize Grain (20L Tin)'))picker.value='Maize Grain (20L Tin)';
  syncMarkets(view);
@@ -325,7 +325,7 @@ async function refreshReport(){
  }catch{}
 }
 function signals(){
- const labels={procurement:'FRA buying notice',release:'Maize sales programme',export_restricted:'Export limits',export_reopened:'Export easing',power_loss:'Electricity disruption',fuel_down:'Diesel price cut',fuel_up:'Diesel price rise'};
+ const labels={purchase_update:'FRA purchase update',procurement:'FRA buying notice',release:'Maize sales programme',export_restricted:'Export limits',export_reopened:'Export easing',power_loss:'Electricity disruption',fuel_down:'Diesel price cut',fuel_up:'Diesel price rise'};
  $('mkNews').replaceChildren();
  for(const [date,key,source,url] of report.events.filter(x=>x[0]<=new Date(Date.now()+7200000).toISOString().slice(0,10)).slice(-3).reverse()){
    if(!url.startsWith('https://'))continue;
@@ -342,17 +342,17 @@ function signals(){
   const [m,n]=Object.entries(report.drivers[key]).at(-1);
   const row=el('div');row.className='mk-between';row.append(el('span',name),el('small',month(m+'-01')),el('b','$'+n.toFixed(2)));$('mkRegion').append(row);
  }
- $('mkRegion').append(el('small','WFP · Retail median, USD/kg'));
+ $('mkRegion').append(el('small','FEWS NET · Median of retail aggregates, USD/kg'));
  const missing=Object.entries(report.feeds).filter(x=>x[1]==='unavailable').map(x=>x[0]);
- $('mkCoverage').textContent='Market context only. Later announcements are excluded from earlier predictions. Gaps in regional data are flagged in the model.'+(missing.length?' Unavailable during refresh: '+missing.join(', ')+'.':'');
+ $('mkCoverage').textContent='Earlier estimates exclude later announcements. Missing observations are flagged.'+(missing.length?' Unavailable during refresh: '+missing.join(', ')+'.':'');
 }
 function compareMarkets(){
- const root=$('mkRivals');root.replaceChildren();
- const picks=[...new Set(['Kabwe','Kitwe','Lusaka',...Object.keys(report.markets)])].filter(name=>name!==active.market&&report.markets[name]?.forecasts?.[selected]?.date===active.rows[selected].date).slice(0,3);
+ const records=FieldMarket.productList(report)[active.commodity];const root=$('mkRivals');root.replaceChildren();
+ const picks=[...new Set(['Kabwe','Kitwe','Lusaka',...Object.keys(records)])].filter(name=>name!==active.market&&records[name]?.forecasts?.[selected]?.date===active.rows[selected].date).slice(0,3);
  $('mkCompare').hidden=!picks.length;
  $('mkCompareDate').textContent=month(active.rows[selected].date+'-01')+' · '+(scale===1?'1 kg':'50 kg');
  for(const name of picks){
-   const record=report.markets[name],f=record.forecasts[selected],b=el('button'),t=el('span',name);
+   const record=records[name],f=record.forecasts[selected],b=el('button'),t=el('span',name);
    b.type='button';t.append(el('b',money(f.price)),el('small','View market ↗'));
    const vals=Object.values(record.history).slice(-8),min=Math.min(...vals),max=Math.max(...vals);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -400,17 +400,17 @@ function draw(){
  const expl=$('mkExplanation');expl.replaceChildren();
  if(local){
   compareMarkets();
-  const summary={events:'This estimate uses policy announcements, rainfall and available regional prices.',regional:'This estimate uses rainfall and available regional prices. Adding policy events did not qualify for this month.',last:'Recent tests favoured keeping the last recorded price.'};
+  const summary={events:'This estimate uses dated policy events and available market signals.',regional:'The model without policy events qualified for this month.',last:'Recent tests favoured keeping the last recorded price.'};
   $('mkBasis').textContent=summary[r.method]+' Inputs stop at '+date(last.date)+'.';
   expl.append(el('p',methods[r.method]+' · '+r.horizon+' months from the last recorded price. The system compares two XGBoost + LSTM models with a simple last-price estimate. It keeps the simpler estimate unless a model reduces average error by at least 2%.'));
   expl.append(el('p','Average error per '+u+' over '+r.tests+' historical tests for this horizon. Lower is better.'));
   for(const [k,v] of Object.entries(r.mae)){
    const line=el('div');line.className='mk-between';line.append(el('span',methods[k]),el('b',money(v)));expl.append(line);
   }
-  const link=el('a','Source · FEWS NET, Zambia retail prices ↗');link.href='https://fdw.fews.net/api/marketpricefacts/?country_code=ZM&cpcv2=R01122AC&format=json&start_date=2025-01-01';link.target='_blank';link.rel='noopener';expl.append(link);
+  const link=el('a','Source · FEWS NET, Zambia retail prices ↗');link.href='https://fdw.fews.net/api/marketpricefacts/?country_code=ZM&format=json&start_date=2026-01-01';link.target='_blank';link.rel='noopener';expl.append(link);
  }else{$('mkBasis').textContent='Based on recorded monthly prices for this market.';expl.append(el('p',active.notice));}
  if(chartForecast){chartForecast.destroy();chartForecast=null}
- if(typeof Chart==='undefined'){$('mkNote').textContent+=' Chart unavailable. Use the monthly estimates below.';return}
+ FieldMarket.tools(active,selected,scale);if(typeof Chart==='undefined'){$('mkNote').textContent+=' Chart unavailable. Use the monthly estimates below.';return}
  const h=hist.slice(-9);
  const monthKey=d=>d.slice(0,7);
  const keys=[];let cursor=new Date(monthKey(h[0].date)+'-01T00:00:00Z');
@@ -436,7 +436,7 @@ async function loadForecast(){
  if(!commodity||!market)return;
  active=null;selected=0;
  $('fcForecastResult').hidden=true;$('mkDetails').hidden=true;
- const local=commodity===white;
+ $('fieldTools').hidden=true;const local=!!report&&Object.hasOwn(FieldMarket.productList(report),commodity);
  $('mkContext').hidden=!local;
  $('mkCompare').hidden=true;
  if(local&&report)signals();
@@ -445,13 +445,13 @@ async function loadForecast(){
  status('fcForecastStatus','Loading prices…');
  try{
   if(local){
-    const record=report.markets[market];
+    const record=FieldMarket.productList(report)[commodity][market];
     if(!record)throw Error('No verified Soweto series yet. Choose Lusaka for city-level prices.');
     const hist=Object.entries(record.history).map(([date,price])=>({date,price}));
     const now=new Date(Date.now()+7200000).toISOString().slice(0,7);
     const rows=record.forecasts.filter(x=>x.date>=now).slice(0,months);
     if(!rows.length||report.month!==now)throw Error('No current estimate for '+market+'. Last observation: '+month(hist.at(-1).date+'-01')+' · '+kwacha(hist.at(-1).price)+'/kg. Choose another market.');
-    active={market,commodity,local,hist,rows};
+    active={market,commodity,local,hist,rows,report};
     status('fcForecastStatus','Retail · '+record.count+' monthly prices · '+rows[0].horizon+'-month lead');
   }else{
     const source=await observations(commodity,market);
@@ -491,5 +491,5 @@ loadLatest();loadCatalogue();
 })();
 </script>
 <div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
-</body>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body>
 </html>

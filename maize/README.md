@@ -27,3 +27,8 @@ The pooled model learns direct log changes for leads 1–4 months. Each six-mont
 An eight-unit LSTM and XGBoost share equal weight. A second fit masks event tags. Training targets stop 30 months before the latest observation. Validation origins start at the cutoff. For each market and lead, use at least 12 test pairs and select the lowest mean absolute error. Retain the last price unless error falls by at least 2%. Require recent events for the event model. Refit on complete historical pairs before estimating. These selection scores are not independent accuracy guarantees. The shaded range adds and subtracts the 80th percentile of absolute historical errors, floored at zero. It is not a calibrated confidence interval.
 
 Only local prices at most two months old qualify. Newer reports shown for context cannot affect earlier forecast origins. Forecasts expire monthly. Model tests and publication do not send users trade instructions.
+
+## Additional coverage
+The same training pipeline pools retail white maize, breakfast and roller meal and historic dry beans, shelled groundnuts and local rice with product indicators. See extended.py for FEWS NET meal and regional price retrieval. Preserve the original dates and currency series. Use the last observed dates on each market before comparing products. Archived forecasts in vintages.json are separate from retrospective testing. Input removal shows model sensitivity only. Demand requires independently entered monthly buyer volumes.
+
+The scheduled workflow checks admin refresh requests every six hours. Controls apply to the next training run. Run PYTHONPATH=maize python field/tests.py to test the extensions. Photo credits are in photography.html.

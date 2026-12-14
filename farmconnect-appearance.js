@@ -2,7 +2,7 @@
 (()=>{
 "use strict";
 const API="https://qlfsmwvehigoildkuevq.supabase.co/functions/v1/farmconnect-api/appearance";
-const DEFAULT={hero_image_url:"https://feligo1.github.io/farm_market_platform/images/maize.jpg",hero_color:"#194932",page_image_url:null,page_color:"#f6f8f5",hero_overlay:0.74};
+const DEFAULT={hero_image_url:"images/farms/7.webp",hero_color:"#194932",page_image_url:null,page_color:"#f6f8f5",hero_overlay:0.74};
 const hex=v=>typeof v==="string"&&/^#[\da-f]{6}$/i.test(v);
 const url=v=>{if(!v)return null;try{const u=new URL(v,location.href);return u.protocol==="https:"?u.href:null}catch{return null}};
 function apply(input={}){
@@ -33,7 +33,7 @@ function apply(input={}){
  for(const element of document.querySelectorAll('[data-ub-photo]')){const photo=url(prefs[element.dataset.ubPhoto]);element.hidden=!photo;element.style.backgroundImage=photo?'url('+JSON.stringify(photo)+')':'none';}
  const heroEl=document.querySelector(".fc-home-hero");
  if(heroEl){
-  const photo=url(prefs.hero_image_url);
+  const photo=(!prefs.hero_image_url||prefs.hero_image_url===DEFAULT.hero_image_url||/images\/maize.jpg/.test(prefs.hero_image_url))?new URL("images/farms/7.webp",location.href).href:url(prefs.hero_image_url);
   heroEl.style.backgroundColor=hero;
   heroEl.style.backgroundImage=photo?"linear-gradient(90deg,rgba("+toRgb(hero)+","+Math.max(.62,overlay)+") 0%,rgba("+toRgb(hero)+","+Math.max(.36,overlay*.65)+") 48%,rgba("+toRgb(hero)+","+Math.max(.12,overlay*.28)+") 100%),url("+JSON.stringify(photo)+")":"none";
   heroEl.style.backgroundPosition="center";

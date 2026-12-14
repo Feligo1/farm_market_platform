@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><link rel="icon" type="image/png" href="ubulimi-logo.png"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ubulimi livestock hub: sourced poultry, cattle, goat, fish and animal-health news, historical prices and free trade tools."><title>Livestock & Poultry Hub | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3">
-<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <style>
 .fc-livestock-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.7fr);gap:24px;align-items:start}
 .fc-livestock-intro .fc-lead{max-width:760px}
@@ -42,7 +42,7 @@
 .fc-hub-plan-results strong{display:block;font-size:1.3rem;letter-spacing:-.03em;color:#245d3d}
 @media(max-width:800px){.fc-hub-plan-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.fc-hub-plan-fields{grid-template-columns:1fr}}
-</style></head><body class="fc-redesign">
+</style><link rel="stylesheet" href="field/design.css?v=2"></head><body data-field="livestock" style="--field-photo:url(images/farms/1.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main"><section class="fc-page-head"><div class="fc-wrap fc-livestock-intro">
 <div><p class="fc-eyebrow">Ubulimi · Livestock &amp; fisheries</p><h1>Animals, markets and trusted updates.</h1>
 <p class="fc-lead">One place for chickens, cattle, goats, pigs, fish and dairy. Read original-source news, review historical prices, find buyers and compare your costs.</p>
@@ -196,4 +196,4 @@ $("fcPoultryPlanner").addEventListener("submit",calcPoultry);
 loadNews();loadPrices();
 })();
 </script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><a href="https://feligo1.github.io/daka-felix-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Visit Felix Daka’s portfolio" style="display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;max-width:100%;flex-wrap:wrap;justify-content:center"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></a></div>
-</body></html>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>

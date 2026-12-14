@@ -5,7 +5,7 @@
 <title>Agricultural News | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=3"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#235c40">
-<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <style>
 .fc-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
 .fc-story{background:white;border:1px solid var(--fc-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -68,9 +68,9 @@
 .fc-news-source{font-size:.75rem;color:#647668}
 .fc-news-source a{color:#245c40;text-decoration:underline}
 @media(max-width:650px){.fc-news-quick-link{margin-left:0;width:100%;padding:9px 0}}
-</style></head>
-<body class="fc-redesign">
-<main class="fc-main">
+</style><link rel="stylesheet" href="field/design.css?v=2"></head>
+<body data-field="news" style="--field-photo:url(images/farms/4.webp)" class="fc-redesign"><script src="field/market.js"></script>
+<main class="fc-main"><div class="fc-wrap field-unit" id="fieldPolicy"><h3>Policy and fuel notices</h3></div>
 <section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Updates for Zambian agriculture</p><h1>News &amp; farming insights</h1><p class="fc-lead">Practical agricultural updates from identified, original publishers. Read the source before acting on time-sensitive reports.</p></div></section>
 <section class="fc-section"><div class="fc-wrap">
 <div class="fc-section-header"><div><p class="fc-eyebrow">Latest stories</p><h2>From the field</h2><p>News summaries reference the original publication and date. Illustrations are not documentary photography.</p></div></div>
@@ -278,4 +278,4 @@ for(const button of document.querySelectorAll('.fc-news-quick-btn'))button.addEv
 loadStories();loadAds();
 })();
 </script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
-</body></html>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>

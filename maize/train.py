@@ -34,7 +34,7 @@ def fit(x,y):
     tree.fit(x.reshape(len(x),-1),y)
     net=keras.Sequential([keras.Input(shape=x.shape[1:]),keras.layers.LSTM(8),keras.layers.Dense(1)])
     net.compile(optimizer=keras.optimizers.Adam(.005),loss='mae')
-    net.fit(x,y,epochs=28,batch_size=16,shuffle=False,verbose=0)
+    net.fit(x,y,epochs=18,batch_size=128,shuffle=False,verbose=0)
     def predict(a):
         return .5*tree.predict(a.reshape(len(a),-1))+.5*net.predict(a,verbose=0).ravel()
     return predict

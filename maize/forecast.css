@@ -1,4 +1,4 @@
-body.mk-active .fc-page-head{background:linear-gradient(100deg,#082d21ed 0%,#0e352699 47%,transparent 95%),url("https://upload.wikimedia.org/wikipedia/commons/7/7b/Maize_Fields.jpg") center 46% / cover,#184936;padding:38px 0}
+body.mk-active .fc-page-head{background:linear-gradient(100deg,#082d21ed 0%,#0e352699 47%,transparent 95%),url("../images/farms/8.webp") center 46% / cover,#184936;padding:38px 0}
 body.mk-active .fc-page-head :is(.fc-action-row,.fc-lead,h1,.fc-eyebrow){display:none}
 .mk-title{display:none}
 .mk-active .mk-title{display:block;color:white}

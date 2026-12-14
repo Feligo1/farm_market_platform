@@ -12,6 +12,7 @@ markets=['Soweto','Kabwe','Kitwe']
 countries={'zm':'zambia','mw':'malawi','cd':'democratic-republic-of-the-congo','zw':'zimbabwe','rain':'zmb-rainfall-subnational'}
 sources={'FRA':'https://fra.org.zm/index.php/news/','Ministry':'https://www.agriculture.gov.zm/','ZESCO':'https://www.zesco.co.zm/media_releases','ERB':'https://www.erb.org.zm/'}
 rules={
+ 'purchase_update':r'(?=.*maize)(?=.*(?:bought|purchased|procured))',
  'procurement':r'(?=.*maize)(?=.*(?:purchas|buying|procurement|floor price|buy price|contracts))',
  'release':r'maize (?:sales|release)',
  'export_restricted':r'(?=.*maize)(?=.*export)(?=.*(?:ban|suspend|halt|cancel|restrict))',
@@ -21,7 +22,7 @@ rules={
  'fuel_down':r'(?=.*(?:diesel|fuel|petrol))(?=.*(?:decrease|reduce|downward))'}
 def classify(title):
     t=' '.join(title.lower().split())
-    if re.search(r'\b(no|not|denies|rumour|proposed|may|could)\b',t):return []
+    if re.search(r'\b(no|not|denies|rumour|proposed|may (?:ban|close|buy|restrict|increase|lower)|could)\b',t):return []
     tags=[k for k,v in rules.items() if re.search(v,t)]
     if 'export_reopened' in tags and 'export_restricted' in tags:tags.remove('export_restricted')
     if 'fuel_up' in tags and 'fuel_down' in tags:return []

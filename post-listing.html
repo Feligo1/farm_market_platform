@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><link rel="icon" type="image/png" href="ubulimi-logo.png"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Post what you need to buy or sell on Ubulimi. Free farmer and buyer listings without account registration."><title>Post a Buyer or Seller Listing | Ubulimi</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><meta name="theme-color" content="#235c40"><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><meta name="theme-color" content="#235c40"><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <style>
 .fc-post-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.75fr);gap:24px;align-items:start}
 .fc-post-form{background:#fff;border:1px solid var(--fc-line);border-radius:12px;padding:30px}
@@ -37,8 +37,8 @@
 .fc-hidden-field{position:absolute;left:-99999px;opacity:0}
 @media(max-width:900px){.fc-post-layout{grid-template-columns:1fr}.fc-post-info{position:static}}
 @media(max-width:650px){.fc-post-form{padding:18px}.fc-post-type{gap:9px}.fc-role{padding:14px;min-height:120px}.fc-role strong{font-size:.91rem}.fc-role span{font-size:.77rem}.fc-form-grid{grid-template-columns:1fr}.fc-post-submit .fc-button{width:100%}.fc-post-info{padding:19px}}
-</style></head>
-<body class="fc-redesign">
+</style><link rel="stylesheet" href="field/design.css?v=2"></head>
+<body data-field="post-listing" style="--field-photo:url(images/farms/2.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main">
 <section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Free marketplace posting</p><h1>List crops, chickens, goats, fish and more.</h1><p class="fc-lead">Create a clear produce listing in a few steps. No password, account or payment needed. Your listing is reviewed before it becomes public.</p></div></section>
 <section class="fc-section"><div class="fc-wrap fc-post-layout">
@@ -144,4 +144,4 @@ $('fcPostForm').addEventListener('submit',async e=>{
 loadCrops();
 })();
 </script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
-</body></html>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>

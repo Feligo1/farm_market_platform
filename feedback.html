@@ -3,7 +3,7 @@
 <title>Help Improve Ubulimi | Farmer Feedback</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=2">
-<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <style>
 .fc-feedback-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.7fr);gap:28px;align-items:start}
 .fc-feedback-form{background:#fff;border-radius:13px;border:1px solid #dae5dc;padding:30px}
@@ -27,7 +27,7 @@
 .fc-feedback-status.error{background:#fff0eb;color:#a2342a}
 .fc-feedback-trap{position:absolute;left:-10000px;opacity:0}
 @media(max-width:760px){.fc-feedback-layout{grid-template-columns:1fr}.fc-feedback-form{padding:19px}}
-</style></head><body class="fc-redesign">
+</style><link rel="stylesheet" href="field/design.css?v=2"></head><body data-field="feedback" style="--field-photo:url(images/farms/4.webp)" class="fc-redesign"><script src="field/market.js"></script>
 <main class="fc-main"><section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Help us improve · No payment or account required</p><h1>What should Ubulimi improve?</h1>
 <p class="fc-lead">Your experience will help us test and improve the platform for Zambian farmers. Feedback is anonymous and voluntary.</p></div></section>
 <section class="fc-section"><div class="fc-wrap fc-feedback-layout">
@@ -82,4 +82,4 @@ const feature=new URLSearchParams(location.search).get("feature");
 if(["prices","marketplace","matching","calculator","news","general"].includes(feature))$("fcFeedbackFeature").value=feature;
 })();
 </script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><a href="https://feligo1.github.io/daka-felix-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Visit Felix Daka’s portfolio" style="display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;max-width:100%;flex-wrap:wrap;justify-content:center"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></a></div>
-</body></html>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>

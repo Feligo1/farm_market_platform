@@ -2,7 +2,7 @@
 <title>Free Published Price Watch | Ubulimi</title>
 <meta name="description" content="Save agricultural commodity price targets on your phone. Compare historical official monthly observations on return visits without SMS fees.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=2">
-<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script>
+<script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
 <style>
 .fc-watch-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
 .fc-watch-form,.fc-watch-card{background:white;border:1px solid #d8e5db;border-radius:12px;padding:22px}
@@ -22,8 +22,8 @@
 .fc-watch-note{background:#eef6ee;border:1px solid #d4e6d7;border-radius:11px;padding:18px;margin-top:22px;font-size:.85rem;color:#506a55;line-height:1.65}
 @media(max-width:860px){.fc-watch-layout{grid-template-columns:1fr}}
 @media(max-width:520px){.fc-watch-cards{grid-template-columns:1fr}.fc-watch-form,.fc-watch-card{padding:18px}}
-</style></head><body class="fc-redesign">
-<main class="fc-main"><section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Free price tracking · No SMS charges</p><h1>Save a crop price target.</h1>
+</style><link rel="stylesheet" href="field/design.css?v=2"></head><body data-field="price-watch" style="--field-photo:url(images/farms/8.webp)" class="fc-redesign"><script src="field/market.js"></script>
+<main class="fc-main"><div class="fc-wrap field-unit" id="fieldPolicy"><h3>Watch policy announcements</h3></div><section class="fc-page-head"><div class="fc-wrap"><p class="fc-eyebrow">Free price tracking · No SMS charges</p><h1>Save a crop price target.</h1>
 <p class="fc-lead">Choose when a published crop price reaches your target. Ubulimi checks the latest available sourced record whenever you reopen this page — no subscription or account needed.</p></div></section>
 <section class="fc-section"><div class="fc-wrap fc-watch-layout">
 <form id="fcWatchForm" class="fc-watch-form">
@@ -95,4 +95,4 @@ $("fcWatchForm").addEventListener("submit",e=>{
 render();load();
 })();
 </script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
-</body></html>
+<div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>

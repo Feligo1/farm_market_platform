@@ -8,8 +8,8 @@ button{border:0;border-radius:9px;background:#137744;color:white;font:inherit;fo
 #feedback{min-height:1.4rem;margin:14px 0 0}.error{color:#a1262d}.ok{color:#126e3d}
 a{color:#126e43}footer{text-align:center;padding:28px;color:#728679;font-size:.85rem}
 @media(max-width:560px){main{margin:24px auto}.box{padding:22px}}
-</style><link rel="stylesheet" href="farmconnect-theme.css?v=20261122-4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=logo-2" defer></script></head>
-<body><header><strong>Ubulimi</strong><nav><a href="index.html">Home</a><a href="prices.html">Market prices</a></nav></header><main><section class="box"><h1>Administrator sign in</h1><p>Ubulimi is free to explore without an account. Only administrators need to sign in to manage content.</p>
+</style><link rel="stylesheet" href="farmconnect-theme.css?v=20261122-4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script><link rel="stylesheet" href="field/design.css?v=2"></head>
+<body data-field="login" style="--field-photo:url(images/farms/3.webp)"><script src="field/market.js"></script><header><strong>Ubulimi</strong><nav><a href="index.html">Home</a><a href="prices.html">Market prices</a></nav></header><main><section class="box"><h1>Administrator sign in</h1><p>Ubulimi is free to explore without an account. Only administrators need to sign in to manage content.</p>
 <form id="loginForm"><label for="identifier">Email address or username</label><input id="identifier" type="text" placeholder="Email or username" autocomplete="username" required maxlength="254">
 <label for="password">Password</label><input id="password" type="password" placeholder="Your password" autocomplete="current-password" required>
 <label class="small" style="font-weight:400"><input id="remember" type="checkbox" style="width:auto;display:inline;margin-right:6px">Remember my username</label>
@@ -37,4 +37,4 @@ feedback('Signed in successfully. Opening your administration workspace…',true
 window.location.assign('admin.html');
 }catch(error){feedback(error.message||'Login failed.');}finally{el('submit').disabled=false}
 });
-</script></body></html>
+</script><div class="field-source"><a href="photography.html">Field photography &amp; credits</a></div></body></html>
