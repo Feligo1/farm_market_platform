@@ -167,6 +167,53 @@ db('ub_photo_overrides?select=slot,url').then(rows=>{
   for(const record of records)for(const node of record.addedNodes)apply(node);
  }).observe(document.body,{childList:true,subtree:true});
 }).catch(()=>{});
+// Retain each column name when a table row becomes a card on small screens.
+if(['prices','admin'].includes(page)){
+ function labelTables(){
+  for(const table of document.querySelectorAll('.table-wrap table,.fc-table-wrap table,.field-unit table')){
+   const headers=Array.from(table.tHead?.rows[0]?.cells||[],cell=>cell.textContent.trim());
+   if(!headers.length)continue;
+   table.classList.add('ub-readable-table');
+   table.setAttribute('role','table');
+   table.tHead.setAttribute('role','rowgroup');
+   table.tHead.rows[0].setAttribute('role','row');
+   for(const header of table.tHead.rows[0].cells)header.setAttribute('role','columnheader');
+   for(const body of table.tBodies){
+    body.setAttribute('role','rowgroup');
+    for(const row of body.rows){
+     row.setAttribute('role','row');
+     for(const [index,cell] of Array.from(row.cells).entries()){
+      cell.setAttribute('role','cell');
+      if(cell.colSpan!==1||!headers[index])continue;
+      const existing=cell.querySelector(':scope > .ub-cell-label');
+      if(existing){
+       if(existing.textContent!==headers[index])existing.textContent=headers[index];
+       continue;
+      }
+      const label=make('span',headers[index],'ub-cell-label');
+      label.setAttribute('aria-hidden','true');
+      cell.prepend(label);
+     }
+    }
+   }
+  }
+ }
+ let scheduled=false;
+ const observer=new MutationObserver(records=>{
+  if(scheduled||!records.some(record=>record.target.closest?.('table')||Array.from(record.addedNodes).some(node=>node.matches?.('table')||node.querySelector?.('table'))))return;
+  scheduled=true;
+  requestAnimationFrame(()=>{
+   observer.disconnect();
+   labelTables();
+   observer.observe(document.body,{childList:true,subtree:true});
+   scheduled=false;
+  });
+ });
+ document.addEventListener('DOMContentLoaded',()=>{
+  labelTables();
+  observer.observe(document.body,{childList:true,subtree:true});
+ },{once:true});
+}
 window.FieldMarket={db,read,choices,tools,demand,productList};
 if(page!=='prices'&&page!=='admin')read('outlook.json').then(r=>{home(r);notices(r)}).catch(()=>{});
 })();

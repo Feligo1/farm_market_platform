@@ -5,7 +5,7 @@ body.fc-redesign{background-color:var(--sand);font-family:Inter,system-ui,sans-s
 .fc-redesign .fc-global-nav .fc-brand img{max-height:53px;object-fit:contain}
 .fc-redesign .fc-button{border-radius:8px;font-weight:680}
 .fc-redesign .fc-page-head{position:relative;isolation:isolate;background:#f5f3e8;border-bottom:1px solid #dae0d2;overflow:hidden;min-height:245px;display:grid;align-items:center}
-.fc-redesign:not(.mk-active) .fc-page-head:before{content:'';position:absolute;inset:0 0 0 auto;width:43%;background:var(--field-photo) center 45%/cover;z-index:-1;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+.fc-redesign:not(.mk-active) .fc-page-head:before{content:'';position:absolute;inset:0 0 0 auto;width:43%;background:var(--ub-page-photo) center 45%/cover;z-index:-1;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
 .fc-redesign:not(.mk-active) .fc-page-head>.fc-wrap{padding-right:min(40%,510px)}
 .fc-redesign:not(.mk-active) .fc-page-head h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,4.4vw,66px);letter-spacing:-.048em;line-height:1.02;color:#133e2e}
 .fc-redesign:not(.mk-active) .fc-page-head .fc-lead{font-size:16px;max-width:52ch;color:#436050}
@@ -39,7 +39,7 @@ body.ub-home .ub-gold{background:#f2c668}
 .field-media{width:100%;min-height:135px;max-height:195px;object-fit:cover;border-radius:12px;margin:0 0 18px}
 body[data-field=app] .hero{background:linear-gradient(95deg,#0e3126ed,#13322633),var(--farm-img-7,url('../images/farms/7.webp')) center/cover;color:white;padding:28px 20px}
 body[data-field=app] .hero *{color:white}
-body[data-field=login],body[data-field=register],body[data-field=profile]{background:linear-gradient(90deg,#0b302866,#12362888),var(--field-photo) center/cover fixed}
+body[data-field=login],body[data-field=register],body[data-field=profile]{background:linear-gradient(90deg,#0b302866,#12362888),var(--ub-page-photo) center/cover fixed}
 body[data-field=profile] main,body[data-field=register] main,body[data-field=login] .box{background:#fffffff7;color:#123c2b;border-radius:18px;padding:26px}
 body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading{background:linear-gradient(90deg,#082d22f2,#14372944),var(--farm-img-3,url('../images/farms/3.webp')) center 45%/cover;border-radius:14px;min-height:152px;padding:24px}
 body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading :is(h3,p,span){color:white!important}
@@ -82,4 +82,144 @@ body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading :is(h3,
  .field-strip a{padding-left:7px;font-size:13px}
  .field-strip b{font-size:17px}
  .field-strip small{font-size:11px}
+}
+
+/* Publishing standards for the existing Ubulimi palette and layouts. */
+:root {
+  --ub-ink: #174434;
+  --ub-focus: #21654c;
+  --ub-soft: #e9f1ec;
+  --ub-light: #f5f8f6;
+  --ub-shadow: 0 8px 24px #17443421;
+  --ub-gutter: clamp(12px, 3.5vw, 24px);
+}
+body[data-field] { color: var(--ub-ink); }
+body[data-field] .fc-wrap { min-width: 0; }
+body[data-field] :is(main, section, article, aside, fieldset, form) { min-width: 0; }
+body[data-field] :is(img, canvas, video, iframe) { max-width: 100%; }
+body[data-field] :is(p, td, th, dd, pre) { overflow-wrap: anywhere; }
+body[data-field] :is(code, kbd, samp, pre) {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-feature-settings: "zero" 1;
+}
+body[data-field] pre { white-space: pre-wrap; }
+body[data-field] blockquote { hanging-punctuation: first last; }
+body[data-field] :focus-visible {
+  outline: 3px solid var(--ub-focus) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff !important;
+}
+body[data-field] :is(.fc-global-nav, .fc-panel, .fc-listing, .field-unit, .ub-feature) {
+  box-shadow: var(--ub-shadow);
+}
+body[data-field] :is(.fc-note, .fc-muted, .muted, .fc-source, .mk-note, small) {
+  font-size: max(0.8125rem, 13px);
+  font-weight: 500;
+}
+body[data-field] :is(.fc-action-row, .controls, .fc-market-tabs) { flex-wrap: wrap; }
+body[data-field] :is(.fc-button, .fc-choice, .fc-tab) {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  white-space: nowrap;
+}
+body[data-field] :is(.fc-tab[aria-selected="true"], .fc-choice[aria-pressed="true"]) {
+  background: var(--ub-ink);
+  color: white;
+}
+body[data-field] mark { background: #f2d482; color: #263920; }
+body[data-field] :is(.fc-table-wrap, .table-wrap) { max-width: 100%; }
+body[data-field] :is(.fc-table-wrap, .table-wrap) table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+body[data-field] :is(.fc-table-wrap, .table-wrap) :is(th, td) {
+  white-space: normal;
+  min-width: 0;
+}
+body[data-field] .ub-cell-label { display: none; }
+body[data-field] :is(.fc-home-hero, .fc-page-head) {
+  /* Fade headings and actions together over the photograph. */
+  isolation: isolate;
+}
+body[data-field=app] { min-height: 100svh; }
+@media (max-width: 720px) {
+  body[data-field] .fc-wrap { width: calc(100% - 2 * var(--ub-gutter)) !important; }
+  body[data-field] :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    max-width: 100%;
+    font-size: max(1rem, 16px);
+  }
+  body[data-field] :is(.fc-tabs, .fc-market-tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  body[data-field=prices] .fc-tabs .fc-tab { flex: 1 1 auto; }
+  table.ub-readable-table, table.ub-readable-table tbody { display: block; }
+  table.ub-readable-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  table.ub-readable-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(134px, 100%), 1fr));
+    gap: 4px 12px;
+    padding: 10px;
+  }
+  table.ub-readable-table tbody td { display: block; padding: 4px !important; }
+  table.ub-readable-table tbody td[colspan] { grid-column: 1 / -1; }
+  body[data-field] table.ub-readable-table .ub-cell-label {
+    display: block;
+    color: #426453;
+    font-size: .8125rem;
+    font-weight: 600;
+  }
+}
+body[data-field="admin"] { --ub-page-photo: var(--farm-img-3, url("../images/farms/3.webp")); }
+body[data-field="app"] { --ub-page-photo: var(--farm-img-0, url("../images/farms/0.webp")); }
+body[data-field="farmer-guide"] { --ub-page-photo: var(--farm-img-7, url("../images/farms/7.webp")); }
+body[data-field="feedback"] { --ub-page-photo: var(--farm-img-4, url("../images/farms/4.webp")); }
+body[data-field="find-buyers"] { --ub-page-photo: var(--farm-img-2, url("../images/farms/2.webp")); }
+body[data-field="index"] { --ub-page-photo: var(--farm-img-7, url("../images/farms/7.webp")); }
+body[data-field="livestock"] { --ub-page-photo: var(--farm-img-1, url("../images/farms/1.webp")); }
+body[data-field="login"] { --ub-page-photo: var(--farm-img-3, url("../images/farms/3.webp")); }
+body[data-field="match"] { --ub-page-photo: var(--farm-img-6, url("../images/farms/6.webp")); }
+body[data-field="news"] { --ub-page-photo: var(--farm-img-4, url("../images/farms/4.webp")); }
+body[data-field="post-listing"] { --ub-page-photo: var(--farm-img-2, url("../images/farms/2.webp")); }
+body[data-field="price-watch"] { --ub-page-photo: var(--farm-img-8, url("../images/farms/8.webp")); }
+body[data-field="prices"] { --ub-page-photo: var(--farm-img-8, url("../images/farms/8.webp")); }
+body[data-field="profile"] { --ub-page-photo: var(--farm-img-7, url("../images/farms/7.webp")); }
+body[data-field="profit-calculator"] { --ub-page-photo: var(--farm-img-0, url("../images/farms/0.webp")); }
+body[data-field="register"] { --ub-page-photo: var(--farm-img-3, url("../images/farms/3.webp")); }
+
+@media (max-width: 900px) {
+  body[data-field=admin].fc-admin-redesign .fc-admin-section-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible !important;
+    scroll-snap-type: none;
+  }
+  body[data-field=admin].fc-admin-redesign .fc-admin-section-button {
+    width: 100%;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+@supports not (hanging-punctuation: first) {
+  body[data-field] blockquote q:first-child { text-indent: -.35em; }
+}
+@media (max-width: 900px) {
+  body[data-field=admin] .fc-admin-sidebar,
+  body[data-field=admin] .fc-admin-section-nav,
+  body[data-field=admin] .fc-admin-section-button > * { min-width: 0; }
+  body[data-field=admin] .fc-admin-section-button :is(span,small) {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
 }
