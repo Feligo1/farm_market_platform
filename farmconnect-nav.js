@@ -1,7 +1,65 @@
 /* Shared, accessible Ubulimi navigation */
 (() => {
  'use strict';
+ /* Keep navigation available to keyboard users and while a menu is open. */
+  function installScrollHeader(header) {
+    if (!header) return;
+
+    header.setAttribute('data-scroll-header', '');
+    const style = document.createElement('style');
+    style.textContent = `
+      [data-scroll-header] { transition-property: translate; transition-duration: 180ms; transition-timing-function: ease-out; }
+      [data-scroll-header][data-scroll-hidden] { translate: 0 calc(-100% - 16px); pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        [data-scroll-header] { transition-duration: 0s; }
+      }
+    `;
+    document.head.append(style);
+
+    const scrollTop = () => Math.max(0, window.scrollY);
+    const reveal = () => header.removeAttribute('data-scroll-hidden');
+    let previous = scrollTop();
+    let distance = 0;
+    let scheduled = false;
+
+    const update = () => {
+      scheduled = false;
+      const position = scrollTop();
+      const delta = position - previous;
+      previous = position;
+
+      if (position <= 12 || header.matches(':focus-within') || header.querySelector('[aria-expanded="true"], details[open]')) {
+        reveal();
+        distance = 0;
+        return;
+      }
+      if (!delta) return;
+
+      distance = Math.sign(delta) === Math.sign(distance) ? distance + delta : delta;
+      if (distance <= -8) reveal();
+      if (distance >= 12 && position > header.offsetHeight) {
+        header.setAttribute('data-scroll-hidden', '');
+      }
+    };
+
+    header.addEventListener('focusin', reveal);
+    window.addEventListener('pageshow', () => {
+      previous = scrollTop();
+      distance = 0;
+      reveal();
+    });
+    window.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+  }
  function init(){
+  if (document.body.dataset.field === 'app') {
+   const appHeader = document.querySelector('body > header');
+   if (appHeader) installScrollHeader(appHeader);
+   return;
+  }
  const css=document.createElement('link');css.rel='stylesheet';css.href='ubulimi-motion.css?v=1';document.head.append(css);
 
   if(document.getElementById('fc-global-nav'))return;
@@ -34,60 +92,8 @@
   more.append(summary,moreLinks);links.append(more);
   inner.append(top,links);nav.append(inner);
   document.body.insertBefore(nav,document.body.firstChild);
-  
-  /* Keep navigation available to keyboard users and while a menu is open. */
-  (() => {
-    const header = nav;
-    if (!header) return;
-  
-    const style = document.createElement('style');
-    style.textContent = `
-      #fc-global-nav { transition-property: translate; transition-duration: 180ms; transition-timing-function: ease-out; }
-      #fc-global-nav[data-scroll-hidden] { translate: 0 calc(-100% - 16px); pointer-events: none; }
-      @media (prefers-reduced-motion: reduce) {
-        #fc-global-nav { transition-duration: 0s; }
-      }
-    `;
-    document.head.append(style);
-  
-    const scrollTop = () => Math.max(0, window.scrollY);
-    const reveal = () => header.removeAttribute('data-scroll-hidden');
-    let previous = scrollTop();
-    let distance = 0;
-    let scheduled = false;
-  
-    const update = () => {
-      scheduled = false;
-      const position = scrollTop();
-      const delta = position - previous;
-      previous = position;
-  
-      if (position <= 12 || header.matches(':focus-within') || header.querySelector('[aria-expanded="true"], details[open]')) {
-        reveal();
-        distance = 0;
-        return;
-      }
-      if (!delta) return;
-  
-      distance = Math.sign(delta) === Math.sign(distance) ? distance + delta : delta;
-      if (distance <= -8) reveal();
-      if (distance >= 12 && position > header.offsetHeight) {
-        header.setAttribute('data-scroll-hidden', '');
-      }
-    };
-  
-    header.addEventListener('focusin', reveal);
-    window.addEventListener('pageshow', () => {
-      previous = scrollTop();
-      distance = 0;
-      reveal();
-    });
-    window.addEventListener('scroll', () => {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
-  })();
+
+  installScrollHeader(nav);
   if(!simple){
    const style=document.createElement('style');style.textContent=`
    .fc-global-nav{box-shadow:0 5px 20px #213d2c0b!important;border-bottom:1px solid #cbd9cc!important}
@@ -115,7 +121,7 @@
 
  }
  // Cache only public pages on repeat visits. Admin screens and remote market APIs are never cached.
- if('serviceWorker' in navigator && location.protocol==='https:'){
+ if(document.body?.dataset.field !== 'app' && 'serviceWorker' in navigator && location.protocol==='https:'){
    window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}),{once:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
