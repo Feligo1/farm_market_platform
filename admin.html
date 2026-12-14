@@ -294,7 +294,13 @@ body.fc-admin-redesign tr[hidden]{display:none!important}
 <div class="fc-function-toolbar"><label class="fc-select-all"><input type="checkbox" id="fcPendingSelectAll"> Select visible</label><span id="fcPendingSelected" class="muted">0 selected</span><button id="fcPendingApproveSelected" type="button">Approve selected</button><button id="fcPendingRejectSelected" class="secondary" type="button">Reject selected</button></div>
 <p id="fcPendingStatus" class="muted" role="status"></p><div id="fcPendingCards" class="fc-admin-pending-list"></div>
  </section>
- <section class="card" id="ubBrandingPanel" hidden><div class="ub-admin-intro"><div><h3>App branding</h3><p>Choose how Ubulimi appears on a phone and when it opens.</p></div><a href="https://github.com/Feligo1/farm_market_platform/actions/workflows/native-mobile.yml" target="_blank" rel="noopener noreferrer">Builds &amp; downloads ↗</a></div><form id="ubBrandForm"><div class="ub-brand-grid"><article class="ub-brand-item"><h4>Phone app icon</h4><p>This is the icon shown on your iPhone and Android home screen.</p><div class="ub-preview ub-preview-icon" id="ubIconCanvas"><img id="ubIconImage" hidden alt="Phone app icon preview"><span id="ubIconPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubIconFile">Choose image</label><input type="file" id="ubIconFile" accept="image/png,image/jpeg,image/webp"><small id="ubIconStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubIconColor">Background colour</label><input type="color" id="ubIconColor" value="#e8efdb"><details><summary>More options</summary><label for="ubIconUrl">Image URL</label><input type="url" id="ubIconUrl" placeholder="https://..."><button type="button" class="secondary" id="ubIconClear">Use system logo instead</button></details></article><article class="ub-brand-item"><h4>Opening animation logo</h4><p>This image appears during the animated startup. Transparent PNG is recommended.</p><div class="ub-preview ub-preview-launch" id="ubLaunchCanvas"><img id="ubLaunchImage" hidden alt="Opening animation logo preview"><span id="ubLaunchPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubLaunchFile">Choose image</label><input type="file" id="ubLaunchFile" accept="image/png,image/jpeg,image/webp"><small id="ubLaunchStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubLaunchColor">Background colour</label><input type="color" id="ubLaunchColor" value="#f7f5eb"><details><summary>More options</summary><label for="ubLaunchUrl">Image URL</label><input type="url" id="ubLaunchUrl" placeholder="https://..."><button type="button" class="secondary" id="ubLaunchClear">Use system logo instead</button></details></article></div><div class="ub-brand-note"><strong>How changes are applied</strong><p>Opening animation: changes are retrieved by the updated app after it reconnects. Phone icon: save your changes, then run a new native build and install its IPA or APK. Existing installed icons do not change automatically.</p></div><div class="controls"><button type="submit" id="ubBrandSave">Publish app branding</button><button type="button" class="secondary" id="ubReplay">Preview animation</button><button type="button" class="secondary" id="ubBrandReload">Reload saved settings</button></div><p id="ubBrandStatus" role="status"></p></form></section><section class="card" id="ubPhotosPanel" hidden><div style="margin:0 0 25px;padding:18px;border:1px solid #d5e4d7;border-radius:12px;background:#f7faf6"><h3>Commodity photographs</h3><p class="muted">Choose a commodity, upload your own photograph or paste its HTTPS URL, then publish. Both platforms use the same image.</p><div class="fc-appearance-fields"><div class="fc-appearance-field"><label for="ubCommodity">Commodity</label><select id="ubCommodity"><option>Loading…</option></select></div><div class="fc-appearance-field"><label for="ubCommodityUrl">Photograph URL</label><input id="ubCommodityUrl" type="url" placeholder="https://..."></div><div class="fc-appearance-field"><label for="ubCommodityUpload">Upload photograph (6 MB max)</label><input id="ubCommodityUpload" type="file" accept="image/jpeg,image/png,image/webp"></div><div><img id="ubCommodityPreview" hidden alt="Photograph preview" style="width:160px;height:100px;object-fit:cover;border-radius:9px"></div></div><div class="controls"><button type="button" id="ubCommoditySave">Publish photograph</button><button type="button" class="secondary" id="ubCommodityRemove">Remove photograph</button></div><p id="ubCommodityStatus" role="status" class="muted"></p></div></section><section class="card" id="fcAppearancePanel" hidden>
+ <section class="card" id="ubBrandingPanel" hidden><div class="ub-admin-intro"><div><h3>App branding</h3><p>Choose how Ubulimi appears on a phone and when it opens.</p></div><a href="https://github.com/Feligo1/farm_market_platform/actions/workflows/native-mobile.yml" target="_blank" rel="noopener noreferrer">Builds &amp; downloads ↗</a></div><form id="ubBrandForm"><div class="ub-brand-grid"><article class="ub-brand-item"><h4>Phone app icon</h4><p>This is the icon shown on your iPhone and Android home screen.</p><div class="ub-preview ub-preview-icon" id="ubIconCanvas"><img id="ubIconImage" hidden alt="Phone app icon preview"><span id="ubIconPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubIconFile">Choose image</label><input type="file" id="ubIconFile" accept="image/png,image/jpeg,image/webp"><small id="ubIconStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubIconColor">Background colour</label><input type="color" id="ubIconColor" value="#e8efdb"><details><summary>More options</summary><label for="ubIconUrl">Image URL</label><input type="url" id="ubIconUrl" placeholder="https://..."><button type="button" class="secondary" id="ubIconClear">Use system logo instead</button></details></article><article class="ub-brand-item"><h4>Opening animation logo</h4><p>This image appears during the animated startup. Transparent PNG is recommended.</p><div class="ub-preview ub-preview-launch" id="ubLaunchCanvas"><img id="ubLaunchImage" hidden alt="Opening animation logo preview"><span id="ubLaunchPlaceholder">No image selected</span></div><label class="ub-upload-label" for="ubLaunchFile">Choose image</label><input type="file" id="ubLaunchFile" accept="image/png,image/jpeg,image/webp"><small id="ubLaunchStatus" role="status">PNG, JPG or WebP · up to 6 MB</small><label for="ubLaunchColor">Background colour</label><input type="color" id="ubLaunchColor" value="#f7f5eb"><details><summary>More options</summary><label for="ubLaunchUrl">Image URL</label><input type="url" id="ubLaunchUrl" placeholder="https://..."><button type="button" class="secondary" id="ubLaunchClear">Use system logo instead</button></details></article></div><div class="ub-brand-note"><strong>How changes are applied</strong><p>Opening animation: changes are retrieved by the updated app after it reconnects. Phone icon: save your changes, then run a new native build and install its IPA or APK. Existing installed icons do not change automatically.</p></div><div class="controls"><button type="submit" id="ubBrandSave">Publish app branding</button><button type="button" class="secondary" id="ubReplay">Preview animation</button><button type="button" class="secondary" id="ubBrandReload">Reload saved settings</button></div><p id="ubBrandStatus" role="status"></p></form></section><section class="card" id="ubPhotosPanel" hidden><div id="ubFieldPhotos" class="field-unit">
+<h3>Site and app photographs</h3><p>Choose a photograph, preview a replacement and publish it. Each photograph may appear in several places.</p>
+<label for="ubFieldSlot">Photograph</label><select id="ubFieldSlot"></select>
+<img id="ubFieldPreview" alt="Selected photograph preview" style="width:min(100%,300px);height:150px;object-fit:cover">
+<label for="ubFieldFile">Upload a replacement (JPG, PNG or WebP, up to 6 MB)</label><input id="ubFieldFile" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="controls"><button id="ubFieldPublish" type="button" disabled>Publish photograph</button><button id="ubFieldReset" type="button" class="secondary" disabled>Restore original</button></div>
+<p id="ubFieldStatus" role="status"></p></div><div style="margin:0 0 25px;padding:18px;border:1px solid #d5e4d7;border-radius:12px;background:#f7faf6"><h3>Commodity photographs</h3><p class="muted">Choose a commodity, upload your own photograph or paste its HTTPS URL, then publish. Both platforms use the same image.</p><div class="fc-appearance-fields"><div class="fc-appearance-field"><label for="ubCommodity">Commodity</label><select id="ubCommodity"><option>Loading…</option></select></div><div class="fc-appearance-field"><label for="ubCommodityUrl">Photograph URL</label><input id="ubCommodityUrl" type="url" placeholder="https://..."></div><div class="fc-appearance-field"><label for="ubCommodityUpload">Upload photograph (6 MB max)</label><input id="ubCommodityUpload" type="file" accept="image/jpeg,image/png,image/webp"></div><div><img id="ubCommodityPreview" hidden alt="Photograph preview" style="width:160px;height:100px;object-fit:cover;border-radius:9px"></div></div><div class="controls"><button type="button" id="ubCommoditySave">Publish photograph</button><button type="button" class="secondary" id="ubCommodityRemove">Remove photograph</button></div><p id="ubCommodityStatus" role="status" class="muted"></p></div></section><section class="card" id="fcAppearancePanel" hidden>
 <div class="controls" style="justify-content:space-between"><div><p style="font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#286342;margin-bottom:5px">Website design</p><h3 style="margin:0;font-size:1.35rem">Media &amp; Appearance Manager</h3><p class="muted">Change the homepage photo or choose site-wide colours. Preview before saving.</p></div><button class="secondary" type="button" id="fcAppearanceClose">Close</button></div>
 <div class="fc-appearance-layout"><form id="fcAppearanceForm">
 <div class="fc-function-toolbar fc-theme-presets"><span class="muted">Design presets</span><button type="button" data-preset="forest" class="secondary">Forest</button><button type="button" data-preset="warm" class="secondary">Warm neutral</button><button type="button" data-preset="slate" class="secondary">Slate</button></div><div class="fc-appearance-fields">
@@ -1099,7 +1105,67 @@ async function uploadAppearance(fileInput,urlInput){
 }
 function previewPhoto(img,url){img.hidden=true;img.removeAttribute('src');if(/^https:\/\//i.test(url||'')){img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=url}}
 let photoCommodities=[];
-async function loadCommodityPhotos(){try{const result=await fetch('https://qlfsmwvehigoildkuevq.supabase.co/functions/v1/farmconnect-api/commodities?limit=1000');const data=await result.json();if(!result.ok||!Array.isArray(data.commodities))throw Error('Commodity catalogue unavailable');photoCommodities=data.commodities;const sel=$('ubCommodity'),previous=sel.value;sel.replaceChildren();for(const c of photoCommodities){const opt=document.createElement('option');opt.value=c.id;opt.textContent=c.name;sel.append(opt)}if(photoCommodities.some(c=>String(c.id)===previous))sel.value=previous;selectCommodityPhoto();}catch(e){$('ubCommodityStatus').textContent=e.message}}
+const fieldPhotoNames={0:'Maize harvest · home and price tools',1:'Cattle · home and livestock',2:'Produce market · marketplace and listings',3:'Soybean field · app news and admin',4:'Farmers in the field · home and policy tools',6:'Fish market · help and matching',7:'Farm cover · home and app',8:'Maize · prices and forecasts'};
+let fieldPhotos=new Map(),fieldPreview=null;
+const fieldSlot=$('ubFieldSlot'),fieldFile=$('ubFieldFile'),fieldStatus=$('ubFieldStatus');
+for(const [number,name] of Object.entries(fieldPhotoNames))fieldSlot.add(new Option(name,number));
+function showFieldPhoto(){
+ if(fieldPreview)URL.revokeObjectURL(fieldPreview);
+ fieldPreview=null;
+ fieldFile.value='';
+ $('ubFieldPreview').src=fieldPhotos.get(Number(fieldSlot.value))||'images/farms/'+fieldSlot.value+'.webp';
+ $('ubFieldPublish').disabled=true;
+}
+async function loadFieldPhotos(){
+ try{
+  fieldPhotos=new Map((await FieldMarket.db('ub_photo_overrides')).map(row=>[row.slot,row.url]));
+  showFieldPhoto();
+  $('ubFieldReset').disabled=false;
+ }catch{fieldStatus.textContent='Could not load photograph settings.'}
+}
+fieldSlot.onchange=showFieldPhoto;
+fieldFile.onchange=()=>{
+ if(fieldPreview)URL.revokeObjectURL(fieldPreview);
+ const file=fieldFile.files[0];
+ const valid=file&&file.size<=6000000&&['image/jpeg','image/png','image/webp'].includes(file.type);
+ fieldPreview=valid?URL.createObjectURL(file):null;
+ if(fieldPreview)$('ubFieldPreview').src=fieldPreview;
+ else showFieldPhoto();
+ $('ubFieldPublish').disabled=!valid;
+ fieldStatus.textContent=valid?'Ready to publish.':'Choose a JPG, PNG or WebP image up to 6 MB.';
+};
+async function saveFieldPhoto(restore){
+ if(!authorized)return;
+ const file=fieldFile.files[0],slot=Number(fieldSlot.value);
+ if(!restore&&!fieldPreview)return;
+ const controls=[fieldSlot,fieldFile,$('ubFieldPublish'),$('ubFieldReset')];
+ controls.forEach(control=>control.disabled=true);
+ fieldStatus.textContent=restore?'Restoring photograph…':'Uploading photograph…';
+ try{
+  let url=null;
+  if(!restore){
+   const base64=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+    reader.onerror=()=>reject(Error('Unable to read image.'));
+    reader.readAsDataURL(file);
+   });
+   url=(await api('POST','media_upload',{mime:file.type,base64})).url;
+   if(!url?.startsWith('https://'))throw Error('Upload did not return a valid image.');
+  }
+  await FieldMarket.db('ub_photo_overrides','POST',{slot,url});
+  fieldPhotos.set(slot,url);
+  showFieldPhoto();
+  fieldStatus.textContent=restore?'Original photograph restored.':'Photograph published.';
+ }catch(e){fieldStatus.textContent=e.message}
+ finally{
+  controls.forEach(control=>control.disabled=false);
+  $('ubFieldPublish').disabled=!fieldPreview;
+ }
+}
+$('ubFieldPublish').onclick=()=>saveFieldPhoto(false);
+$('ubFieldReset').onclick=()=>saveFieldPhoto(true);
+async function loadCommodityPhotos(){loadFieldPhotos();try{const result=await fetch('https://qlfsmwvehigoildkuevq.supabase.co/functions/v1/farmconnect-api/commodities?limit=1000');const data=await result.json();if(!result.ok||!Array.isArray(data.commodities))throw Error('Commodity catalogue unavailable');photoCommodities=data.commodities;const sel=$('ubCommodity'),previous=sel.value;sel.replaceChildren();for(const c of photoCommodities){const opt=document.createElement('option');opt.value=c.id;opt.textContent=c.name;sel.append(opt)}if(photoCommodities.some(c=>String(c.id)===previous))sel.value=previous;selectCommodityPhoto();}catch(e){$('ubCommodityStatus').textContent=e.message}}
 function selectCommodityPhoto(){const item=photoCommodities.find(c=>String(c.id)===$('ubCommodity').value);$('ubCommodityUrl').value=item?.icon_url||'';previewPhoto($('ubCommodityPreview'),$('ubCommodityUrl').value);$('ubCommodityUpload').value='';}
 $('ubCommodity').onchange=selectCommodityPhoto;$('ubCommodityUrl').oninput=()=>previewPhoto($('ubCommodityPreview'),$('ubCommodityUrl').value);
 $('ubCommodityUpload').onchange=async()=>{const file=$('ubCommodityUpload').files?.[0];if(!file)return;const id=$('ubCommodity').value;const status=$('ubCommodityStatus');if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>6000000){status.textContent='Choose a JPG, PNG or WebP under 6 MB.';return}try{status.textContent='Uploading…';const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file)});const result=await api('POST','media_upload',{mime:file.type,base64});if($('ubCommodity').value!==id){status.textContent='Selection changed. Upload not assigned.';return}$('ubCommodityUrl').value=result.url;previewPhoto($('ubCommodityPreview'),result.url);status.textContent='Uploaded. Click Publish photograph.';}catch(e){status.textContent=e.message}};

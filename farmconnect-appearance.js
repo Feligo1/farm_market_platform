@@ -35,7 +35,7 @@ function apply(input={}){
  if(heroEl){
   const photo=(!prefs.hero_image_url||prefs.hero_image_url===DEFAULT.hero_image_url||/images\/maize.jpg/.test(prefs.hero_image_url))?new URL("images/farms/7.webp",location.href).href:url(prefs.hero_image_url);
   heroEl.style.backgroundColor=hero;
-  heroEl.style.backgroundImage=photo?"linear-gradient(90deg,rgba("+toRgb(hero)+","+Math.max(.62,overlay)+") 0%,rgba("+toRgb(hero)+","+Math.max(.36,overlay*.65)+") 48%,rgba("+toRgb(hero)+","+Math.max(.12,overlay*.28)+") 100%),url("+JSON.stringify(photo)+")":"none";
+  heroEl.style.backgroundImage=photo?"linear-gradient(90deg,rgba("+toRgb(hero)+","+Math.max(.62,overlay)+") 0%,rgba("+toRgb(hero)+","+Math.max(.36,overlay*.65)+") 48%,rgba("+toRgb(hero)+","+Math.max(.12,overlay*.28)+") 100%),"+(photo.includes("images/farms/7.webp")?'var(--farm-img-7,url('+JSON.stringify(photo)+'))':'url('+JSON.stringify(photo)+')'):"none" ;
   heroEl.style.backgroundPosition="center";
   heroEl.style.backgroundSize="cover";
  }

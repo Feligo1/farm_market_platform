@@ -131,6 +131,42 @@ function tools(active,selected,scale){
  for(const item of history.slice(-12))box.append(make('p',label(item.date)+' · Published '+label(item.issued)+' · '+money(item.price*scale)+' estimated · '+money(item.actual*scale)+' recorded'));
  tests.append(box);
 }
+// Apply shared photographs to the page and to images rendered later by tools.
+db('ub_photo_overrides?select=slot,url').then(rows=>{
+ const replacements=new Map();
+ for(const {slot,url} of rows){
+  if(typeof url!=='string'||!url.startsWith('https://'))continue;
+  replacements.set(String(slot),url);
+  document.body.style.setProperty('--farm-img-'+slot,'url('+JSON.stringify(url)+')');
+ }
+ if(!replacements.size)return;
+ const local=/images\/farms\/(\d)\.webp/;
+ function apply(root){
+  if(root.nodeType!==1)return;
+  for(const element of [root,...root.querySelectorAll('img[src],[style]')]){
+   if(element.closest('#ubFieldPhotos'))continue;
+   if(element.tagName==='IMG'){
+    const number=element.getAttribute('src')?.match(local)?.[1];
+    const url=replacements.get(number);
+    if(url){
+     const original=element.getAttribute('src');
+     element.addEventListener('error',()=>{element.src=original},{once:true});
+     element.src=url;
+     element.alt='Farming photograph';
+    }
+   }else{
+    for(const prop of ['background-image','--local-photo','--field-photo']){
+     const number=element.style.getPropertyValue(prop).match(local)?.[1];
+     if(replacements.has(number))element.style.setProperty(prop,'var(--farm-img-'+number+')');
+    }
+   }
+  }
+ }
+ apply(document.body);
+ new MutationObserver(records=>{
+  for(const record of records)for(const node of record.addedNodes)apply(node);
+ }).observe(document.body,{childList:true,subtree:true});
+}).catch(()=>{});
 window.FieldMarket={db,read,choices,tools,demand,productList};
 if(page!=='prices'&&page!=='admin')read('outlook.json').then(r=>{home(r);notices(r)}).catch(()=>{});
 })();

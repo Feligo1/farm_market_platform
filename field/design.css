@@ -11,7 +11,7 @@ body.fc-redesign{background-color:var(--sand);font-family:Inter,system-ui,sans-s
 .fc-redesign:not(.mk-active) .fc-page-head .fc-lead{font-size:16px;max-width:52ch;color:#436050}
 .fc-redesign .fc-market-intro{display:block}
 .fc-redesign .fc-market-intro .fc-market-cta{margin-top:16px;padding:16px}
-.fc-redesign.mk-active .fc-page-head{min-height:auto;background:linear-gradient(95deg,#072d22ee,#10352688 50%,transparent),url('../images/farms/8.webp') center 39%/cover}
+.fc-redesign.mk-active .fc-page-head{min-height:auto;background:linear-gradient(95deg,#072d22ee,#10352688 50%,transparent),var(--farm-img-8,url('../images/farms/8.webp')) center 39%/cover}
 .fc-redesign .fc-table-wrap{border-radius:14px}
 .fc-redesign .fc-table thead th{background:#123f31;color:white;font-weight:600;letter-spacing:.02em}
 .fc-redesign .fc-table tbody tr:hover{background:#eef3e9}
@@ -37,11 +37,11 @@ body.ub-home .ub-gold{background:#f2c668}
 .field-source{padding:20px;text-align:center;background:#f5f3eb;display:block}
 .field-source a{color:#245735}
 .field-media{width:100%;min-height:135px;max-height:195px;object-fit:cover;border-radius:12px;margin:0 0 18px}
-body[data-field=app] .hero{background:linear-gradient(95deg,#0e3126ed,#13322633),url('../images/farms/7.webp') center/cover;color:white;padding:28px 20px}
+body[data-field=app] .hero{background:linear-gradient(95deg,#0e3126ed,#13322633),var(--farm-img-7,url('../images/farms/7.webp')) center/cover;color:white;padding:28px 20px}
 body[data-field=app] .hero *{color:white}
 body[data-field=login],body[data-field=register],body[data-field=profile]{background:linear-gradient(90deg,#0b302866,#12362888),var(--field-photo) center/cover fixed}
 body[data-field=profile] main,body[data-field=register] main,body[data-field=login] .box{background:#fffffff7;color:#123c2b;border-radius:18px;padding:26px}
-body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading{background:linear-gradient(90deg,#082d22f2,#14372944),url('../images/farms/3.webp') center 45%/cover;border-radius:14px;min-height:152px;padding:24px}
+body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading{background:linear-gradient(90deg,#082d22f2,#14372944),var(--farm-img-3,url('../images/farms/3.webp')) center 45%/cover;border-radius:14px;min-height:152px;padding:24px}
 body[data-field=admin] .fc-admin-overview-page>.fc-admin-section-heading :is(h3,p,span){color:white!important}
 .field-alert{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 5%;background:#ffe4a1;color:#343c26;font-size:14px;flex-wrap:wrap}
 .field-alert a{color:#153e2e!important;font-weight:bold}
