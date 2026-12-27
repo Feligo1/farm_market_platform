@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><link rel="icon" type="image/png" href="ubulimi-logo.png"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.png">
+<!doctype html><html lang="en"><head><link rel="icon" type="image/webp" href="ubulimi-logo.webp"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.webp">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Find agricultural commodity prices, connect with buyers and sellers, post produce, and read farming news in Zambia.">
 <title>Ubulimi | Market prices and buyers for farmers</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=4"><link rel="stylesheet" href="farmconnect-mobile.css?v=3"><meta name="theme-color" content="#235c40"><link rel="manifest" href="manifest.json">
-<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=harvest1" defer></script>
+<script src="ubulimi-produce.js?v=perf1"></script><script src="farmconnect-nav.js?v=logo-2&amp;perf=1" defer></script><script src="farmconnect-appearance.js?v=harvest1&amp;perf=1" defer></script>
 <style>
 .fc-home-hero{background:#194932 url("images/maize.jpg") center/cover;color:white;padding:76px 0 74px;position:relative;overflow:hidden}
 .fc-home-hero .fc-wrap{position:relative}
@@ -63,7 +63,7 @@
 <meta property="og:image:alt" content="Ubulimi branding over a photograph of a Zambian farm">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="field/harvest.css?v=2">
-</head><body data-field="index" style="--field-photo:url(images/farms/7.webp)" class="fc-redesign ub-home"><script src="field/market.js?v=harvest2"></script>
+<style>html.js-perf .ub-home :is(.ub-feature-image,.ub-process-photo,.ub-story-photo,.ub-help-photo):not(.perf-in-view){background-image:none!important}.fc-home-news-card img{aspect-ratio:16/9;object-fit:cover}.fc-home-price-card img{width:48px;height:48px;object-fit:cover}</style><script>document.documentElement.classList.add('js-perf');document.addEventListener('DOMContentLoaded',()=>{const nodes=document.querySelectorAll('.ub-feature-image,.ub-process-photo,.ub-story-photo,.ub-help-photo');if(!('IntersectionObserver'in window)){document.documentElement.classList.remove('js-perf');return}const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('perf-in-view');io.unobserve(e.target)}},{rootMargin:'150px'});nodes.forEach(n=>io.observe(n))});</script></head><body data-field="index" style="--field-photo:url(images/farms/7.webp)" class="fc-redesign ub-home"><script src="field/market.js?v=harvest2&amp;perf=1"></script>
 <main class="fc-main ub-editorial">
 <section class="fc-home-hero ub-cover"><div class="fc-wrap ub-cover-inner"><div class="ub-intro"><span class="ub-pill">ZAMBIAN FARM MARKETS</span><h1>Know your price.<br><em>Plan your sale.</em></h1><p class="fc-lead">Check local prices and find buyers for your harvest.</p><div class="fc-action-row"><a class="fc-button" href="prices.html">Check prices</a><a class="fc-button secondary" href="find-buyers.html">Find a buyer</a></div></div></div></section>
 <div class="field-strip" id="fieldStrip" hidden></div>
@@ -183,7 +183,7 @@ async function loadSponsored(){
  }catch{}
 }
 $('fcYear').textContent=new Date().getFullYear();$('fcHomeCrop').addEventListener('change',cropSelected);
-loadPrices();loadOpportunities();loadNews();loadSponsored();
+loadPrices();const later=()=>{loadOpportunities();loadNews();loadSponsored()};if("requestIdleCallback" in window)requestIdleCallback(later,{timeout:2500});else setTimeout(later,150);
 })();
 </script>
 <div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><a href="https://feligo1.github.io/daka-felix-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Visit Felix Daka’s portfolio" style="display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;max-width:100%;flex-wrap:wrap;justify-content:center"><span>Developed by Feligo</span><img src="feligo-brand/logo.png" alt="Developed by Feligo" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></a></div>

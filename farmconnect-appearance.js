@@ -25,8 +25,8 @@ function apply(input={}){
  const logo=url(prefs.logo_url);
  const brandImage=document.querySelector('.fc-brand img, body[data-field=app] header .brand img');
  if(brandImage){
-   brandImage.onerror=()=>{brandImage.onerror=null;brandImage.src='ubulimi-logo.png'};
-   brandImage.src=logo||'ubulimi-logo.png';
+   brandImage.onerror=()=>{brandImage.onerror=null;brandImage.src='ubulimi-logo.webp'};
+   brandImage.src=logo||'ubulimi-logo.webp';
  }
  const story=document.querySelector('.ub-story-photo');if(story){const photo=url(prefs.story_image_url);story.style.backgroundImage=photo?'url('+JSON.stringify(photo)+')':'none';story.hidden=!photo}
  const marketHead=document.querySelector('.fc-market-intro');if(marketHead){const photo=url(prefs.marketplace_image_url);let img=marketHead.querySelector('.ub-market-banner');if(photo){if(!img){img=document.createElement('img');img.className='ub-market-banner';img.alt='';img.style.cssText='width:100%;max-height:220px;object-fit:cover;border-radius:12px;grid-column:1/-1';marketHead.prepend(img)}img.src=photo;img.onerror=()=>img.remove()}else img?.remove()}

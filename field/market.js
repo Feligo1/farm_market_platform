@@ -11,8 +11,8 @@ const make=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=te
 const productList=r=>({'White maize':r.markets,...(r.products||{})});
 const raw='https://raw.githubusercontent.com/Feligo1/farm_market_platform/main/maize/';
 async function read(file){
- for(const path of [raw,'maize/']){
-  try{const r=await fetch(path+file,{cache:'no-cache',signal:AbortSignal.timeout(7500)});if(r.ok)return await r.json()}catch{}
+ for(const path of ['maize/',raw]){
+  try{const r=await fetch(path+file,{cache:'default',signal:AbortSignal.timeout(7500)});if(r.ok)return await r.json()}catch{}
  }
  throw Error('Cannot load published prices right now.');
 }

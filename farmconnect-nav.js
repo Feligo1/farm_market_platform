@@ -90,7 +90,7 @@
   nav.id='fc-global-nav';nav.className='fc-global-nav';nav.setAttribute('aria-label','Main navigation');
   const inner=document.createElement('div');inner.className='fc-nav-inner';
   const brand=document.createElement('a');brand.href='index.html';brand.className='fc-brand';
-  brand.innerHTML='<img src="ubulimi-logo.png" alt="Ubulimi" fetchpriority="high" style="display:block;width:clamp(61px,8vw,78px);height:auto;object-fit:contain">';
+  brand.innerHTML='<img src="ubulimi-logo.webp" alt="Ubulimi" fetchpriority="high" style="display:block;width:clamp(61px,8vw,78px);height:auto;object-fit:contain">';
   const menu=document.createElement('button');menu.type='button';menu.className='fc-mobile-toggle';
   menu.setAttribute('aria-label','Open navigation');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','fc-nav-links');
   menu.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';

@@ -1,0 +1,4 @@
+/ubulimi-logo.webp
+  Cache-Control: public, max-age=86400
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600

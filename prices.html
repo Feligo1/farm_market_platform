@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" type="image/png" href="ubulimi-logo.png"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.png">
+<head><link rel="icon" type="image/webp" href="ubulimi-logo.webp"><link rel="apple-touch-icon" href="ubulimi-logo.png"><link rel="preload" as="image" href="ubulimi-logo.webp">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore published Zambia commodity prices, historical data and experimental monthly forecasts in Ubulimi.">
 <title>Market Prices, History &amp; Forecasts | Ubulimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="farmconnect-redesign.css?v=3">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#235c40">
-<script src="ubulimi-produce.js"></script><script src="farmconnect-nav.js?v=logo-2" defer></script><script src="farmconnect-appearance.js?v=field-2" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="ubulimi-produce.js?v=perf1"></script><script src="farmconnect-nav.js?v=logo-2&amp;perf=1" defer></script><script src="farmconnect-appearance.js?v=field-2&amp;perf=1" defer></script>
+
 <link rel="stylesheet" href="farmconnect-mobile.css?v=3"><style>
 .fc-catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-height:610px;overflow-y:auto}
 .fc-catalog-item{background:#fff;border:1px solid #dbe7dd;border-radius:9px;padding:14px;display:grid;gap:6px;min-width:0}
@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Ubulimi branding over a photograph of a Zambian farm">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body data-field="prices" style="--field-photo:url(images/farms/8.webp)" class="fc-redesign"><script src="field/market.js"></script>
+<body data-field="prices" style="--field-photo:url(images/farms/8.webp)" class="fc-redesign"><script src="field/market.js?v=perf1"></script>
 <main class="fc-main">
 <section class="fc-page-head"><div class="fc-wrap">
 <div class="mk-title"><small>UBULIMI &nbsp; / &nbsp; ZAMBIA</small><strong>Price outlook</strong></div><p class="fc-eyebrow">Market intelligence</p><h1>Prices, history &amp; forecasts</h1>
@@ -131,6 +131,11 @@ const kwacha=x=>'K'+safeNum(x).toLocaleString('en-ZM',{minimumFractionDigits:2,m
 const month=x=>{if(!x)return 'Unknown';const d=new Date(String(x).slice(0,10)+'T00:00:00Z');return Number.isNaN(d.valueOf())?String(x):d.toLocaleDateString('en-ZM',{month:'short',year:'numeric',timeZone:'UTC'})};
 const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=String(txt);return n};
 let latest=[], markets=[], chartHistory=null, chartForecast=null;
+let chartPromise;
+function ensureChart(){if(window.Chart)return Promise.resolve(true);if(!chartPromise)chartPromise=new Promise(resolve=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js';script.onload=()=>resolve(true);script.onerror=()=>{script.remove();chartPromise=null;resolve(false)};document.head.append(script)});return chartPromise}
+function debounce(fn,wait=250){let timer;return (...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),wait)}}
+let historyVersion=0;
+
 async function request(path){
  const r=await fetch(API+path,{headers:{Accept:'application/json'}});
  const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw Error(j.error||'Unable to retrieve market data.');
@@ -165,7 +170,7 @@ function renderCatalogue(){
 }
 async function loadCatalogue(){
  try{
-  const data=await request('/commodities?limit=500');
+  const data=await UbulimiProduce.catalogue();
   allCommodities=data.commodities||[];
   setOptions('fcCatalogCategory',[...new Set(allCommodities.map(c=>c.category).filter(Boolean))].sort(),'All categories');
   renderCatalogue();
@@ -268,19 +273,20 @@ function showChart(id,existing,labels,series){
  }))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:series.length>1,position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+kwacha(c.parsed.y)+' / '+(latest.find(p=>p.commodity===$('fcHistoryCommodity').value)?.unit||'kg')}}},scales:{y:{title:{display:true,text:'ZMW per selected unit'},beginAtZero:false},x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10}}}}});
 }
 async function loadHistory(){
+ const version=++historyVersion;
  const commodity=$('fcHistoryCommodity').value,market=$('fcHistoryMarket').value;
  if(!commodity||!market){status('fcHistoryStatus','No sourced commodity and market combination is available.');return}
  status('fcHistoryStatus','Loading historical observations…');
  try{
    const rows=(await observations(commodity,market)).sort((a,b)=>String(a.price_date).localeCompare(String(b.price_date)));
-   const tbody=$('fcHistoryRows');tbody.replaceChildren();
+   if(version!==historyVersion)return;const tbody=$('fcHistoryRows');tbody.replaceChildren();
    for(const p of [...rows].reverse())appendRow(tbody,[month(p.price_date),p.commodity||commodity,p.market||market,kwacha(p.price)+' / '+(p.unit||'kg'),p.source_name||'Published source'],[3]);
    if(!rows.length)emptyTable('fcHistoryRows',5,'No sourced historical prices found for this selection.');
    $('fcHistoryCount').textContent=rows.length+' historical observations';
    status('fcHistoryStatus',rows.length?'Showing published observations for '+commodity+' · '+market:'No sourced monthly observations for this selection.');
    if(chartHistory){chartHistory.destroy();chartHistory=null}
-   if(rows.length)chartHistory=showChart('fcHistoryChart',null,rows.map(x=>month(x.price_date)),[{label:'Historical price',data:rows.map(x=>safeNum(x.price))}]);
- }catch(e){status('fcHistoryStatus',e.message,true);emptyTable('fcHistoryRows',5,'Unable to load historical records.');}
+   if(rows.length){await ensureChart();if(version!==historyVersion)return;chartHistory=showChart('fcHistoryChart',null,rows.map(x=>month(x.price_date)),[{label:'Historical price',data:rows.map(x=>safeNum(x.price))}]);}
+ }catch(e){if(version!==historyVersion)return;status('fcHistoryStatus',e.message,true);emptyTable('fcHistoryRows',5,'Unable to load historical records.');}
 }
 function outlook(rows,horizon,now=new Date()){
  const monthId=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))-1;
@@ -332,7 +338,7 @@ async function refreshReport(){
      if(!response.ok)throw Error();
      return response;
    };
-   const r=await get('https://raw.githubusercontent.com/Feligo1/farm_market_platform/main/maize/outlook.json').catch(()=>get('maize/outlook.json'));
+   const r=await get('maize/outlook.json').catch(()=>get('https://raw.githubusercontent.com/Feligo1/farm_market_platform/main/maize/outlook.json'));
    if(r.ok){const j=await r.json();if(j.markets&&j.drivers)report=j}
  }catch{}
 }
@@ -422,7 +428,7 @@ function draw(){
   const link=el('a','Source · FEWS NET, Zambia retail prices ↗');link.href='https://fdw.fews.net/api/marketpricefacts/?country_code=ZM&format=json&start_date=2026-01-01';link.target='_blank';link.rel='noopener';expl.append(link);
  }else{$('mkBasis').textContent='Based on recorded monthly prices for this market.';expl.append(el('p',active.notice));}
  if(chartForecast){chartForecast.destroy();chartForecast=null}
- FieldMarket.tools(active,selected,scale);if(typeof Chart==='undefined'){$('mkNote').textContent+=' Chart unavailable. Use the monthly estimates below.';return}
+ FieldMarket.tools(active,selected,scale);if(typeof Chart==='undefined'&&chartPromise){const current=active;ensureChart().then(ok=>{if(ok&&active===current)draw()});return}if(typeof Chart==='undefined'){$('mkNote').textContent+=' Chart unavailable. Use the monthly estimates below.';return}
  const h=hist.slice(-9);
  const monthKey=d=>d.slice(0,7);
  const keys=[];let cursor=new Date(monthKey(h[0].date)+'-01T00:00:00Z');
@@ -443,7 +449,7 @@ function draw(){
  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.dataset.label+' '+kwacha(x.raw)}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:5,maxRotation:0,color:'#55695e'}},y:{ticks:{maxTicksLimit:5,callback:v=>'K'+v,color:'#55695e'},grid:{color:'#e6ede9'},border:{display:false}}}}});
 }
 async function loadForecast(){
- const version=++forecastVersion;
+ const version=++forecastVersion;ensureChart();
  const commodity=$('fcForecastCommodity').value,market=$('fcForecastMarket').value,months=Number($('fcForecastMonths').value);
  if(!commodity||!market)return;
  active=null;selected=0;
@@ -490,11 +496,11 @@ for(const view of ['Forecast','History']){
 $('fcForecastMonths').addEventListener('change',loadForecast);
 $('fcYear').textContent=new Date().getFullYear();
 for(const tab of document.querySelectorAll('.fc-tab'))tab.addEventListener('click',()=>activate(tab.dataset.view));
-$('fcLatestSearch').addEventListener('input',renderLatest);
+$('fcLatestSearch').addEventListener('input',debounce(renderLatest));
 $('fcLatestCommodity').addEventListener('change',renderLatest);
 $('fcLatestRefresh').addEventListener('click',loadLatest);
 $('fcCatalogCategory').addEventListener('change',renderCatalogue);
-$('fcCatalogSearch').addEventListener('input',renderCatalogue);
+$('fcCatalogSearch').addEventListener('input',debounce(renderCatalogue));
 $('fcHistoryLoad').addEventListener('click',loadHistory);
 $('fcForecastLoad').addEventListener('click',async()=>{await refreshReport();loadForecast()});
 window.addEventListener('hashchange',()=>activate(location.hash.slice(1),false));
