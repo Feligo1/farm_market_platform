@@ -498,7 +498,7 @@ body.ub-home .ub-cover .fc-action-row {
   margin-top: 22px;
 }
 body.ub-home .ub-cover .fc-action-row .fc-button { width: auto !important; }
-body.ub-home .fc-brand::after, body[data-field=app] .brand::after {
+body[data-field=app] .brand::after {
   content: "UBULIMI";
   font: 750 .94rem/1 system-ui, sans-serif;
   color: #194932;
