@@ -540,3 +540,23 @@ body[data-field=app] #home :is(.hero, #fieldStrip) { border: 0; border-radius: 0
   body.ub-home .ub-feature-copy h3 { font-size: 1.4rem; }
 }
 
+
+
+/* Desktop hero: show the complete 3:2 farm photograph without cover-cropping. */
+@media (min-width: 761px) {
+  body.ub-home .fc-home-hero.ub-cover {
+    min-height: clamp(520px, 64vh, 700px);
+    background-color: #102d1e !important;
+    background-image: url("images/farms/7.webp") !important;
+    background-repeat: no-repeat !important;
+    background-size: 52% auto !important;
+    background-position: right center !important;
+  }
+  body.ub-home .ub-cover-inner {
+    width: min(1240px, calc(100% - 84px));
+  }
+  body.ub-home .ub-intro {
+    width: 44%;
+    max-width: 620px;
+  }
+}
