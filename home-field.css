@@ -339,7 +339,7 @@ body[data-field=app] #home .hero {
   gap: clamp(48px, 12svh, 160px);
   min-height: clamp(400px, 62svh, 680px);
   padding: 64px 0;
-  background: var(--farm-img-7, url('images/farms/7.webp')) center 40% / cover;
+  background: var(--farm-img-7, url('images/farms/7.webp')) center 50% / cover;
   color: white;
 }
 body.ub-home .fc-home-hero.ub-cover::before,
@@ -350,6 +350,13 @@ body[data-field=app] #home .hero::before {
   z-index: -1;
   background: var(--harvest-shade, rgba(5, 33, 27, .55));
   pointer-events: none;
+}
+/* Give the full-width desktop hero enough height to preserve the farmers in the cover photograph. */
+@media (min-width: 1100px) {
+  body.ub-home .fc-home-hero.ub-cover {
+    min-height: clamp(560px, 72vh, 820px);
+    background-position: center 50%;
+  }
 }
 body.ub-home .ub-cover h1,
 body[data-field=app] #home .hero h1 {
