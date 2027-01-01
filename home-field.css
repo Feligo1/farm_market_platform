@@ -537,10 +537,10 @@ body[data-field=app] #home :is(.hero, #fieldStrip) { border: 0; border-radius: 0
 
 
 
-/* Keep the hero photograph as a full background and lower its framing slightly. */
+/* Keep the full hero photograph visible with a gentler downward framing adjustment. */
 @media (min-width: 761px) {
   body.ub-home .fc-home-hero.ub-cover {
     background-size: cover !important;
-    background-position: center 35% !important;
+    background-position: center 42% !important;
   }
 }
